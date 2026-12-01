@@ -1,5 +1,5 @@
 import ScoreBadge from "./ScoreBadge.jsx";
-import { formatProjectRating } from "../utils/projectRatingTooltip.js";
+import ProjectRatingPair from "./ProjectRatingPair.jsx";
 
 export default function ActorCard({ actor, onOpen, onOpenMovie, mode = "Actors", isDetailed = false }) {
   const projects = actor.leads || [];
@@ -27,21 +27,23 @@ export default function ActorCard({ actor, onOpen, onOpenMovie, mode = "Actors",
                   event.stopPropagation();
                   onOpenMovie?.(m.id, m.title, m.media_type || "movie");
                 }}
-                className="flex w-full items-baseline justify-between gap-2 rounded px-1 py-0.5 text-left text-sm transition hover:bg-coal hover:text-sky-300 focus:outline-none focus:ring-2 focus:ring-sky-400/70"
-                title={`View ${m.title} cast and ratings · ${formatProjectRating(m)}`}
+                className="flex w-full items-center gap-2 rounded px-1 py-0.5 text-left text-sm transition hover:bg-coal hover:text-sky-300 focus:outline-none focus:ring-2 focus:ring-sky-400/70"
+                title={`View ${m.title} cast and ratings`}
               >
-                <span className="flex min-w-0 items-center gap-1.5">
-                  <span className="truncate text-slate-200">{m.title}</span>
-                  {m.media_type === "tv" && (
-                    <span
-                      className="shrink-0 rounded bg-sky-500/15 border border-sky-500/30 px-1 py-0 text-[10px] font-bold text-sky-300"
-                      title={m.participation_pct != null ? `${m.participation_pct}% de episodios` : "Serie de TV"}
-                    >
-                      TV{m.participation_pct != null ? ` ${m.participation_pct}%` : ""}
-                    </span>
-                  )}
+                <span className="flex min-w-0 flex-1 items-center gap-1.5">
+                  <span className="flex min-w-0 flex-1 items-center gap-1.5">
+                    <span className="min-w-0 flex-1 truncate text-slate-200">{m.title}</span>
+                    {m.media_type === "tv" && (
+                      <span
+                        className="shrink-0 rounded border border-sky-500/30 bg-sky-500/15 px-1 py-0 text-[10px] font-bold text-sky-300"
+                        title={m.participation_pct != null ? `${m.participation_pct}% de episodios` : "Serie de TV"}
+                      >
+                        TV{m.participation_pct != null ? ` ${m.participation_pct}%` : ""}
+                      </span>
+                    )}
+                  </span>
+                  <ProjectRatingPair project={m} />
                 </span>
-                <span className="shrink-0 text-slate-400">{m.rating}</span>
               </button>
             </li>
           ))}

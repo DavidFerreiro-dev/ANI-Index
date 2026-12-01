@@ -24,14 +24,13 @@ const WRESTLING_MMA_TITLE_RE = /\b(WWE|WWF|WCW|ECW|AEW|TNA|NXT|WrestleMania|Roya
 function isExcludedRoleOrEvent(character, title, originalTitle = "") {
   if (!character) return true;
   if (NON_FICTION_CHARACTER_RE.test(character)) return true;
-  if (/archive footage/i.test(character)) return true;
-  if (/\(voice\)/i.test(character)) return true;
+  if (/archive footage|\(voice\)/i.test(character)) return true;
   if (/\b(trilogy|collection|anthology|saga|complete)\b/i.test(title)) return true;
   if (WRESTLING_MMA_TITLE_RE.test(title) || (originalTitle && WRESTLING_MMA_TITLE_RE.test(originalTitle))) return true;
   return false;
 }
 
-export function validCredits(credits) {
+export function validCredits(credits, promotedWorkNames = new Set()) {
   const today = new Date().toISOString().slice(0, 10);
   return credits
     .filter((credit) => {
@@ -43,24 +42,29 @@ export function validCredits(credits) {
       return !isExcludedRoleOrEvent(character, title, originalTitle) &&
         !genres.includes(10770) &&
         !genres.some((genre) => Cfg.EXCLUDED_GENRES.includes(genre)) &&
-        (credit.vote_count || 0) >= Cfg.VOTING_THRESHOLD &&
         releaseDate.length >= 10 &&
         releaseDate <= today;
     })
-    .map((credit) => ({ ...credit, order: credit.order ?? 99 }));
+    .map((credit) => {
+      const promoted = promotedWorkNames.has(normalizeAwardWorkTitle(credit.title)) ||
+        promotedWorkNames.has(normalizeAwardWorkTitle(credit.original_title));
+      return {
+        ...credit,
+        order: promoted ? Math.min(credit.order ?? 99, 1) : (credit.order ?? 99),
+        ...(promoted ? { isAwardPromoted: true } : {})
+      };
+    });
 }
 
-export function validWorks(movieCredits, tvCredits) {
-  const movies = validCredits(movieCredits).map((credit) => ({
+export function validWorks(movieCredits, tvCredits, promotedWorkNames = new Set()) {
+  const movies = validCredits(movieCredits, promotedWorkNames).map((credit) => ({
     ...credit,
     title: credit.title || "",
     media_type: "movie"
   }));
   const today = new Date().toISOString().slice(0, 10);
   const excludedTv = Cfg.EXCLUDED_TV_GENRES || [99, 10763, 10764, 10767, 10770];
-  // For TV series, do not filter by fixed episode_count or high TMDb vote threshold here;
-  // episode participation % (vs regular seasons) and vote threshold (TMDb >= 50 || IMDb >= 1000)
-  // are evaluated after resolving tvDetails & IMDb IDs in actor.mjs.
+  // Vote thresholds are evaluated after resolving series details and IMDb ratings.
   const series = (tvCredits || [])
     .filter((credit) => {
       const character = (credit.character || "").trim();
@@ -133,6 +137,7 @@ export function getFranchiseKey(title, originalTitle = "") {
     ["dune", /\bdune\b/],
     ["hunger-games", /\bhunger games\b/],
     ["padre-no-hay-mas-que-uno", /\bpadre no hay mas que uno\b/],
+    ["padre-no-hay-mas-que-uno", /\bfather there is only one\b/],
     ["star-wars", /\bstar wars\b/],
     ["pirates-of-the-caribbean", /\b(?:pirates of the caribbean|piratas del caribe)\b/]
   ];
@@ -141,7 +146,7 @@ export function getFranchiseKey(title, originalTitle = "") {
   }
 
   const roots = candidates.map((candidate) => candidate
-    .split(/:|–|—|\s-\s/, 1)[0]
+    .split(/[:\-–—]/, 1)[0]
     .replace(/\b(?:part|chapter|vol(?:ume)?|episode)\.?\s*(?:\d+|[ivxlcdm]+)\b.*$/i, "")
     .replace(/\s+(?:\d+|[ivxlcdm]+)$/i, "")
     .replace(/[^a-z0-9 ]/g, " ")
@@ -150,6 +155,25 @@ export function getFranchiseKey(title, originalTitle = "") {
     .filter(Boolean)
     .sort((a, b) => a.length - b.length);
   return roots[0] || candidates[0] || "";
+}
+
+export function normalizeAwardWorkTitle(value) {
+  return String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[’']/g, "")
+    .replace(/[^a-z0-9]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+export function passesMovieVoteThreshold(work) {
+  return (Number(work.vote_count) || 0) >= 25 ||
+    (Number(work.imdb_votes) || 0) >= 1000;
+}
+
+export function passesTvVoteThreshold(work) {
+  return (Number(work.vote_count) || 0) >= 25 ||
+    (Number(work.imdb_votes) || 0) >= 1000;
 }
 
 export function quality(valid, qualityOptions = {}) {
@@ -265,16 +289,24 @@ export function quality(valid, qualityOptions = {}) {
   return clamp(normalized);
 }
 
-export function tier(label) {
-  const lower = label.toLowerCase();
+function normalizeText(value) {
+  return (value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+}
+
+export function tier(label, awardQid = "") {
+  if (awardQid && Cfg.OSCAR_QIDS?.includes(awardQid)) return "S";
+  const lower = normalizeText(label);
+  if ((Cfg.NON_ACTING_AWARD_KEYWORDS || []).some((kw) => lower.includes(kw))) return "NON_ACTING";
   for (const [awardTier, keywords] of Object.entries(Cfg.AWARD_TIER_KEYWORDS)) {
-    if (keywords.some((keyword) => lower.includes(keyword))) return awardTier;
+    if (keywords.some((keyword) => lower.includes(normalizeText(keyword)))) return awardTier;
   }
   return null;
 }
 
-function interpretationFilter(label) {
-  const lower = label.toLowerCase();
+function interpretationFilter(label, awardQid = "") {
+  if (awardQid && Cfg.OSCAR_QIDS?.includes(awardQid)) return true;
+  const lower = normalizeText(label);
+  if ((Cfg.NON_ACTING_AWARD_KEYWORDS || []).some((kw) => lower.includes(kw))) return false;
   const performanceTerms = [
     ...Cfg.AWARD_KEYWORDS.performance,
     "best actor",
@@ -292,7 +324,6 @@ function interpretationFilter(label) {
     "leading role",
     "mejor actor",
     "mejor actriz",
-    "interpretación",
     "interpretacion",
     "coppa volpi",
     "volpi cup",
@@ -308,6 +339,16 @@ function interpretationFilter(label) {
   return true;
 }
 
+export function isMajorActingAward(award) {
+  const label = award?.label || "";
+  const awardQid = award?.awardQid || "";
+  if (!interpretationFilter(label, awardQid)) return false;
+  if (awardQid && Cfg.OSCAR_QIDS?.includes(awardQid)) return true;
+  const awardTier = tier(label, awardQid);
+  return (awardTier === "S" || awardTier === "A") &&
+    /(academy|oscar|bafta|cannes|golden globe|globos? de oro|screen actors guild|\bsag\b|actor award|volpi|coppa|prix d.?interpretation)/i.test(label);
+}
+
 export function awardsScore(awards) {
   const ignored = [];
   const counted = [];
@@ -315,12 +356,17 @@ export function awardsScore(awards) {
   let wonOscar = false;
   for (const award of awards) {
     const label = award.label || "";
-    const awardTier = tier(label);
-    if (awardTier === "0") {
-      ignored.push({ label, awardQid: award.awardQid || "", kind: award.kind || "", reason: "Popularity award" });
+    const awardTier = tier(label, award.awardQid || "");
+    if (awardTier === "0" || awardTier === "NON_ACTING") {
+      ignored.push({
+        label,
+        awardQid: award.awardQid || "",
+        kind: award.kind || "",
+        reason: awardTier === "0" ? "Popularity award" : "Non-acting/non-audiovisual award"
+      });
       continue;
     }
-    if (!interpretationFilter(label) || awardTier === null) {
+    if (!interpretationFilter(label, award.awardQid || "") || awardTier === null) {
       ignored.push({ label, awardQid: award.awardQid || "", kind: award.kind || "", reason: awardTier === null ? "Not an acting award" : "Category not recognized" });
       continue;
     }
@@ -374,11 +420,14 @@ export function awardsScore(awards) {
 
   for (const award of deduplicated.values()) {
     const lower = award.label.toLowerCase();
-    const supporting = lower.includes("supporting");
+    const normalizedLabel = normalizeText(award.label);
+    const supporting = Cfg.OSCAR_SUPPORTING_QIDS?.includes(award.awardQid) ||
+      /\b(supporting|reparto|secundari[oa]|soutien|secondaire|second role)\b/.test(normalizedLabel);
     const role = supporting ? "supporting" : "lead";
-    const isOscar = (lower.includes("academy award") || lower.includes("oscar") || lower.includes("premio oscar")) &&
+    const isOscar = (award.awardQid && Cfg.OSCAR_QIDS?.includes(award.awardQid)) ||
+      ((lower.includes("academy award") || lower.includes("oscar") || lower.includes("premio oscar")) &&
       (lower.includes("actor") || lower.includes("actress") ||
-       lower.includes("performance") || lower.includes("interpretation"));
+       lower.includes("performance") || lower.includes("interpretation")));
     let points = isOscar
       ? Cfg.OSCAR_POINTS[role][award.kind]
       : Cfg.AWARD_TIERS[award.tier][role][award.kind];
@@ -411,11 +460,29 @@ export function awardsScore(awards) {
     }
     counted.push({ ...award, role, points });
   }
-  const otherAwards = ignored.filter((award) => award.reason !== "Popularity award");
+  const otherAwards = ignored.filter((award) =>
+    award.reason !== "Popularity award" &&
+    award.reason !== "Non-acting/non-audiovisual award" &&
+    (counted.length > 0 || /(film|cinema|movie|actor|actress|acting|performance|breakthrough|ensemble|cast|television|series|emmy|festival|critics|screen|guild|academy|bafta|cannes|venice|berlin|goya|cesar|feroz|saturn|sitges|satellite|gotham|spirit|national board)/i.test(award.label || ""))
+  );
   const otherAwardPoints = Math.min(
     Cfg.OTHER_AWARD_CAP || 10,
     otherAwards.length * (Cfg.OTHER_AWARD_POINTS || 0.5)
   );
+  const perOtherPoint = otherAwards.length > 0 ? Math.round((otherAwardPoints / otherAwards.length) * 100) / 100 : 0;
+  const allCountedWithOther = [
+    ...counted,
+    ...otherAwards.map((a) => ({
+      label: a.label,
+      kind: a.kind || "nominated",
+      year: a.year || "",
+      work: a.work || "",
+      tier: "Other",
+      role: (a.label || "").toLowerCase().includes("supporting") ? "supporting" : "lead",
+      points: perOtherPoint,
+      awardQid: a.awardQid || ""
+    }))
+  ];
 
   const total = counted.reduce((sum, award) => sum + award.points, 0) + otherAwardPoints;
   let score = clamp(Math.min(100, Math.log(1 + total) * 100 / Cfg.AWARD_CURVE_DENOMINATOR));
@@ -437,13 +504,14 @@ export function awardsScore(awards) {
     current[award.kind]++;
     summary.set(key, current);
   }
-  return [score, [...summary.values()], counted.length, ignored];
+  return [score, [...summary.values()], counted.length, ignored, allCountedWithOther];
 }
 
 export function versatility(valid) {
   const groups = new Set();
   for (const credit of valid) {
-    if (credit.order <= 3 && credit.vote_average >= 6.5) {
+    const effectiveOrder = credit.isAwardPromoted ? Math.min(credit.order ?? 99, 1) : (credit.order ?? 99);
+    if (effectiveOrder <= 3 && credit.vote_average >= 6.5) {
       for (const group of Cfg.GENRE_GROUPS) {
         if ((credit.genre_ids || []).some((genre) => group.ids.includes(genre))) groups.add(group.name);
       }
@@ -598,15 +666,43 @@ export function compute(person, credits, awardsInput = [], reviewsByMovie = [], 
       .filter((credit) => enrichedMovies.has(credit.id))
       .map((credit) => ({ ...credit, ...enrichedMovies.get(credit.id) }))
     : rawValid;
-  const [awardsValue, notable, awardCount, ignoredAwards] = awardsScore(awards);
+  const [awardsValue, notable, awardCount, ignoredAwards, countedAwards = []] = awardsScore(awards);
   const awardMovieNames = [...new Set(awards
     .filter((award) => award.kind === "won" && award.work)
     .map((award) => award.work))];
+  const promotedAwardWorkSet = new Set(
+    awards
+      .filter(isMajorActingAward)
+      .flatMap((award) => [
+        award.work ? normalizeAwardWorkTitle(award.work) : "",
+        award.work_imdb_id?.toLowerCase() || ""
+      ])
+      .filter(Boolean)
+  );
   qualityOptions = {
     ...qualityOptions,
     awardMovieNames: [...(qualityOptions.awardMovieNames || []), ...awardMovieNames]
   };
   const allWorks = qualityOptions.allWorks || valid;
+  // Promote any work with a major acting award/nomination to lead status even if TMDb billing order > 3
+  for (const w of allWorks) {
+    const t1 = normalizeAwardWorkTitle(w.title);
+    const t2 = normalizeAwardWorkTitle(w.original_title);
+    if ((t1 && promotedAwardWorkSet.has(t1)) || (t2 && promotedAwardWorkSet.has(t2)) ||
+      (w.imdb_id && promotedAwardWorkSet.has(w.imdb_id.toLowerCase()))) {
+      w.isAwardPromoted = true;
+      w.order = Math.min(w.order ?? 99, 1);
+    }
+  }
+  for (const w of valid) {
+    const t1 = normalizeAwardWorkTitle(w.title);
+    const t2 = normalizeAwardWorkTitle(w.original_title);
+    if ((t1 && promotedAwardWorkSet.has(t1)) || (t2 && promotedAwardWorkSet.has(t2)) ||
+      (w.imdb_id && promotedAwardWorkSet.has(w.imdb_id.toLowerCase()))) {
+      w.isAwardPromoted = true;
+      w.order = Math.min(w.order ?? 99, 1);
+    }
+  }
   qualityOptions.allWorks = allWorks;
   const [sentimentValue, excerpts] = sentiment(person.name, revMovies, reviewsByMovie, qualityOptions);
   const [commercialValue, commercialCount, commercialExcluded] =
@@ -666,9 +762,34 @@ export function compute(person, credits, awardsInput = [], reviewsByMovie = [], 
     ? Math.max(cineResult.score, combinedResult.score)
     : combinedResult.score;
 
+  // Compute franchise multipliers for leads & detailed works table
+  const workFranchiseMultipliers = new Map();
+  const leadFranchiseGroups = new Map();
+  for (const w of allWorks) {
+    const colEntry = w.collectionId || qualityOptions.collectionByMovieId?.get(w.id) || w.belongs_to_collection || null;
+    const colId = typeof colEntry === "object" ? colEntry?.id : colEntry;
+    const fallbackRoot = (w.media_type || "movie") === "movie" ? getFranchiseKey(w.title, w.original_title) : "";
+    const fId = colId ? `collection:${colId}` : fallbackRoot ? `title:${fallbackRoot}` : null;
+    if (fId) {
+      if (!leadFranchiseGroups.has(fId)) leadFranchiseGroups.set(fId, []);
+      leadFranchiseGroups.get(fId).push({ work: w, r: rating(w) });
+    }
+  }
+  for (const group of leadFranchiseGroups.values()) {
+    group.sort((a, b) => b.r - a.r);
+    group.forEach((item, idx) => {
+      const mult = idx === 0 ? 1 : idx === 1 ? 0.60 : idx === 2 ? 0.40 : idx === 3 ? 0.25 : 0.15;
+      workFranchiseMultipliers.set(`${item.work.media_type || "movie"}:${item.work.id}`, mult);
+    });
+  }
+
   const leads = [...allWorks]
-    .filter((credit) => credit.media_type === "tv" ? (credit.tvWeight || 0) >= 0.50 : credit.order <= Cfg.TOP_LEAD_MAX_ORDER)
-    .sort((a, b) => b.vote_average - a.vote_average);
+    .filter((credit) => credit.isAwardPromoted || (credit.media_type === "tv" ? (credit.tvWeight || 0) >= 0.50 : credit.order <= Cfg.TOP_LEAD_MAX_ORDER))
+    .sort((a, b) => {
+      const ma = workFranchiseMultipliers.get(`${a.media_type || "movie"}:${a.id}`) ?? 1;
+      const mb = workFranchiseMultipliers.get(`${b.media_type || "movie"}:${b.id}`) ?? 1;
+      return (rating(b) * mb) - (rating(a) * ma);
+    });
   const curatedNotes = loadCuratedNotes();
   const curated = curatedNotes[String(person.id)] || curatedNotes[person.name] || null;
   const cleanSummary = (person.biography || "")
@@ -680,6 +801,9 @@ export function compute(person, credits, awardsInput = [], reviewsByMovie = [], 
   return {
     id: person.id,
     name: person.name,
+    imdb_id: person.imdb_id || null,
+    wikidata_id: person.wikidata_id || null,
+    eligible_for_ranking: allWorks.length >= 3,
     profile: person.profile_path || null,
     summary: cleanSummary,
     score,
@@ -687,12 +811,24 @@ export function compute(person, credits, awardsInput = [], reviewsByMovie = [], 
     pillars: Object.fromEntries(Object.entries(pillars).map(([key, value]) =>
       [key, value === null ? null : value])),
     awards: notable,
+    counted_awards: countedAwards.map((a) => ({
+      label: a.label,
+      kind: a.kind,
+      year: a.year || "",
+      work: a.work || "",
+      workQid: a.workQid || "",
+      work_imdb_id: a.work_imdb_id || "",
+      tier: a.tier,
+      role: a.role,
+      points: Math.round((a.points || 0) * 100) / 100,
+      awardQid: a.awardQid || ""
+    })),
     award_count: awardCount,
     ignored_awards: ignoredAwards,
     awards_available: awardsAvailable,
     awards_status: awardsStatus,
     few_works: allWorks.length <= Cfg.FILMOGRAPHY_WORKS.few,
-    lead_movie_count: qualityOptions.leadMovieCount ?? valid.filter((credit) => credit.order <= 2).length,
+    lead_movie_count: qualityOptions.leadMovieCount ?? valid.filter((credit) => credit.isAwardPromoted || credit.order <= 3).length,
     saga_movie_count: qualityOptions.sagaMovieCount || 0,
     commercial_movie_count: commercialCount,
     commercial_excluded: commercialExcluded,
@@ -702,11 +838,34 @@ export function compute(person, credits, awardsInput = [], reviewsByMovie = [], 
     director_movie_count: qualityOptions.directorMovieCount || 0,
     curated_notes: curated ? (Array.isArray(curated) ? curated : [curated]) : [],
     excerpts,
+    works: allWorks.map((credit) => {
+      const mType = credit.media_type || "movie";
+      return {
+        id: credit.id,
+        title: credit.title,
+        media_type: mType,
+        year: (credit.release_date || "").slice(0, 4),
+        order: credit.order ?? 99,
+        is_award_promoted: Boolean(credit.isAwardPromoted),
+        franchise_multiplier: workFranchiseMultipliers.get(`${mType}:${credit.id}`) ?? 1,
+        participation_pct: mType === "tv" ? (credit.participationPct ?? null) : null,
+        tv_weight: mType === "tv" ? (credit.tvWeight ?? null) : null,
+        imdb_id: credit.imdb_id || null,
+        imdb_rating: Number(credit.imdb_rating) || null,
+        imdb_votes: Number(credit.imdb_votes) || 0,
+        tmdb_rating: Number(credit.vote_average) || 0,
+        tmdb_votes: Number(credit.vote_count) || 0,
+        final_rating: Math.round(rating(credit) * 10) / 10,
+        bayesian: Math.round(rating(credit) * 1000) / 1000,
+        genre_ids: credit.genre_ids || []
+      };
+    }),
     leads: leads.slice(0, 6).map((credit) => ({
       id: credit.id,
       title: credit.title,
       media_type: credit.media_type || "movie",
       ...(credit.media_type === "tv" && credit.participationPct != null ? { participation_pct: credit.participationPct } : {}),
+      ...(credit.isAwardPromoted ? { award_promoted: true } : {}),
       rating: Math.round(credit.vote_average * 10) / 10,
       tmdb_rating: Number(credit.vote_average) || 0,
       tmdb_votes: Number(credit.vote_count) || 0,

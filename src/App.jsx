@@ -8,6 +8,7 @@ import CompareView from "./components/CompareView.jsx";
 import DirectorModal from "./components/DirectorModal.jsx";
 import MovieModal from "./components/MovieModal.jsx";
 import ActorEmbed from "./components/ActorEmbed.jsx";
+import ActorDetailPage from "./components/ActorDetailPage.jsx";
 import { cacheActor, getCachedActor, getCachedActors, cacheDirector, getCachedDirector, getCachedDirectors, purgeStaleAniCache } from "./utils/actorCache.js";
 
 const API = "";
@@ -41,6 +42,11 @@ function getMediaRoute(pathname) {
   return { mediaType: match[1], id: Number(match[2]) };
 }
 
+function getActorDetailRoute(pathname) {
+  const match = pathname.match(/^\/actor\/detail\/([^\/]+)\/?$/);
+  return match ? match[1] : null;
+}
+
 function MainApp() {
   const [actors, setActors] = useState([]);
   const [sort, setSort] = useState("top");
@@ -48,6 +54,7 @@ function MainApp() {
   const [error, setError] = useState("");
   const [selected, setSelected] = useState(null);
   const [selectedMedia, setSelectedMedia] = useState(() => getMediaRoute(window.location.pathname));
+  const [detailActorParam, setDetailActorParam] = useState(() => getActorDetailRoute(window.location.pathname));
   const [criteria, setCriteria] = useState(false);
   const [comparisonOpen, setComparisonOpen] = useState(false);
   const [mode, setMode] = useState("Actors");
@@ -57,9 +64,24 @@ function MainApp() {
   useEffect(() => {
     const handlePopState = () => {
       setSelectedMedia(getMediaRoute(window.location.pathname));
+      setDetailActorParam(getActorDetailRoute(window.location.pathname));
     };
     window.addEventListener("popstate", handlePopState);
     return () => window.removeEventListener("popstate", handlePopState);
+  }, []);
+
+  const openActorDetail = useCallback((actorObj) => {
+    if (!actorObj?.id) return;
+    const slug = (actorObj.name || "actor").toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    const param = `${slug}-${actorObj.id}`;
+    window.history.pushState({}, "", `/actor/detail/${param}`);
+    setSelected(null);
+    setDetailActorParam(param);
+  }, []);
+
+  const closeActorDetail = useCallback(() => {
+    window.history.pushState({}, "", "/");
+    setDetailActorParam(null);
   }, []);
 
   const openMovie = useCallback((id, title = "", mediaType = "movie") => {
@@ -224,9 +246,41 @@ function MainApp() {
   };
 
   const shown = useMemo(() => {
-    const list = mode === "Directors" ? [...directors] : [...actors];
+    const list = mode === "Directors"
+      ? [...directors]
+      : [...actors].filter((a) => a.eligible_for_ranking !== false && (a.valid_work_count ?? 3) >= 3);
     return list.sort(sort === "az" ? (a, b) => a.name.localeCompare(b.name) : (a, b) => b.score - a.score);
   }, [actors, sort, mode, directors]);
+
+  if (detailActorParam) {
+    return (
+      <>
+        <ActorDetailPage
+          actorParam={detailActorParam}
+          onBack={closeActorDetail}
+          onOpenMovie={(movieId, title, mediaType) => openMovie(movieId, title, mediaType)}
+        />
+        {selectedMedia && (
+          <MovieModal
+            movieId={selectedMedia.id}
+            mediaType={selectedMedia.mediaType}
+            onClose={closeMovie}
+            onSelectPerson={({ id, type }) => {
+              closeMovie();
+              closeActorDetail();
+              if (type === "Director") {
+                setMode("Directors");
+                openDirector(id);
+              } else {
+                setMode("Actors");
+                openActor(id);
+              }
+            }}
+          />
+        )}
+      </>
+    );
+  }
 
   return (
     <div className="min-h-screen overflow-x-clip">
@@ -304,7 +358,7 @@ function MainApp() {
 
       {selected && (mode === "Directors"
         ? <DirectorModal director={selected} isDetailed={isDetailedScore} onClose={() => setSelected(null)} onOpenMovie={(movieId, title, mediaType) => openMovie(movieId, title, mediaType)} />
-        : <ActorModal actor={selected} isDetailed={isDetailedScore} onClose={() => setSelected(null)} onOpenMovie={(movieId, title, mediaType) => openMovie(movieId, title, mediaType)} />)}
+        : <ActorModal actor={selected} isDetailed={isDetailedScore} onClose={() => setSelected(null)} onOpenMovie={(movieId, title, mediaType) => openMovie(movieId, title, mediaType)} onOpenDetail={openActorDetail} />)}
       {selectedMedia && (
         <MovieModal
           movieId={selectedMedia.id}

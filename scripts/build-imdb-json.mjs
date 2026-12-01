@@ -6,7 +6,7 @@ import readline from "node:readline";
 const IMDB_RATINGS_URL = "https://datasets.imdbws.com/title.ratings.tsv.gz";
 const IMDB_BASICS_URL = "https://datasets.imdbws.com/title.basics.tsv.gz";
 const OUTPUT_FILE = process.argv[2] || "imdb-ratings.json";
-const MIN_VOTES = 300;
+const MIN_VOTES = 100;
 
 const ALLOWED_TYPES = new Set(["movie", "tvSeries", "tvMiniSeries"]);
 const EXCLUDED_GENRES = new Set(["Documentary", "News", "Talk-Show", "Reality-TV", "Game-Show"]);

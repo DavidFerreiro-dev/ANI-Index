@@ -3,9 +3,9 @@ const DIRECTOR_CACHE_PREFIX = "actor-merit-ranker:director:";
 const DYNAMIC_ACTORS_KEY = "ani_dynamic_seeds";
 const hasValidWorks = (profile) =>
   Number.isFinite(Number(profile?.valid_work_count)) && Number(profile.valid_work_count) > 0;
-export const SCORING_VERSION = "26.5";
-export const DIRECTOR_SCORING_VERSION = "Director Scoring version 5.2";
-export const ANI_ALGO_VERSION = "actors-v26.5_directors-v5.2";
+export const SCORING_VERSION = "29";
+export const DIRECTOR_SCORING_VERSION = "Director Scoring version 6";
+export const ANI_ALGO_VERSION = "actors-v29_directors-v6";
 const ANI_ALGO_VERSION_KEY = "ani_algo_version";
 
 export function purgeStaleAniCache() {
@@ -24,12 +24,28 @@ export function purgeStaleAniCache() {
 
 export function isActorValid(actor) {
   if (!actor || typeof actor !== "object") return false;
-  return actor.scoring_version === SCORING_VERSION && hasValidWorks(actor);
+  return actor.scoring_version === SCORING_VERSION &&
+    hasValidWorks(actor) &&
+    Boolean(actor.profile) &&
+    Array.isArray(actor.works) &&
+    actor.works.length > 0 &&
+    actor.score != null &&
+    Number.isFinite(Number(actor.score)) &&
+    actor.pillars &&
+    actor.awards_status !== "unavailable";
 }
 
 export function isDirectorValid(dir) {
   if (!dir || typeof dir !== "object") return false;
-  return dir.scoring_version === DIRECTOR_SCORING_VERSION && hasValidWorks(dir);
+  return dir.scoring_version === DIRECTOR_SCORING_VERSION &&
+    hasValidWorks(dir) &&
+    Boolean(dir.profile) &&
+    Array.isArray(dir.leads) &&
+    dir.leads.length > 0 &&
+    dir.score != null &&
+    Number.isFinite(Number(dir.score)) &&
+    dir.pillars &&
+    dir.awards_status !== "unavailable";
 }
 
 export function getCachedActor(id) {
@@ -112,6 +128,10 @@ export function getCachedDirector(id) {
     const raw = localStorage.getItem(DIRECTOR_CACHE_PREFIX + id);
     if (!raw) return null;
     const director = JSON.parse(raw);
+    if (director.awards_status === "unavailable") {
+      localStorage.removeItem(DIRECTOR_CACHE_PREFIX + id);
+      return null;
+    }
     if (!director || !director.score) return null;
     if (!isDirectorValid(director)) {
       localStorage.removeItem(DIRECTOR_CACHE_PREFIX + id);
@@ -139,7 +159,8 @@ export function getCachedDirectors() {
 }
 
 export function cacheDirector(director) {
-  if (!director?.id || !director?.score || !isDirectorValid(director)) return;
+  if (!director?.id || !Number.isFinite(Number(director.score)) || !isDirectorValid(director)) return;
+  if (director.awards_status === "unavailable") return;
   try {
     localStorage.setItem(DIRECTOR_CACHE_PREFIX + director.id, JSON.stringify(director));
   } catch {}

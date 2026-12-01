@@ -283,7 +283,11 @@ export async function buildDirector(id, attempt = 0) {
     : 0;
 
   const [awards, notableRaw, ignored] = await Promise.all([
-    fetchAwards(external.wikidata_id, { name: personData.name, birth: personData.birthday }),
+    fetchAwards(external.wikidata_id, {
+      name: personData.name,
+      birth: personData.birthday,
+      imdbId: external.imdb_id
+    }),
     Promise.resolve([]),
     Promise.resolve([])
   ]);
@@ -317,12 +321,14 @@ export async function buildDirector(id, attempt = 0) {
     profile: personData.profile_path || null,
     summary: (personData.biography || "").replace(/\u00a0/g, " ").normalize("NFKC").trim().slice(0, 320),
     score,
-    scoring_version: "Director Scoring version 5.2",
+    scoring_version: "Director Scoring version 6",
     mode: "Directors",
     pillars: Object.fromEntries(Object.entries(pillars).map(([key, value]) => [key, value])),
     valid_work_count: valid.length,
     written_movie_count: writtenCount,
     award_count: notable.filter((award) => award.won > 0).length,
+    awards_available: awards.available !== false,
+    awards_status: awards.status || "available",
     awards,
     notable_awards: notable,
     ignored_awards: ignoredAwards,

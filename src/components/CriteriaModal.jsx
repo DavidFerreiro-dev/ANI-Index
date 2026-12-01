@@ -3,7 +3,7 @@ import { X, Award, Film, DollarSign, MessageSquare, Compass, BookOpen, Layers } 
 import ScoreBadge from "./ScoreBadge.jsx";
 
 const FALLBACK = {
-  SCORING_VERSION: "26.5",
+  SCORING_VERSION: "29",
   WEIGHTS: { quality: 0.40, awards: 0.30, versatility: 0.10, sentiment: 0.10, commercial: 0.10 },
   QUALITY: { minimum: 6.0, maximum: 7.8, manyMaxWorks: 8, finalScoreCap: 100 },
   FILMOGRAPHY_WORKS: { few: 6, many: 14 },
@@ -52,21 +52,21 @@ export default function CriteriaModal({ onClose, mode = "Actors" }) {
         <div className="mt-5 inline-flex max-w-full rounded-xl border border-line bg-card/60 p-1" role="tablist">
           <button role="tab" aria-selected={activeTab === "Actors"} onClick={() => setActiveTab("Actors")}
                   className={`rounded-lg px-4 py-2 text-xs sm:text-sm font-bold transition ${activeTab === "Actors" ? "bg-sky-400 text-sky-950 shadow" : "text-slate-300 hover:text-white"}`}>
-            ANI Index — Actors (v26)
+            ANI Index — Actors (v29)
           </button>
           <button role="tab" aria-selected={activeTab === "Directors"} onClick={() => setActiveTab("Directors")}
                   className={`rounded-lg px-4 py-2 text-xs sm:text-sm font-bold transition ${activeTab === "Directors" ? "bg-sky-400 text-sky-950 shadow" : "text-slate-300 hover:text-white"}`}>
-            ANI Index — Directors (v5)
+            ANI Index — Directors (v6)
           </button>
         </div>
 
         {activeTab === "Directors" ? (
           /* ========================================================================= */
-          /*                           DIRECTORS CRITERIA (v5)                           */
+          /*                           DIRECTORS CRITERIA (v6)                           */
           /* ========================================================================= */
           <div className="mt-6 space-y-6">
             <div className="rounded-xl border border-sky-500/20 bg-sky-950/20 p-4 text-xs sm:text-sm text-sky-200">
-              <strong className="text-sky-300">Model Definition:</strong> Director Scoring version 5.2 evaluates feature films, TV series, and miniseries using a direct <strong>60% IMDb / 40% TMDb</strong> rating blend, without vote-volume smoothing, across five pillars: Filmography Quality &amp; Consistency (40%), Awards &amp; Festivals Prestige (25%), Commercial Impact (15%), Authorship &amp; Versatility (10%), and Cultural Legacy (10%).
+              <strong className="text-sky-300">Model Definition:</strong> Director Scoring version 6 evaluates feature films, TV series, and miniseries using a direct <strong>60% IMDb / 40% TMDb</strong> rating blend, without vote-volume smoothing, across five pillars: Filmography Quality &amp; Consistency (40%), Awards &amp; Festivals Prestige (25%), Commercial Impact (15%), Authorship &amp; Versatility (10%), and Cultural Legacy (10%).
             </div>
 
             {/* Pillar Breakdown Table */}
@@ -223,28 +223,38 @@ export default function CriteriaModal({ onClose, mode = "Actors" }) {
             </div>
 
             <p className="mt-6 border-t border-line pt-4 text-xs text-slate-500 flex items-center justify-between">
-              <span>ANI Index — Directors v5</span>
+              <span>ANI Index — Directors v6</span>
               <a href="/docs" target="_blank" rel="noreferrer" className="text-sky-400 hover:underline">Full Technical Docs →</a>
             </p>
           </div>
         ) : (
           /* ========================================================================= */
-          /*                              ACTORS CRITERIA (v26)                          */
+          /*                              ACTORS CRITERIA (v29)                          */
           /* ========================================================================= */
           <div className="mt-6 space-y-6">
             <div className="rounded-xl border border-sky-500/20 bg-sky-950/20 p-4 text-xs sm:text-sm text-sky-200">
-              <strong className="text-sky-300">Model Definition:</strong> Actor Scoring version 26 evaluates acting careers across cinema, TV series, and miniseries using direct IMDb/TMDb ratings without vote-volume smoothing: Filmography Quality (40%), Awards Prestige (30%), Commercial Impact (10%), Critical Sentiment (10%), and Genre Versatility (10%).
+              <strong className="text-sky-300">Model Definition:</strong> Actor Scoring version 29 evaluates acting careers across cinema, TV series, and miniseries using direct IMDb/TMDb ratings after minimum-vote eligibility checks: Filmography Quality (40%), Awards Prestige (30%), Commercial Impact (10%), Critical Sentiment (10%), and Genre Versatility (10%).
             </div>
             <div className="rounded-xl border border-cyan-400/20 bg-cyan-950/20 p-4 text-xs sm:text-sm text-slate-200">
-              <strong className="text-cyan-200">Badge tiers:</strong> Pure Diamond (93–100) uses the exclusive rotated diamond; Pseudodiamond (90–92) keeps the standard circle with the ice-cyan diamond palette; Gold (80–89) remains circular and gold. Movie/TV detail sheets always show IMDb and TMDb ratings with vote counts plus the weighted final rating; project tooltips show <code>IMDb X.X · TMDb X.X → Final X.X</code>.
+              <strong className="text-cyan-200">Badge tiers:</strong> Pure Diamond uses the exclusive rotated diamond when the displayed score rounds to <strong>93 or higher</strong> (score ≥ 92.5); Pseudodiamond is circular for rounded scores 90–92; Gold (80–89) remains circular and gold. Project lists show IMDb ratings in yellow and TMDb ratings in blue; detailed views retain vote counts and weighted ratings.
             </div>
 
-            {/* TV & Hybrid Source Rules (v26.5) */}
+            <div className="rounded-xl border border-amber-400/20 bg-amber-950/15 p-4 text-xs sm:text-sm space-y-1.5">
+              <div className="font-bold text-white">Premios verificados y protección de papeles protagonistas</div>
+              <ul className="list-disc space-y-1 pl-5 text-slate-300">
+                <li>Wikidata se consulta mediante <code className="text-sky-300">P166</code> (premios ganados) y <code className="text-sky-300">P1411</code> (nominaciones); se conservan obra (<code className="text-sky-300">P1686</code>) e identificador IMDb. El Q-ID se resuelve desde TMDb, IMDb o nombre/fecha de nacimiento. Errores de red, timeout y límites de tasa se reintentan y dejan los premios como no disponibles, nunca como cero definitivo en caché.</li>
+                <li>Un premio o nominación actoral relevante de Óscar, Cannes, BAFTA, Globos de Oro o SAG promueve la obra vinculada a papel protagonista, incluso con <code className="text-sky-300">order &gt; 3</code>.</li>
+                <li>Solo cuentan películas estrenadas, con fecha válida y duración de al menos 45 minutos cuando se conoce. Todos los papeles, incluidos los promocionados por premios, y las series requieren <strong>25 votos TMDb o 1.000 IMDb</strong>. Ningún rol o nominación evita estos mínimos.</li>
+                <li>La saga conserva todas sus obras y aplica pesos decrecientes (mejor a peor): <strong>100% → 60% → 40% → 25% → 15%</strong> en calidad y Top lead projects. Las fórmulas y pesos base de los pilares no cambian.</li>
+              </ul>
+            </div>
+
+            {/* TV & Hybrid Source Rules (v29) */}
             <div className="rounded-xl border border-line/70 bg-card/40 p-4 text-xs sm:text-sm space-y-1.5">
-              <div className="font-bold text-white">TV Series, Miniseries &amp; Direct Rating Blending (v26.5)</div>
+              <div className="font-bold text-white">TV Series, Miniseries &amp; Direct Rating Blending (v29)</div>
               <ul className="list-disc space-y-1 pl-5 text-slate-300">
                 <li><strong>Source Weighting:</strong> Films blend <strong>60% IMDb / 40% TMDb</strong>; TV series &amp; miniseries blend <strong>75% IMDb / 25% TMDb</strong> directly, with instant 100% TMDb fallback when IMDb data is unavailable. Vote counts do not smooth ratings.</li>
-                <li><strong>TV Vote Threshold:</strong> TV series qualify with <code className="text-sky-300 font-mono">TMDb votes ≥ 50</code> or <code className="text-sky-300 font-mono">IMDb votes ≥ 1,000</code>.</li>
+                <li><strong>TV Vote Threshold:</strong> TV series qualify with <code className="text-sky-300 font-mono">TMDb votes ≥ 25</code> or <code className="text-sky-300 font-mono">IMDb votes ≥ 1,000</code>.</li>
                 <li><strong>Episode Participation Brackets (excluding Season 0 specials):</strong> <code className="text-sky-300 font-mono">&lt; 35%</code> discarded · <code className="text-sky-300 font-mono">35–49% → 0.35</code> · <code className="text-sky-300 font-mono">50–74% → 0.50</code> · <code className="text-sky-300 font-mono">75–89% → 0.75</code> · <code className="text-sky-300 font-mono">90–100% → 1.00</code> (full lead weight).</li>
                 <li><strong>Non-Penalization Rule:</strong> Final score is <code className="text-sky-300 font-mono">max(scoreBaseCine, scoreConSeries)</code>, and TV series below the actor's cinema mean rating are ignored in consistency so TV can only boost or preserve the film score.</li>
                 <li><strong>Strict Exclusions:</strong> Documentary (<code className="text-sky-300 font-mono">99</code>), News (<code className="text-sky-300 font-mono">10763</code>), Reality (<code className="text-sky-300 font-mono">10764</code>), Talk Show (<code className="text-sky-300 font-mono">10767</code>), Game-Show, TV Movie (<code className="text-sky-300 font-mono">10770</code>), voice-only roles, <code className="text-sky-300 font-mono">tvEpisode</code>, non-fictional credits (<code className="text-sky-300 font-mono">Self/Himself/Herself/Narrator/Host/Guest/Contestant</code>), and wrestling/MMA events (WWE, UFC, WrestleMania, etc.) are discarded.</li>
@@ -450,7 +460,7 @@ export default function CriteriaModal({ onClose, mode = "Actors" }) {
             ))}
           </div>
           <p className="mt-3 text-xs text-slate-400">
-            <strong>Pure Diamond (93–100):</strong> reserved for the highest tier and shown with the crystalline diamond shape. <strong>Pseudodiamond (90–92):</strong> circular badge in the ice-cyan diamond palette. <strong>Gold (80–89):</strong> World-class elite careers. <strong>Silver (60–79):</strong> Solid professional careers and box office anchors. <strong>Bronze (40–59):</strong> Mixed filmographies or early career phases.
+            <strong>Pure Diamond (rounded score ≥ 93):</strong> reserved for the highest tier and shown with the crystalline diamond shape. <strong>Pseudodiamond (rounded score 90–92):</strong> circular badge in the ice-cyan diamond palette. <strong>Gold (80–89):</strong> World-class elite careers. <strong>Silver (60–79):</strong> Solid professional careers and box office anchors. <strong>Bronze (40–59):</strong> Mixed filmographies or early career phases.
           </p>
         </div>
 

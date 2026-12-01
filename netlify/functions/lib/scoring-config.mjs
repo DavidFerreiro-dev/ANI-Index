@@ -1,11 +1,11 @@
 export const SCORING_CONFIG = {
-  SCORING_VERSION: "26.5",
+  SCORING_VERSION: "29",
   WEIGHTS: { quality: 0.40, awards: 0.30, versatility: 0.10, sentiment: 0.10, commercial: 0.10 },
   QUALITY: { minimum: 6.0, maximum: 7.8, manyMaxWorks: 8, finalScoreCap: 100 },
   FILMOGRAPHY_WORKS: { few: 6, many: 14 },
   CREDIT_WEIGHTS: { order0: 1.0, order1: 0.8, order2: 0.60, order3to5: 0.35, minor: 0.10 },
   DIRECTOR_MULTIPLIER: 1.25,
-  TOP_LEAD_MAX_ORDER: 1,
+  TOP_LEAD_MAX_ORDER: 3,
   AWARD_MOVIE_MULTIPLIER: 1.15,
   VOTING_THRESHOLD: 50,
   COMMERCIAL_REVENUE_MIN_LOG: 7,
@@ -40,11 +40,22 @@ export const SCORING_CONFIG = {
     performance: ["actor", "actress", "performance", "interpretation", "cast", "ensemble"],
     excluded: ["director", "picture", "screenplay", "score", "song", "editing", "producer", "documentary", "short"]
   },
+  OSCAR_QIDS: ["Q103916", "Q103618", "Q106291", "Q106301"],
+  OSCAR_SUPPORTING_QIDS: ["Q106291", "Q106301"],
+  NON_ACTING_AWARD_KEYWORDS: [
+    "grammy", "latin grammy", "billboard", "bet award", "bet hip hop", "american music",
+    "iheartradio", "brit award", "juno award", "nme award", "soul train", "vma", "ema",
+    "mtv", "kids' choice", "kids choice", "teen choice", "people's choice", "peoples choice",
+    "nickelodeon", "razzie", "golden raspberry", "cfda", "espy", "pulitzer", "nobel",
+    "booker", "album of the year", "record of the year", "song of the year", "music video",
+    "best rap", "best hip hop", "best r&b", "best pop", "best rock", "best country",
+    "best jazz", "fashion", "style icon", "athlete", "sports", "olympic", "world cup"
+  ],
   AWARD_TIER_KEYWORDS: {
     "0": ["kids' choice", "kids choice", "teen choice", "mtv", "people's choice", "peoples choice", "nickelodeon", "razzie", "golden raspberry"],
     B: ["sitges", "saturn award", "saturn awards", "satellite", "nyfcc", "lafca", "national board of review", "national society of film critics", "new york film critics", "los angeles film critics", "london film critics", "gotham"],
     S: ["academy award", "oscar", "premio oscar", "bafta", "volpi cup", "coppa volpi", "silver bear", "goya award", "premio goya", "cannes film festival award", "prix d'interprétation", "festival de cannes"],
-    A: ["golden globe", "primetime emmy", "screen actors guild", "sag award", "actor award", "critics' choice", "critics choice", "césar", "cesar award", "premios feroz", "feroz award", "independent spirit", "gotham award", "gotham awards", "british independent film", "bifa"]
+    A: ["golden globe", "globo de oro", "globos de oro", "primetime emmy", "screen actors guild", "sag award", "actor award", "critics' choice", "critics choice", "césar", "cesar award", "premios feroz", "feroz award", "independent spirit", "gotham award", "gotham awards", "british independent film", "bifa"]
   },
   GENRE_GROUPS: [
     { name: "Action/Adventure", ids: [28, 12] },

@@ -1,11 +1,11 @@
-import { Code2, X } from "lucide-react";
+import { Code2, SlidersHorizontal, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import ScoreBadge from "./ScoreBadge.jsx";
 import { formatAniScore } from "../utils/aniScore.js";
 import EmbedDialog from "./EmbedDialog.jsx";
-import { formatProjectRating } from "../utils/projectRatingTooltip.js";
+import ProjectRatingPair from "./ProjectRatingPair.jsx";
 
-export default function ActorModal({ actor, onClose, onOpenMovie, isDetailed = false }) {
+export default function ActorModal({ actor, onClose, onOpenMovie, onOpenDetail, isDetailed = false }) {
   const [config, setConfig] = useState(null);
   const [embedOpen, setEmbedOpen] = useState(false);
   useEffect(() => {
@@ -19,7 +19,7 @@ export default function ActorModal({ actor, onClose, onOpenMovie, isDetailed = f
     ["sentiment", "Critical Sentiment", weights.sentiment],
     ["commercial", "Commercial Impact", weights.commercial],
   ];
-  const notable = (actor.awards || []).filter((a) => a.tier === "S" || a.tier === "A" || a.tier === "B");
+  const notable = (actor.awards || []).filter((award) => ["S", "A", "B"].includes(award.tier));
   const leadAwards = notable.filter((award) => award.role === "lead");
   const supportingAwards = notable.filter((award) => award.role === "supporting");
 
@@ -64,7 +64,13 @@ export default function ActorModal({ actor, onClose, onOpenMovie, isDetailed = f
           </div>
         </div>
 
-        <div className="mt-5 flex justify-end">
+        <div className="mt-5 flex flex-wrap justify-end gap-2">
+          {onOpenDetail && (
+            <button type="button" onClick={() => onOpenDetail(actor)}
+                    className="inline-flex items-center gap-2 rounded-full border border-emerald-400/50 bg-emerald-400/10 px-4 py-2 text-sm font-bold text-emerald-300 transition hover:bg-emerald-400/20">
+              <SlidersHorizontal size={16} /> Full Audit &amp; Simulator
+            </button>
+          )}
           <button type="button" onClick={() => setEmbedOpen(true)}
                   className="inline-flex items-center gap-2 rounded-full border border-sky-400/50 bg-sky-400/10 px-4 py-2 text-sm font-bold text-sky-300 transition hover:bg-sky-400/20">
             <Code2 size={16} /> Embed
@@ -79,16 +85,16 @@ export default function ActorModal({ actor, onClose, onOpenMovie, isDetailed = f
           , and {actor.award_count ?? 0} counted acting awards.
         </p>
         <div className="mt-3.5 space-y-3.5">
-          {pillars.map(([k, label, w]) => {
-            const v = actor.pillars?.[k];
+          {pillars.map(([key, label, weight]) => {
+            const value = actor.pillars?.[key];
             return (
-              <div key={k}>
+              <div key={key}>
                 <div className="flex justify-between text-sm sm:text-base">
-                  <span className="font-semibold text-slate-200">{label} <span className="text-xs sm:text-sm font-normal text-slate-400">({Math.round(w * 100)}%)</span></span>
-                  <span className="font-extrabold text-white">{v === null ? "Not enough review data" : formatAniScore(v, isDetailed)}</span>
+                  <span className="font-semibold text-slate-200">{label} <span className="text-xs sm:text-sm font-normal text-slate-400">({Math.round(weight * 100)}%)</span></span>
+                  <span className="font-extrabold text-white">{value === null ? "Not enough review data" : formatAniScore(value, isDetailed)}</span>
                 </div>
                 <div className="mt-1.5 h-2.5 overflow-hidden rounded-full bg-card">
-                  <div className="h-full rounded-full bg-sky-400 transition-all duration-500" style={{ width: `${v ?? 0}%` }} />
+                  <div className="h-full rounded-full bg-sky-400 transition-all duration-500" style={{ width: `${value ?? 0}%` }} />
                 </div>
               </div>
             );
@@ -100,7 +106,7 @@ export default function ActorModal({ actor, onClose, onOpenMovie, isDetailed = f
         {(actor.ignored_awards?.length || 0) > 0 && (
           <details className="mt-3 text-xs sm:text-sm text-slate-400">
             <summary className="cursor-pointer font-medium hover:text-slate-200">Other awards found: {actor.ignored_awards.length}</summary>
-            <ul className="mt-2 space-y-1 rounded-xl border border-line/60 bg-card/40 p-3 max-h-48 overflow-y-auto">
+            <ul className="mt-2 max-h-48 space-y-1 overflow-y-auto rounded-xl border border-line/60 bg-card/40 p-3">
               {actor.ignored_awards.map((award, index) => (
                 <li key={`${award.awardQid}-${award.label}-${index}`} className="break-words text-slate-300">
                   {award.label || "Unnamed award"} — {award.kind || "unknown"}{award.awardQid ? ` (${award.awardQid})` : ""}
@@ -117,17 +123,17 @@ export default function ActorModal({ actor, onClose, onOpenMovie, isDetailed = f
         {actor.awards_available === false ? (
           <p className="mt-2 text-sm text-amber-300">Awards data unavailable for this actor.</p>
         ) : (
-          <div className="mt-3 grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+          <div className="mt-3 grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6">
             {[["Lead", leadAwards], ["Supporting", supportingAwards]].map(([title, awards]) => (
               <div key={title} className="rounded-xl border border-line/60 bg-card/30 p-3.5 sm:p-4">
                 <h4 className="mb-2 text-sm font-bold text-sky-300">{title}</h4>
                 {awards.length === 0 ? <p className="text-xs sm:text-sm text-slate-500">No notable awards found.</p> : (
                   <ul className="space-y-2 text-xs sm:text-sm">
-                    {awards.slice(0, 8).map((a) => (
-                      <li key={`${a.label}-${a.role}`} className="flex items-start justify-between gap-3 border-b border-line/40 pb-2">
-                        <span className="text-slate-200 leading-snug">{a.label}</span>
-                        <span className="shrink-0 text-right text-slate-400 font-medium">
-                          {a.won > 0 && `${a.won} won`}{a.won > 0 && a.nominated > 0 && ", "}{a.nominated > 0 && `${a.nominated} nom`}
+                    {awards.slice(0, 8).map((award) => (
+                      <li key={`${award.label}-${award.role}`} className="flex items-start justify-between gap-3 border-b border-line/40 pb-2">
+                        <span className="leading-snug text-slate-200">{award.label}</span>
+                        <span className="shrink-0 text-right font-medium text-slate-400">
+                          {award.won > 0 && `${award.won} won`}{award.won > 0 && award.nominated > 0 && ", "}{award.nominated > 0 && `${award.nominated} nom`}
                         </span>
                       </li>
                     ))}
@@ -155,9 +161,9 @@ export default function ActorModal({ actor, onClose, onOpenMovie, isDetailed = f
         <h3 className="mt-7 sm:mt-8 text-base sm:text-lg font-bold text-white">Critical excerpts</h3>
         {(actor.excerpts?.length || 0) === 0 ? <p className="mt-2 text-xs sm:text-sm text-slate-500">Not enough reviews mention this actor.</p> : (
           <div className="mt-3 space-y-3">
-            {actor.excerpts.map((e, i) => (
-              <blockquote key={i} className="border-l-2 border-sky-400 bg-card/20 py-1.5 pl-4 rounded-r-lg text-xs sm:text-sm italic text-slate-300">
-                “{e.text}”<footer className="mt-1 text-xs not-italic text-slate-400">Review of {e.movie}</footer>
+            {actor.excerpts.map((excerpt, index) => (
+              <blockquote key={index} className="rounded-r-lg border-l-2 border-sky-400 bg-card/20 py-1.5 pl-4 text-xs sm:text-sm italic text-slate-300">
+                “{excerpt.text}”<footer className="mt-1 text-xs not-italic text-slate-400">Review of {excerpt.movie}</footer>
               </blockquote>
             ))}
           </div>
@@ -171,20 +177,22 @@ export default function ActorModal({ actor, onClose, onOpenMovie, isDetailed = f
                 type="button"
                 onClick={() => onOpenMovie?.(m.id, m.title, m.media_type || "movie")}
                 className="flex w-full items-center justify-between gap-3 rounded-xl border border-line/60 bg-card/40 px-3.5 py-2.5 text-left text-sm transition hover:border-sky-500/50 hover:bg-card/70 focus:outline-none focus:ring-2 focus:ring-sky-400/70"
-                title={`View ${m.title} cast and ratings · ${formatProjectRating(m)}`}
+                title={`View ${m.title} cast and ratings`}
               >
-                <span className="flex min-w-0 items-center gap-2">
-                  <span className="truncate font-medium text-slate-200">{m.title}{m.year && <span className="text-slate-500 text-xs"> ({m.year})</span>}</span>
-                  {m.media_type === "tv" && (
-                    <span
-                      className="shrink-0 rounded bg-sky-500/15 border border-sky-500/30 px-1.5 py-0.5 text-[10px] font-bold text-sky-300"
-                      title={m.participation_pct != null ? `${m.participation_pct}% de episodios` : "Serie de TV"}
-                    >
-                      TV{m.participation_pct != null ? ` ${m.participation_pct}%` : ""}
-                    </span>
-                  )}
+                <span className="flex min-w-0 flex-1 items-center gap-1.5">
+                  <span className="flex min-w-0 flex-1 items-center gap-2">
+                    <span className="min-w-0 flex-1 truncate font-medium text-slate-200">{m.title}{m.year && <span className="text-slate-500 text-xs"> ({m.year})</span>}</span>
+                    {m.media_type === "tv" && (
+                      <span
+                        className="shrink-0 rounded bg-sky-500/15 border border-sky-500/30 px-1.5 py-0.5 text-[10px] font-bold text-sky-300"
+                        title={m.participation_pct != null ? `${m.participation_pct}% de episodios` : "Serie de TV"}
+                      >
+                        TV{m.participation_pct != null ? ` ${m.participation_pct}%` : ""}
+                      </span>
+                    )}
+                  </span>
+                  <ProjectRatingPair project={m} />
                 </span>
-                <span className="shrink-0 rounded bg-sky-950/70 border border-sky-800/40 px-2 py-0.5 text-xs font-bold text-sky-400">{m.rating}</span>
               </button>
             </li>
           ))}

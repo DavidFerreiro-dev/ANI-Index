@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ANI Index — Documentación Técnica (Actors v26 / Directors v5)</title>
+  <title>ANI Index — Documentación Técnica (Actors v29 / Directors v6)</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <style>
     :root {
@@ -418,7 +418,7 @@
       <a href="/" class="brand">
         <img src="/favicon.svg" alt="" width="22" height="22" />
         <span>ANI Index Docs</span>
-        <span class="brand-badge">Actors v26 · Directors v5</span>
+        <span class="brand-badge">Actors v29 · Directors v6</span>
       </a>
     </div>
     <div class="topbar-actions">
@@ -442,17 +442,18 @@
     </div>
 
     <div class="pkg-group">
-      <div class="pkg-title">net.estudiosriva.ani.actors.v26</div>
-      <a href="#actors-spec" class="nav-link"><span>ActorScoringV26</span><span class="tag tag-v26">v26</span></a>
+      <div class="pkg-title">net.estudiosriva.ani.actors.v29</div>
+      <a href="#actors-spec" class="nav-link"><span>ActorScoringV29</span><span class="tag tag-v26">v29</span></a>
       <a href="#actors-bayes" class="nav-link"><span>DirectRatingBlend</span><span class="tag tag-v26">60/40</span></a>
       <a href="#actors-quality" class="nav-link"><span>FilmographyQuality</span><span class="tag tag-v26">40%</span></a>
-      <a href="#actors-tv" class="nav-link"><span>TvSeriesRulesV26</span><span class="tag tag-v26">TV</span></a>
+      <a href="#actors-award-roles" class="nav-link"><span>AwardsAndLeadRoles</span><span class="tag tag-v26">P166/P1411</span></a>
+      <a href="#actors-tv" class="nav-link"><span>TvSeriesRulesV29</span><span class="tag tag-v26">TV</span></a>
       <a href="#actors-pillars" class="nav-link"><span>AwardsCommercialSentiment</span><span class="tag tag-v26">60%</span></a>
     </div>
 
     <div class="pkg-group">
-      <div class="pkg-title">net.estudiosriva.ani.directors.v5</div>
-      <a href="#directors-spec" class="nav-link"><span>DirectorScoringV5</span><span class="tag tag-v5">v5</span></a>
+      <div class="pkg-title">net.estudiosriva.ani.directors.v6</div>
+      <a href="#directors-spec" class="nav-link"><span>DirectorScoringV6</span><span class="tag tag-v5">v6</span></a>
       <a href="#directors-quality" class="nav-link"><span>PeakAndConsistency</span><span class="tag tag-v5">70/30</span></a>
       <a href="#directors-tv" class="nav-link"><span>TvAndFranchiseCap</span><span class="tag tag-v5">TV</span></a>
       <a href="#directors-pillars" class="nav-link"><span>AuthorshipAndLegacy</span><span class="tag tag-v5">25/75</span></a>
@@ -470,11 +471,11 @@
       <div class="pkg-breadcrumb">Package net.estudiosriva.ani · Artistic &amp; Narrative Index</div>
       <h1>Especificación Técnica del Motor ANI Index</h1>
       <p>
-        Documentación formal de arquitectura, fuentes híbridas de datos (IMDb + TMDb + Wikidata), reglas de inclusión de cine y series de televisión, y fórmulas matemáticas exactas para <strong>Actores v26</strong> y <strong>Directores v5</strong>.
+        Documentación formal de arquitectura, fuentes híbridas de datos (IMDb + TMDb + Wikidata), reglas de inclusión de cine y series de televisión, y fórmulas matemáticas exactas para <strong>Actores v29</strong> y <strong>Directores v6</strong>.
       </p>
       <div class="jdoc-meta">
-        <span class="annotation">@ActorsVersion("26")</span>
-        <span class="annotation">@DirectorsVersion("5")</span>
+        <span class="annotation">@ActorsVersion("29")</span>
+        <span class="annotation">@DirectorsVersion("6")</span>
         <span class="annotation">@DualSource("60% IMDb / 40% TMDb")</span>
         <span class="annotation">@MediaScope("movie, tvSeries, tvMiniSeries")</span>
         <span class="annotation">@MathFrozen("true")</span>
@@ -494,7 +495,7 @@
         <div class="flow-node">
           <div class="step">01 · BATCH DIARIO (05:00 UTC)</div>
           <div class="title">GitHub Actions + IMDb TSV</div>
-          <div class="desc">Descarga <code>title.ratings.tsv.gz</code> y <code>title.basics.tsv.gz</code>, filtra <code>movie</code>, <code>tvSeries</code> y <code>tvMiniSeries</code> (≥300 votos) y publica <code>imdb-ratings.json</code> en la rama orphan <code>data</code>.</div>
+          <div class="desc">Descarga <code>title.ratings.tsv.gz</code> y <code>title.basics.tsv.gz</code>, filtra <code>movie</code>, <code>tvSeries</code> y <code>tvMiniSeries</code> (≥100 votos para admitir el umbral indie IMDb) y publica <code>imdb-ratings.json</code> en la rama orphan <code>data</code>.</div>
         </div>
         <div class="flow-node">
           <div class="step">02 · CDN EDGE (24h CACHE)</div>
@@ -520,10 +521,10 @@
         Cada madrugada a las <code>05:00 UTC</code> (<code>cron: '0 5 * * *'</code>), el workflow <code>.github/workflows/update-imdb-ratings.yml</code> ejecuta un streaming en dos pasadas de bajo consumo de memoria:
       </p>
       <ul>
-        <li><strong>Pasada 1 (<code>title.ratings.tsv.gz</code>):</strong> Almacena en un <code>Map</code> los títulos con <code>numVotes &gt;= 300</code>.</li>
+        <li><strong>Pasada 1 (<code>title.ratings.tsv.gz</code>):</strong> Almacena en un <code>Map</code> los títulos con <code>numVotes &gt;= 100</code>, necesario para verificar el umbral de IMDb de obras indie protagonistas.</li>
         <li><strong>Pasada 2 (<code>title.basics.tsv.gz</code>):</strong> Cruza cada <code>tconst</code> candidato y conserva únicamente <code>titleType ∈ {"movie", "tvSeries", "tvMiniSeries"}</code> con <code>isAdult !== "1"</code>.</li>
         <li><strong>Exclusiones estrictas de género en IMDb:</strong> Descarta cualquier título cuyo campo <code>genres</code> contenga <code>Documentary</code>, <code>News</code>, <code>Talk-Show</code>, <code>Reality-TV</code> o <code>Game-Show</code>, así como episodios individuales (<code>tvEpisode</code>), cortos (<code>short</code>) o videojuegos.</li>
-        <li><strong>Salida:</strong> JSON minificado <code>{"tt0468569":[9.0,2950000]}</code> publicado mediante <em>force-push</em> a la rama <code>data</code> y distribuido vía jsDelivr.</li>
+        <li><strong>Salida y caché segura:</strong> JSON minificado <code>{"tt0468569":[9.0,2950000]}</code> publicado mediante <em>force-push</em> a la rama <code>data</code> y distribuido vía jsDelivr. Si la descarga falla o el contenido está vacío/invalidado, la función no conserva un dataset vacío como resultado correcto.</li>
       </ul>
       <div class="sig-block"><button class="copy-btn" data-copy>Copiar</button>https://cdn.jsdelivr.net/gh/DavidFerreiro-dev/ANI-Index@data/imdb-ratings.json</div>
     </section>
@@ -548,14 +549,14 @@
         <table>
           <thead><tr><th>Faceta</th><th>Prefijo / Clave de Caché</th><th>Endpoint Serverless</th><th>Versión Activa</th></tr></thead>
           <tbody>
-            <tr><td><strong>Actors</strong></td><td><code>actor-merit-ranker:actor:{id}</code></td><td><code>/api/actors/{id}</code></td><td><code>26.5</code></td></tr>
-            <tr><td><strong>Directors</strong></td><td><code>actor-merit-ranker:director:{id}</code></td><td><code>/api/directors/{id}</code></td><td><code>"Director Scoring version 5.2"</code></td></tr>
-            <tr><td><strong>Global Purger</strong></td><td><code>ani_algo_version</code></td><td><code>purgeStaleAniCache()</code></td><td><code>"actors-v26.5_directors-v5.2"</code></td></tr>
+            <tr><td><strong>Actors</strong></td><td><code>actor-merit-ranker:actor:{id}</code></td><td><code>/api/actors/{id}</code></td><td><code>29</code></td></tr>
+            <tr><td><strong>Directors</strong></td><td><code>actor-merit-ranker:director:{id}</code></td><td><code>/api/directors/{id}</code></td><td><code>"Director Scoring version 6"</code></td></tr>
+            <tr><td><strong>Global Purger</strong></td><td><code>ani_algo_version</code></td><td><code>purgeStaleAniCache()</code></td><td><code>"actors-v29_directors-v6"</code></td></tr>
           </tbody>
         </table>
       </div>
       <p>
-        De este modo, un perfil dual (por ejemplo, Clint Eastwood o Ben Affleck) mantiene notas independientes para su faceta interpretativa y su faceta de dirección. Al abrir la ficha de una película o serie, la cola del cliente (<code>max = 2</code>) comprueba primero los JSON seed y después <code>localStorage</code>; las llamadas backend a TMDb se limitan a cinco en paralelo y reintentan errores 429. Los perfiles sin obras válidas no se guardan en caché.
+        De este modo, un perfil dual (por ejemplo, Clint Eastwood o Ben Affleck) mantiene notas independientes para su faceta interpretativa y su faceta de dirección. La versión 29 purga las cachés locales anteriores. TMDb y Wikidata SPARQL limitan la concurrencia a cinco peticiones y reintentan errores 429/red; perfiles sin foto/créditos, sin obras válidas o con ratings/premios temporalmente no disponibles no se guardan en caché.
       </p>
     </section>
 
@@ -576,12 +577,12 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- 2. ACTORS V26 -->
+    <!-- 2. ACTORS V29 -->
     <!-- ===================================================================== -->
     <section id="actors-spec">
-      <h2><span class="tag tag-v26">net.estudiosriva.ani.actors.v26</span> Especificación — Actores v26</h2>
+      <h2><span class="tag tag-v26">net.estudiosriva.ani.actors.v29</span> Especificación — Actores v29</h2>
       <p>
-        El modelo <strong>Actors v26</strong> mantiene congeladas las fórmulas y pesos consolidados de la v25, ampliando el universo de obras evaluables a series de televisión y miniseries bajo filtros estrictos de participación.
+        El modelo <strong>Actors v29</strong> mantiene congeladas las fórmulas y pesos base, y aplica mínimos de votos consistentes antes de incluir películas o series en puntuaciones y proyectos principales.
       </p>
 
       <div class="table-wrap">
@@ -607,7 +608,7 @@ Rating_Final = (r_imdb &gt; 0)
 
 // Los votos solo aplican filtros de elegibilidad; no modifican el rating.</div>
       <p>
-        Mínimo de votos TMDb en cine <code>VOTING_THRESHOLD = 50</code> y en TV <code>TMDb &gt;= 50 || IMDb &gt;= 1,000</code>; también se descartan fechas vacías/futuras y películas de menos de 45 minutos cuando se conoce la duración. Estos umbrales no aplican curvas ni priors al score. Las fichas muestran siempre IMDb y TMDb con votos y la media ponderada; los tooltips de proyectos muestran <code>IMDb X.X · TMDb X.X → Final X.X</code>.
+        Todas las películas estrenadas, series y miniseries, incluidos los papeles promocionados por premios, requieren <code>TMDb ≥ 25 || IMDb ≥ 1,000</code>. Una obra que no alcanza ninguno de los dos mínimos queda fuera de calidad, conteo y proyectos destacados. Se descartan obras sin fecha, futuras/no estrenadas y largometrajes de menos de 45 minutos cuando se conoce la duración. Los votos solo determinan elegibilidad, no suavizan la nota. Las listas muestran IMDb en amarillo y TMDb en azul; las fichas detalladas conservan votos y nota ponderada.
       </p>
     </section>
 
@@ -615,6 +616,9 @@ Rating_Final = (r_imdb &gt; 0)
       <h3>Calidad de Filmografía (40%)</h3>
       <p>
         Las películas se agrupan con <code>belongs_to_collection.id</code> y, si falta, por raíz común del título. Ninguna secuela se elimina: ordenadas de mayor a menor rating en cada saga, sus pesos son <strong>1.00× → 0.60× → 0.40× → 0.25× → 0.15×</strong>, aplicados a selección/ponderación del Top 5 y a consistencia. El tamaño de ventana <code>selectedCount</code> depende de <code>workCount</code>:
+      </p>
+      <p>
+        Los títulos se agrupan también por raíces conocidas (Avengers, Spider-Man, John Wick, Dune, The Hunger Games, Padre no hay más que uno/Father There Is Only One, Star Wars y Pirates of the Caribbean), eliminando subtítulos y numeraciones. La misma ponderación progresiva restringe el dominio de una saga en Top lead projects sin borrar entradas del historial.
       </p>
       <div class="sig-block"><button class="copy-btn" data-copy>Copiar</button>if (workCount ∈ [3, 10])     → selectedCount = min(5, eligible.length)          // Carrera corta
 else if (workCount &lt;= 6)     → selectedCount = eligible.length
@@ -631,10 +635,21 @@ Normalización: [6.0 → 25, midpoint (6.5 | 6.40) → 55, max (7.8 | 7.45) → 
       <p class="note">Se eliminó el bonus aditivo de trayectoria histórica: se conservan los pesos originales de pilares y la regla <code>max(scoreBaseCine, scoreConSeries)</code>, con techo natural aproximado de 94 y sin suavizado por volumen de votos.</p>
     </section>
 
-    <section id="actors-tv">
-      <h3>Reglas de Inclusión de Series, Tramos por Episodios y No Penalización (<code>Actors v26.5</code>)</h3>
+    <section id="actors-award-roles">
+      <h3>Resolución de Premios y Promoción de Papeles Actores</h3>
       <ul>
-        <li><strong>Tipos admitidos y votos mínimos:</strong> <code>tvSeries</code> y <code>tvMiniSeries</code> con <code>TMDb votes &gt;= 50</code> o <code>IMDb votes &gt;= 1,000</code>, resolviendo <code>external_ids.imdb_id</code> para cruzar con IMDb al <strong>75 % IMDb / 25 % TMDb</strong>.</li>
+        <li><strong>Resolución de persona:</strong> usa el Wikidata Q-ID de TMDb; como respaldo cruza IMDb con <code>P345</code> y busca por nombre, fecha de nacimiento y ocupación actoral.</li>
+        <li><strong>Premios y nominaciones:</strong> extrae ganadores con <code>P166</code> y nominaciones con <code>P1411</code>, preservando la obra de <code>P1686</code> y su ID IMDb cuando esté disponible. La clasificación normaliza texto y reconoce categorías Oscar canónicas, incluyendo actor/actriz protagonista y de reparto; las categorías de actuación relevantes de Cannes, BAFTA, Globos de Oro y SAG también cuentan.</li>
+        <li><strong>Recuperación segura:</strong> errores de red, timeout y HTTP 429/5xx se reintentan con backoff. Una fuente no disponible se marca como tal y el perfil no se persiste en caché como si tuviera cero premios.</li>
+        <li><strong>Promoción automática:</strong> una victoria o nominación importante ligada a una película la convierte en papel lead para calidad, conteo y Top lead roles aunque TMDb indique <code>order &gt; 3</code>, siempre que la obra cumpla los mínimos de votos.</li>
+        <li><strong>Masa crítica:</strong> películas, series y miniseries requieren <code>TMDb ≥ 25 || IMDb ≥ 1,000</code>, sea cual sea el billing order o la promoción por premios. Así, títulos con 5 votos TMDb y menos de 1.000 IMDb no se incluyen en puntuación ni destacados.</li>
+      </ul>
+    </section>
+
+    <section id="actors-tv">
+      <h3>Reglas de Inclusión de Series, Tramos por Episodios y No Penalización (<code>Actors v29</code>)</h3>
+      <ul>
+        <li><strong>Tipos admitidos y votos mínimos:</strong> <code>tvSeries</code> y <code>tvMiniSeries</code> con <code>TMDb votes &gt;= 25</code> o <code>IMDb votes &gt;= 1,000</code>, resolviendo <code>external_ids.imdb_id</code> para cruzar con IMDb al <strong>75 % IMDb / 25 % TMDb</strong>.</li>
         <li><strong>Porcentaje de participación (excluyendo temporada 0 de especiales):</strong> <code>participacion = (episode_count / regular_episodes) * 100</code>.</li>
         <li><strong>Tramos de peso:</strong> <code>&lt; 35%</code> descartada · <code>35–49% → 0.35</code> · <code>50–74% → 0.50</code> · <code>75–89% → 0.75</code> · <code>90–100% → 1.00</code> (papel protagonista pleno).</li>
         <li><strong>Regla de No Penalización:</strong> Se calcula <code>scoreBaseCine</code> (solo películas) y <code>scoreConSeries</code> (cine + series), estableciendo <code>score = max(scoreBaseCine, scoreConSeries)</code>. Además, las series cuya nota directa sea inferior a la media cinematográfica del actor se ignoran en consistencia.</li>
@@ -664,9 +679,9 @@ else {
     <!-- 3. DIRECTORS V5 -->
     <!-- ===================================================================== -->
     <section id="directors-spec">
-      <h2><span class="tag tag-v5">net.estudiosriva.ani.directors.v5</span> Especificación — Directores v5</h2>
+      <h2><span class="tag tag-v5">net.estudiosriva.ani.directors.v6</span> Especificación — Directores v6</h2>
       <p>
-        El modelo <strong>Directors v5</strong> conserva la arquitectura matemática de la v4 e integra las series y miniseries dirigidas bajo control estricto de episodios y límite de franquicia/serie.
+        El modelo <strong>Directors v6</strong> conserva la arquitectura matemática consolidada e integra las series y miniseries dirigidas bajo control estricto de episodios y límite de franquicia/serie.
       </p>
       <div class="table-wrap">
         <table>
@@ -701,7 +716,7 @@ if (score &gt; 88) {
     </section>
 
     <section id="directors-tv">
-      <h3>Umbrales de TV y Límite de Franquicia / Serie (<code>Directors v5</code>)</h3>
+      <h3>Umbrales de TV y Límite de Franquicia / Serie (<code>Directors v6</code>)</h3>
       <ul>
         <li><strong>Series regulares:</strong> Requiere <code>job === "Director"</code> y <code>episode_count &gt;= 2</code>.</li>
         <li><strong>Miniseries (<code>type === "Miniseries"</code>):</strong> Requiere <code>episode_count &gt;= 1</code>.</li>
@@ -726,7 +741,7 @@ PillarScore      = clamp(0.75 * GenreVersatility + 0.25 * AuthorshipIndex)</div>
         <table>
           <thead><tr><th>Rango ANI</th><th>Insignia / Nivel</th><th>Color</th><th>Criterio de Clasificación</th></tr></thead>
           <tbody>
-            <tr><td><code>93 – 100</code></td><td><strong>Pure Diamond (Élite)</strong></td><td>Cian cristalino / forma ◆</td><td>Excelencia sostenida en todos los pilares activos, prestigio S/A y legado canónico.</td></tr>
+            <tr><td><code>93 – 100</code></td><td><strong>Pure Diamond (Élite)</strong></td><td>Cian cristalino / forma ◆</td><td>Score ≥ 92.5: la puntuación mostrada redondea a 93 o más; criterio compartido por tarjetas, fichas, reparto y embeds.</td></tr>
             <tr><td><code>90 – 92</code></td><td><strong>Pseudodiamante</strong></td><td>Cian hielo / círculo</td><td>Nivel intermedio con paleta cristalina, conservando la geometría circular estándar.</td></tr>
             <tr><td><code>80 – 89</code></td><td><strong>Gold</strong></td><td>Dorado</td><td>Trayectorias de primer nivel mundial con alto reconocimiento crítico y premios mayores.</td></tr>
             <tr><td><code>60 – 79</code></td><td><strong>Silver</strong></td><td>Plateado</td><td>Carreras sólidas, consistentes y referentes comerciales o de género.</td></tr>
@@ -743,7 +758,7 @@ PillarScore      = clamp(0.75 * GenreVersatility + 0.25 * AuthorshipIndex)</div>
         <table>
           <thead><tr><th>Versión</th><th>Ámbito</th><th>Hitos Principales</th></tr></thead>
           <tbody>
-            <tr><td><strong>Actors v26.5 · Directors v5.2</strong></td><td>Actual</td><td>Ratings IMDb/TMDb directos y visibles, sin suavizado por volumen de votos; decaimiento progresivo de sagas, pseudodiamante circular 90–92, diamante puro ≥ 93 e invalidación de caché.</td></tr>
+            <tr><td><strong>Actors v29 · Directors v6</strong></td><td>Actual</td><td>Premios P166/P1411 con obras P1686, promoción de roles sujeta a masa crítica (películas/TV 25 TMDb/1.000 IMDb), filtros de estreno, notas IMDb/TMDb diferenciadas, decaimiento de sagas 100/60/40/25/15 y diamante según nota redondeada.</td></tr>
             <tr><td><strong>Actors v25 · Directors v4</strong></td><td>Anterior</td><td>Ponderación dual directa 60% IMDb / 40% TMDb, pipeline diario GitHub Actions + jsDelivr, ficha interactiva <code>/movie/:id</code>.</td></tr>
             <tr><td><strong>Actors v24 · Directors v4</strong></td><td>Base matemática</td><td>Congelación de ventana deslizante (6–8), freno asimétrico umbralado a 18 pts, compresión élite &gt; 88 en directores y embeds <code>&lt;iframe&gt;</code>.</td></tr>
           </tbody>

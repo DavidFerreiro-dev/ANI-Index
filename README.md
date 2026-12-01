@@ -10,9 +10,9 @@ Actor & Director Merit Ranker is a serverless web application that evaluates and
 
 The **ANI Index (Artistic & Narrative Index)** measures sustained artistic merit, peer recognition, narrative versatility, and cultural impact across feature films, TV series, and miniseries while limiting franchise repetition and avoiding vote-volume rating smoothing.
 
-### 1. ANI Index — Actors v26.5
+### 1. ANI Index — Actors v29
 
-The actor model synthesizes five weighted pillars across cinema and television (`tvSeries` / `tvMiniSeries` evaluated by episode participation percentage excluding Season 0 specials: `< 35%` discarded, `35–49% → 0.35`, `50–74% → 0.50`, `75–89% → 0.75`, `90–100% → 1.00`; TV vote gate `TMDb ≥ 50` or `IMDb ≥ 1,000`; non-penalization floor `max(scoreBaseCine, scoreConSeries)`):
+The actor model synthesizes five weighted pillars across cinema and television (`tvSeries` / `tvMiniSeries` evaluated by episode participation percentage excluding Season 0 specials: `< 35%` discarded, `35–49% → 0.35`, `50–74% → 0.50`, `75–89% → 0.75`, `90–100% → 1.00`; minimum votes `TMDb ≥ 25` or `IMDb ≥ 1,000`; non-penalization floor `max(scoreBaseCine, scoreConSeries)`):
 
 - **Filmography Quality (40%):** Evaluates direct weighted ratings (**60% IMDb / 40% TMDb** for movies; **75% IMDb / 25% TMDb** for TV series, 100% TMDb fallback) on a continuous sliding window (6 to 8 works), without vote-volume smoothing:
   - **Franchise weighting:** Groups by `belongs_to_collection.id`, with title-root matching as fallback. All installments remain eligible; for each actor's titles in a franchise, the highest-rated receives 1.00×, followed by 0.60×, 0.40×, 0.25×, and 0.15× for subsequent installments. The decay affects Top 5 selection/quality and the consistency window.
@@ -21,6 +21,8 @@ The actor model synthesizes five weighted pillars across cinema and television (
   - **Statistical Multipliers:** 1.25× prestige director multiplier, 1.15× awarded film multiplier, and standard billing order weights.
 - **Score calibration:** The former additive historical-career bonus has been removed. Original pillar weights and the natural score ceiling (approximately 94) are preserved; ratings remain unsmoothed by vote volume.
 - **Awards Prestige (30%):** Weighted acting-specific honors:
+  - **Reliable Wikidata extraction:** Resolves actor Q-IDs via TMDb, IMDb (`P345`), or a name/birth-date match; reads wins (`P166`) and nominations (`P1411`), retaining the related work (`P1686`). Failed or rate-limited requests are retried and marked unavailable rather than cached as zero awards.
+  - **Awarded-role promotion:** Major acting Oscar, Cannes, BAFTA, Golden Globe, and SAG wins or nominations promote the linked work to a lead role regardless of TMDb billing order, and include it in lead-project rankings.
   - **Tier S:** Academy Awards (Lead: 38 won / 10 nom; Supporting: 18 won / 6 nom) and festival/BAFTA honors (Lead: 24 won / 8 nom; Supporting: 11 won / 4.5 nom).
   - **Tier A:** Golden Globes, SAG, Critics Choice, and major industry guilds.
   - **Tier B / Genre:** Saturn Awards, Sitges, Satellite, and critics associations (subject to decay on repeat honors and capped at a maximum contribution of 15 points).
@@ -32,15 +34,17 @@ The actor model synthesizes five weighted pillars across cinema and television (
 
 ### ANI Badge Tiers
 
-- **Pure Diamond (93–100):** crystalline diamond-shaped badge.
-- **Pseudodiamond (90–92):** standard circular badge with the ice-cyan diamond palette.
+- **Pure Diamond (rounded score ≥ 93; raw score ≥ 92.5):** crystalline diamond-shaped badge, consistent with the displayed rounded score.
+- **Pseudodiamond (rounded score 90–92):** standard circular badge with the ice-cyan diamond palette.
 - **Gold (80–89):** standard circular badge with the usual gold palette.
 
-Movie and TV detail sheets always show IMDb rating/votes, TMDb rating/votes, and the official weighted rating. Actor/director project tooltips show `IMDb X.X · TMDb X.X → Final X.X`.
+Actor and director project lists show compact IMDb ratings in yellow and TMDb ratings in blue. Detailed movie/TV sheets retain source vote counts and the official weighted rating.
 
-Eligibility excludes missing or future release dates and films shorter than 45 minutes when runtime is available. TMDb calls are globally limited to five concurrent requests and retry rate limits; profiles with no valid works are retried and never cached.
+Eligibility excludes missing or future release dates, unreleased titles, documentaries/specials, and films shorter than 45 minutes when runtime is available. Every released feature film, TV series, and miniseries—including award-promoted roles—requires at least 25 TMDb votes or 1,000 IMDb votes. Projects below both thresholds are excluded from scoring, lead-role counts, and featured projects.
 
-### 2. ANI Index — Directors v5
+Franchise installments remain in the filmography but receive descending multipliers, ranked by rating: 100% → 60% → 40% → 25% → 15%. TMDb and Wikidata SPARQL calls are limited to five concurrent requests and retry rate limits/network errors; profiles with no valid works are retried, and profiles without a photo/credits or with temporarily unavailable ratings/awards are not cached.
+
+### 2. ANI Index — Directors v6
 
 The director model evaluates five directing-specific pillars across feature films, TV series (`episode_count >= 2`), and miniseries (`episode_count >= 1`, `type === "Miniseries"`), using direct **60% IMDb / 40% TMDb** ratings without vote-volume smoothing and grouping all episodes of a series as a single work:
 
@@ -60,11 +64,11 @@ The director model evaluates five directing-specific pillars across feature film
 
 - `src/` — React 18, Tailwind CSS, Lucide icons, responsive modals (`/movie/:id` & `/tv/:id`), and search components
 - `public/docs/index.html` — Self-contained Javadoc-style technical documentation portal served at `/docs`
-- `public/seed-actors.json` — Precomputed instant seed for benchmark actors (`Actors v26`)
-- `public/seed-directors.json` — Precomputed instant seed for benchmark directors (`Directors v5`)
-- `.github/workflows/update-imdb-ratings.yml` & `scripts/build-imdb-json.mjs` — Daily `05:00 UTC` GitHub Actions pipeline filtering `title.ratings.tsv.gz` + `title.basics.tsv.gz` (`movie`, `tvSeries`, `tvMiniSeries`, `numVotes >= 300`, excluding non-fiction) to the `data` branch for jsDelivr CDN distribution
+- `public/seed-actors.json` — Static bootstrap snapshot for benchmark actors; regenerate with `node scripts/rebuild-seeds.mjs`
+- `public/seed-directors.json` — Static bootstrap snapshot for benchmark directors; regenerated by the same script
+- `.github/workflows/update-imdb-ratings.yml` & `scripts/build-imdb-json.mjs` — Daily `05:00 UTC` GitHub Actions pipeline filtering `title.ratings.tsv.gz` + `title.basics.tsv.gz` (`movie`, `tvSeries`, `tvMiniSeries`, `numVotes >= 100`, excluding non-fiction) to the `data` branch for jsDelivr CDN distribution
 - `netlify/functions/` — Serverless functions:
-  - `actors.mjs` — TMDb (`movie_credits` + `tv_credits`), IMDb & Wikidata scoring pipeline for actors (`v26`)
+  - `actors.mjs` — TMDb (`movie_credits` + `tv_credits`), IMDb & Wikidata scoring pipeline for actors (`v29`)
   - `directors.mjs` — Directing career builder & scoring pipeline (`v5`)
   - `movie.mjs` / `movies.mjs` — Movie detail endpoint (`/api/movies/:id`)
   - `tv.mjs` — TV series & miniseries detail endpoint (`/api/tv/:id`)
@@ -74,6 +78,10 @@ The director model evaluates five directing-specific pillars across feature film
 - `netlify/functions/lib/director.mjs` — Director evaluation formulas and pipeline
 - `netlify/functions/lib/imdb.mjs` — Backend IMDb dataset loader and direct weighted-rating helper
 - `netlify/functions/lib/scoring-config.mjs` — Centralized weights, curve parameters, and thresholds
+
+### Full Audit View & Real-Time Simulator (`/actor/detail/:nombre`)
+
+Open any actor profile and select **Full Audit & Simulator** to navigate to `/actor/detail/:nombre`. This full-screen view displays external links (IMDb, TMDb, Wikidata), the actor's top award with local SVG emblems, all valid films and TV series with IMDb/TMDb/weighted ratings, interactive checkboxes to simulate score changes in real time, and UTF-8 BOM CSV export.
 
 ### Embeddable actor and director views
 

@@ -3,6 +3,7 @@ import { Loader2, Search, X, Columns2 } from "lucide-react";
 import ScoreBadge from "./ScoreBadge.jsx";
 import { cacheActor, getCachedActor, cacheDirector, getCachedDirector } from "../utils/actorCache.js";
 import { formatAniScore } from "../utils/aniScore.js";
+import ProjectRatingPair from "./ProjectRatingPair.jsx";
 
 const PILLARS = [
   ["quality", "Filmography Quality"],
@@ -162,9 +163,9 @@ function ActorColumn({ api, side, actor, loading, onSelect, onClear, highlight, 
           <h3 className="mt-7 text-lg font-bold">{mode === "Directors" ? "Top Directed Films" : "Top Lead Projects"}</h3>
           <ul className="mt-2 space-y-1">
             {(actor.leads || []).slice(0, 6).map((project) => (
-              <li key={project.id} className="flex justify-between gap-3 rounded-lg px-3 py-2 text-sm hover:bg-card">
-                <span>{project.title}{project.year ? ` (${project.year})` : ""}</span>
-                <span className="text-slate-400">{project.rating}</span>
+              <li key={project.id} className="flex items-center justify-between gap-2 rounded-lg px-3 py-2 text-sm hover:bg-card">
+                <span className="min-w-0 flex-1 truncate">{project.title}{project.year ? ` (${project.year})` : ""}</span>
+                <ProjectRatingPair project={project} />
               </li>
             ))}
             {(!actor.leads || actor.leads.length === 0) && <li className="text-sm text-slate-500">{mode === "Directors" ? "No directed films found" : "No lead roles found"}</li>}

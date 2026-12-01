@@ -3,7 +3,17 @@ import path from "node:path";
 import { person, movieCredits, tvCredits, externalIds, reviews, movieDirectors, movieDetails, movieExternalIds, tvDetails, tvExternalIds } from "./tmdb.mjs";
 import { fetchAwards } from "./wikidata.mjs";
 import { getBackendImdbRatings } from "./imdb.mjs";
-import { compute, reviewMovies, validCredits, validWorks, tvParticipationWeight } from "./scoring.mjs";
+import {
+  compute,
+  isMajorActingAward,
+  normalizeAwardWorkTitle,
+  passesMovieVoteThreshold,
+  passesTvVoteThreshold,
+  reviewMovies,
+  validCredits,
+  validWorks,
+  tvParticipationWeight
+} from "./scoring.mjs";
 
 function prestigeDirectorIds() {
   try {
@@ -26,12 +36,23 @@ function sagaCollectionIds() {
   }
 }
 
-export async function qualityContext(personId, credits, tv = [], imdbRatings = {}) {
-  const valid = validCredits(credits);
-  const allWorks = validWorks(credits, tv);
-  const leadMovieCount = valid.filter((credit) => credit.order <= 2).length;
-  const fewLeadMovies = leadMovieCount < 5;
-  const fewWorks = allWorks.length < 12;
+function promotedAwardWorkKeys(awards) {
+  const keys = new Set();
+  for (const award of awards || []) {
+    if (!isMajorActingAward(award)) continue;
+    if (award.work) keys.add(normalizeAwardWorkTitle(award.work));
+    if (award.work_imdb_id) keys.add(award.work_imdb_id.toLowerCase());
+  }
+  return keys;
+}
+
+export async function qualityContext(personId, credits, tv = [], imdbRatings = {}, awards = []) {
+  const promotedWorks = promotedAwardWorkKeys(awards);
+  const valid = validCredits(credits, promotedWorks);
+  const allWorks = validWorks(credits, tv, promotedWorks);
+  let leadMovieCount = 0;
+  let fewLeadMovies = true;
+  let fewWorks = true;
   const weightedMovie = (movie) => {
     const weight = movie.order === 0 ? 1 : movie.order === 1 ? 0.8 :
       movie.order === 2 ? 0.6 : movie.order >= 3 && movie.order <= 5 ? 0.35 : 0.1;
@@ -67,6 +88,7 @@ export async function qualityContext(personId, credits, tv = [], imdbRatings = {
     })),
     Promise.all(tvWorks.map((series) => tvDetails(series.id)))
   ]);
+  const tvDetailsById = new Map(tvWorks.map((series, index) => [series.id, tvDetailsList[index]]));
   const commercialDetails = movieMetadata.map((entry) => entry.details);
   const collectionByMovieId = new Map();
   const imdbIdByWorkKey = new Map();
@@ -78,7 +100,9 @@ export async function qualityContext(personId, credits, tv = [], imdbRatings = {
     if (imdbId) imdbIdByWorkKey.set(`movie:${movie.id}`, imdbId);
     const releaseDate = details?.release_date || movie.release_date || "";
     const runtime = Number(details?.runtime) || 0;
-    if (releaseDate.length >= 10 && releaseDate <= today && (!runtime || runtime >= 45)) {
+    const excludedMovie = !details || details.status !== "Released" || details.adult || details.video ||
+      (details.genres || []).some((genre) => genre.id === 99 || genre.id === 10770);
+    if (!excludedMovie && releaseDate.length >= 10 && releaseDate <= today && (!runtime || runtime >= 45)) {
       validMovieIds.add(movie.id);
     }
     if (details?.belongs_to_collection?.id) {
@@ -119,6 +143,14 @@ export async function qualityContext(personId, credits, tv = [], imdbRatings = {
     }
     if (mediaType === "movie") {
       if (!validMovieIds.has(work.id)) return;
+      const promoted = (work.imdb_id && promotedWorks.has(work.imdb_id.toLowerCase())) ||
+        promotedWorks.has(normalizeAwardWorkTitle(work.title)) ||
+        promotedWorks.has(normalizeAwardWorkTitle(work.original_title));
+      if (promoted) {
+        work.isAwardPromoted = true;
+        work.order = Math.min(work.order ?? 99, 1);
+      }
+      if (!passesMovieVoteThreshold(work)) return;
       const col = collectionByMovieId.get(work.id);
       if (col) {
         work.collectionId = col.id;
@@ -126,9 +158,24 @@ export async function qualityContext(personId, credits, tv = [], imdbRatings = {
       }
       filteredWorks.push(work);
     } else if (mediaType === "tv") {
-      const tmdbVotes = Number(work.vote_count) || 0;
-      const imdbVotes = Number(work.imdb_votes) || 0;
-      if (tmdbVotes < 50 && imdbVotes < 1000) return;
+      const details = tvDetailsById.get(work.id);
+      if (!details ||
+        ["Planned", "In Production", "Rumored"].includes(details.status) ||
+        ["TV Special", "Documentary"].includes(details.type) ||
+        (details.genres || []).some((genre) => [99, 10763, 10764, 10767, 10770].includes(genre.id))) return;
+      const releaseDate = details.first_air_date || work.release_date || "";
+      if (releaseDate.length < 10 || releaseDate > today) return;
+      work.release_date = releaseDate;
+      work.vote_count = details.vote_count ?? work.vote_count;
+      work.vote_average = details.vote_average ?? work.vote_average;
+      const promoted = (work.imdb_id && promotedWorks.has(work.imdb_id.toLowerCase())) ||
+        promotedWorks.has(normalizeAwardWorkTitle(work.title)) ||
+        promotedWorks.has(normalizeAwardWorkTitle(work.original_title));
+      if (promoted) {
+        work.isAwardPromoted = true;
+        work.order = Math.min(work.order ?? 99, 1);
+      }
+      if (!passesTvVoteThreshold(work)) return;
 
       const totalEps = tvTotalEpisodesById.get(work.id) || 0;
       const epCount = Number(work.episode_count) || 0;
@@ -142,6 +189,14 @@ export async function qualityContext(personId, credits, tv = [], imdbRatings = {
       filteredWorks.push(work);
     }
   });
+  leadMovieCount = filteredWorks.filter((work) =>
+    work.media_type === "movie" && work.order <= 3
+  ).length;
+  fewLeadMovies = leadMovieCount < 5;
+  fewWorks = filteredWorks.length < 12;
+  const eligibleMovieIds = new Set(filteredWorks
+    .filter((work) => work.media_type === "movie")
+    .map((work) => work.id));
   const commercialEntries = commercialDetails.map((details, index) => {
     const movie = valid[index];
     const weight = movie.order === 0 ? 1 : movie.order === 1 ? 0.8 :
@@ -155,7 +210,7 @@ export async function qualityContext(personId, credits, tv = [], imdbRatings = {
       belongs_to_collection: details?.belongs_to_collection || null,
       weight
     };
-  }).filter((movie) => validMovieIds.has(movie.id));
+  }).filter((movie) => eligibleMovieIds.has(movie.id));
   const standaloneMovies = [];
   const collectionById = new Map();
   for (const movie of commercialEntries) {
@@ -208,16 +263,24 @@ export async function buildActor(id, attempt = 0) {
     person(id),
     movieCredits(id),
     tvCredits(id),
-    externalIds(id),
+    externalIds(id).catch((error) => ({ lookup_error: error.message })),
     getBackendImdbRatings()
   ]);
-  const valid = validCredits(credits);
-  const selectedMovies = reviewMovies(valid);
-  const [awards, reviewsByMovie, qualityOptions] = await Promise.all([
-    fetchAwards(external.wikidata_id, { name: personData.name, birth: personData.birthday }),
-    Promise.all(selectedMovies.map((movie) => reviews(movie.id))),
-    qualityContext(personData.id, credits, tv, imdbRatings)
-  ]);
+  const awards = await fetchAwards(external.wikidata_id, {
+    name: personData.name,
+    birth: personData.birthday,
+    imdbId: external.imdb_id
+  });
+  if (awards.status === "unavailable" && external.lookup_error) {
+    awards.error = awards.error || external.lookup_error;
+  }
+  const qualityOptions = await qualityContext(personData.id, credits, tv, imdbRatings, awards.awards);
+  const selectedMovies = reviewMovies(
+    qualityOptions.allWorks.filter((work) => work.media_type === "movie")
+  );
+  const reviewsByMovie = await Promise.all(selectedMovies.map((movie) => reviews(movie.id)));
+  personData.imdb_id = external.imdb_id || null;
+  personData.wikidata_id = awards.wikidataId || external.wikidata_id || null;
   const actor = compute(personData, credits, awards, reviewsByMovie, selectedMovies, qualityOptions);
   if (actor.valid_work_count === 0) {
     if (attempt < 1) return buildActor(id, attempt + 1);
