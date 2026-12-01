@@ -18,6 +18,7 @@ import {
   reviewMovies,
   validCredits
 } from "../netlify/functions/lib/scoring.mjs";
+import { SCORING_CONFIG } from "../netlify/functions/lib/scoring-config.mjs";
 import { qualityContext } from "../netlify/functions/lib/actor.mjs";
 
 import dotenv from "dotenv";
@@ -262,7 +263,7 @@ const actors = await mapWithConcurrency(
     );
 
     const previous = existingByName.get(name);
-    return result || (previous?.scoring_version === "26.5" ? previous : null);
+    return result || (previous?.scoring_version === SCORING_CONFIG.SCORING_VERSION ? previous : null);
   }
 );
 
@@ -271,8 +272,12 @@ process.stdout.write("\n\n");
 // Ordenar por puntuación
 const seed = actors
   .filter(Boolean)
-  .filter((actor) => actor.scoring_version === "26.5" && actor.valid_work_count > 0)
+  .filter((actor) => actor.scoring_version === SCORING_CONFIG.SCORING_VERSION && actor.valid_work_count > 0)
   .sort((a, b) => b.score - a.score);
+
+if (seed.length === 0) {
+  throw new Error("No valid actor profiles were generated; the existing seed was left unchanged.");
+}
 
 // Exportar
 const scriptDirectory = path.dirname(fileURLToPath(import.meta.url));

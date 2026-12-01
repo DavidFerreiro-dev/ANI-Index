@@ -532,6 +532,875 @@
     ]
   },
   {
+    "id": 138,
+    "name": "Quentin Tarantino",
+    "profile": "/1gjcpAa99FAOWGnrUvHEXXsRs7o.jpg",
+    "summary": "Quentin Jerome Tarantino (born March 27, 1963) is an American film director, screenwriter, producer, cinematographer and actor. In the early 1990s he was an independent filmmaker whose films used nonlinear storylines and aestheticization of violence. His films have earned him a variety of Academy Award, Golden Globe, B",
+    "score": 93.45736308203828,
+    "scoring_version": "Director Scoring version 6",
+    "mode": "Directors",
+    "pillars": {
+      "quality": 98.6468085106383,
+      "awards": 100,
+      "commercial": 80.77406254469874,
+      "versatility": 98.21428571428572,
+      "legacy": 91.86714648272401
+    },
+    "valid_work_count": 14,
+    "written_movie_count": 13,
+    "award_count": 18,
+    "awards_available": true,
+    "awards_status": "available",
+    "awards": {
+      "available": true,
+      "status": "available",
+      "wikidataId": "Q3772",
+      "awards": [
+        {
+          "label": "Golden Globe Award for Best Screenplay",
+          "kind": "won",
+          "year": "2013",
+          "work": "Django Unchained",
+          "awardQid": "Q849124",
+          "workQid": "Q571032",
+          "work_imdb_id": "tt1853728"
+        },
+        {
+          "label": "Sitges Film Festival Best Director award",
+          "kind": "won",
+          "year": "1992",
+          "work": "Reservoir Dogs",
+          "awardQid": "Q24051550",
+          "workQid": "Q72962",
+          "work_imdb_id": "tt0105236"
+        },
+        {
+          "label": "Academy Award for Best Writing, Original Screenplay",
+          "kind": "won",
+          "year": "2013",
+          "work": "Django Unchained",
+          "awardQid": "Q41417",
+          "workQid": "Q571032",
+          "work_imdb_id": "tt1853728"
+        },
+        {
+          "label": "BAFTA Award for Best Original Screenplay",
+          "kind": "won",
+          "year": "2013",
+          "work": "Django Unchained",
+          "awardQid": "Q41375",
+          "workQid": "Q571032",
+          "work_imdb_id": "tt1853728"
+        },
+        {
+          "label": "Golden Globe Award for Best Motion Picture – Musical or Comedy",
+          "kind": "won",
+          "year": "2020",
+          "work": "Once Upon a Time in Hollywood",
+          "awardQid": "Q670282",
+          "workQid": "Q47300912",
+          "work_imdb_id": "tt7131622"
+        },
+        {
+          "label": "Golden Globe Award for Best Screenplay",
+          "kind": "won",
+          "year": "1994",
+          "work": "Pulp Fiction",
+          "awardQid": "Q849124",
+          "workQid": "Q104123",
+          "work_imdb_id": "tt0110912"
+        },
+        {
+          "label": "Academy Award for Best Writing, Original Screenplay",
+          "kind": "won",
+          "year": "1995",
+          "work": "Pulp Fiction",
+          "awardQid": "Q41417",
+          "workQid": "Q104123",
+          "work_imdb_id": "tt0110912"
+        },
+        {
+          "label": "Dallas-Fort Worth Film Critics Association Award for Best Director",
+          "kind": "won",
+          "year": "1994",
+          "work": "Pulp Fiction",
+          "awardQid": "Q5211225",
+          "workQid": "Q104123",
+          "work_imdb_id": "tt0110912"
+        },
+        {
+          "label": "Palme d'Or",
+          "kind": "won",
+          "year": "1994",
+          "work": "Pulp Fiction",
+          "awardQid": "Q179808",
+          "workQid": "Q104123",
+          "work_imdb_id": "tt0110912"
+        },
+        {
+          "label": "Golden Globe Award for Best Screenplay",
+          "kind": "won",
+          "year": "2020",
+          "work": "Once Upon a Time in Hollywood",
+          "awardQid": "Q849124",
+          "workQid": "Q47300912",
+          "work_imdb_id": "tt7131622"
+        },
+        {
+          "label": "Fellow of the American Academy of Arts and Sciences",
+          "kind": "won",
+          "year": "",
+          "work": "",
+          "awardQid": "Q52382875",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "Edgar Awards",
+          "kind": "won",
+          "year": "1995",
+          "work": "",
+          "awardQid": "Q833154",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "David di Donatello for Best International Film",
+          "kind": "won",
+          "year": "1995",
+          "work": "",
+          "awardQid": "Q3703457",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "Time Machine Award",
+          "kind": "won",
+          "year": "1996",
+          "work": "",
+          "awardQid": "Q25405526",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "Ordre des Arts et des Lettres",
+          "kind": "won",
+          "year": "",
+          "work": "",
+          "awardQid": "Q716909",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "Saturn Awards",
+          "kind": "won",
+          "year": "2013",
+          "work": "",
+          "awardQid": "Q105447",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "Film Independent Spirit Awards",
+          "kind": "won",
+          "year": "1995",
+          "work": "",
+          "awardQid": "Q311836",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "Lumière Award, Lyon Festival of cinema",
+          "kind": "won",
+          "year": "2013",
+          "work": "",
+          "awardQid": "Q3404975",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "Academy Awards",
+          "kind": "won",
+          "year": "1995",
+          "work": "",
+          "awardQid": "Q19020",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "Honorary César",
+          "kind": "won",
+          "year": "2011",
+          "work": "",
+          "awardQid": "Q727282",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "Hungarian Order of Merit",
+          "kind": "won",
+          "year": "",
+          "work": "",
+          "awardQid": "Q113068",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "Officer of Arts and Letters",
+          "kind": "won",
+          "year": "2004",
+          "work": "",
+          "awardQid": "Q13452524",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "American Choreography Awards",
+          "kind": "won",
+          "year": "",
+          "work": "",
+          "awardQid": "Q4743376",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "Commandeur des Arts et des Lettres",
+          "kind": "won",
+          "year": "2013",
+          "work": "",
+          "awardQid": "Q13452531",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "National Board of Review Award for Best Film",
+          "kind": "won",
+          "year": "",
+          "work": "",
+          "awardQid": "Q1789102",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "Golden Globes",
+          "kind": "won",
+          "year": "1995",
+          "work": "",
+          "awardQid": "Q1011547",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "star on Hollywood Walk of Fame",
+          "kind": "won",
+          "year": "",
+          "work": "",
+          "awardQid": "Q17985761",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "Prix Fitzgerald",
+          "kind": "won",
+          "year": "2023",
+          "work": "",
+          "awardQid": "Q24930544",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "Britannia Awards",
+          "kind": "won",
+          "year": "2012",
+          "work": "",
+          "awardQid": "Q849771",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "Academy Award for Best Writing, Original Screenplay",
+          "kind": "nominated",
+          "year": "1995",
+          "work": "Pulp Fiction",
+          "awardQid": "Q41417",
+          "workQid": "Q104123",
+          "work_imdb_id": "tt0110912"
+        },
+        {
+          "label": "European Film Award for Best Non-European Film",
+          "kind": "nominated",
+          "year": "2003",
+          "work": "Kill Bill: Volume 1",
+          "awardQid": "Q1377772",
+          "workQid": "Q165325",
+          "work_imdb_id": "tt0266697"
+        },
+        {
+          "label": "Academy Award for Best Writing, Original Screenplay",
+          "kind": "nominated",
+          "year": "2020",
+          "work": "Once Upon a Time in Hollywood",
+          "awardQid": "Q41417",
+          "workQid": "Q47300912",
+          "work_imdb_id": "tt7131622"
+        },
+        {
+          "label": "Academy Award for Best Director",
+          "kind": "nominated",
+          "year": "1995",
+          "work": "Pulp Fiction",
+          "awardQid": "Q103360",
+          "workQid": "Q104123",
+          "work_imdb_id": "tt0110912"
+        },
+        {
+          "label": "Academy Award for Best Writing, Original Screenplay",
+          "kind": "nominated",
+          "year": "2010",
+          "work": "Inglourious Basterds",
+          "awardQid": "Q41417",
+          "workQid": "Q153723",
+          "work_imdb_id": "tt0361748"
+        },
+        {
+          "label": "Academy Award for Best Director",
+          "kind": "nominated",
+          "year": "2020",
+          "work": "Once Upon a Time in Hollywood",
+          "awardQid": "Q103360",
+          "workQid": "Q47300912",
+          "work_imdb_id": "tt7131622"
+        },
+        {
+          "label": "Academy Award for Best Writing, Original Screenplay",
+          "kind": "nominated",
+          "year": "2013",
+          "work": "Django Unchained",
+          "awardQid": "Q41417",
+          "workQid": "Q571032",
+          "work_imdb_id": "tt1853728"
+        },
+        {
+          "label": "Academy Award for Best Director",
+          "kind": "nominated",
+          "year": "2010",
+          "work": "Inglourious Basterds",
+          "awardQid": "Q103360",
+          "workQid": "Q153723",
+          "work_imdb_id": "tt0361748"
+        },
+        {
+          "label": "Golden Globe Award for Best Screenplay",
+          "kind": "nominated",
+          "year": "2012",
+          "work": "Django Unchained",
+          "awardQid": "Q849124",
+          "workQid": "Q571032",
+          "work_imdb_id": "tt1853728"
+        },
+        {
+          "label": "Los Angeles Film Critics Association Award for Best Director",
+          "kind": "won",
+          "year": "",
+          "work": "",
+          "awardQid": "Q505449",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "Golden Globe Award for Best Screenplay",
+          "kind": "won",
+          "year": "",
+          "work": "",
+          "awardQid": "Q849124",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "Critics' Choice Movie Award for Best Original and Adapted Screenplay",
+          "kind": "won",
+          "year": "",
+          "work": "",
+          "awardQid": "Q922379",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "National Society of Film Critics Award for Best Director",
+          "kind": "won",
+          "year": "",
+          "work": "",
+          "awardQid": "Q1315008",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "Independent Spirit Award for Best Director",
+          "kind": "won",
+          "year": "",
+          "work": "",
+          "awardQid": "Q2295041",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "National Society of Film Critics Award for Best Screenplay",
+          "kind": "won",
+          "year": "",
+          "work": "",
+          "awardQid": "Q6978541",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "BAFTA Award for Best Original Screenplay",
+          "kind": "won",
+          "year": "",
+          "work": "",
+          "awardQid": "Q41375",
+          "workQid": "",
+          "work_imdb_id": ""
+        }
+      ]
+    },
+    "notable_awards": [
+      {
+        "label": "Golden Globe Award for Best Screenplay",
+        "role": "Writing",
+        "tier": "A",
+        "won": 1,
+        "nominated": 0
+      },
+      {
+        "label": "Academy Award for Best Writing, Original Screenplay",
+        "role": "Writing",
+        "tier": "S",
+        "won": 1,
+        "nominated": 0
+      },
+      {
+        "label": "BAFTA Award for Best Original Screenplay",
+        "role": "Writing",
+        "tier": "A",
+        "won": 1,
+        "nominated": 0
+      },
+      {
+        "label": "Golden Globe Award for Best Motion Picture – Musical or Comedy",
+        "role": "Directing & Film",
+        "tier": "A",
+        "won": 1,
+        "nominated": 0
+      },
+      {
+        "label": "Golden Globe Award for Best Screenplay",
+        "role": "Writing",
+        "tier": "A",
+        "won": 1,
+        "nominated": 0
+      },
+      {
+        "label": "Academy Award for Best Writing, Original Screenplay",
+        "role": "Writing",
+        "tier": "S",
+        "won": 1,
+        "nominated": 0
+      },
+      {
+        "label": "Palme d'Or",
+        "role": "Directing & Film",
+        "tier": "S",
+        "won": 1,
+        "nominated": 0
+      },
+      {
+        "label": "Golden Globe Award for Best Screenplay",
+        "role": "Writing",
+        "tier": "A",
+        "won": 1,
+        "nominated": 0
+      },
+      {
+        "label": "Film Independent Spirit Awards",
+        "role": "Directing & Film",
+        "tier": "B",
+        "won": 1,
+        "nominated": 0
+      },
+      {
+        "label": "Academy Awards",
+        "role": "Directing & Film",
+        "tier": "S",
+        "won": 1,
+        "nominated": 0
+      },
+      {
+        "label": "National Board of Review Award for Best Film",
+        "role": "Directing & Film",
+        "tier": "B",
+        "won": 1,
+        "nominated": 0
+      },
+      {
+        "label": "Academy Award for Best Writing, Original Screenplay",
+        "role": "Writing",
+        "tier": "S",
+        "won": 0,
+        "nominated": 1
+      },
+      {
+        "label": "Academy Award for Best Director",
+        "role": "Directing & Film",
+        "tier": "S",
+        "won": 0,
+        "nominated": 1
+      },
+      {
+        "label": "Academy Award for Best Writing, Original Screenplay",
+        "role": "Writing",
+        "tier": "S",
+        "won": 0,
+        "nominated": 1
+      },
+      {
+        "label": "Academy Award for Best Director",
+        "role": "Directing & Film",
+        "tier": "S",
+        "won": 0,
+        "nominated": 1
+      },
+      {
+        "label": "Academy Award for Best Director",
+        "role": "Directing & Film",
+        "tier": "S",
+        "won": 0,
+        "nominated": 1
+      },
+      {
+        "label": "Golden Globe Award for Best Screenplay",
+        "role": "Writing",
+        "tier": "A",
+        "won": 0,
+        "nominated": 1
+      },
+      {
+        "label": "Los Angeles Film Critics Association Award for Best Director",
+        "role": "Directing & Film",
+        "tier": "B",
+        "won": 1,
+        "nominated": 0
+      },
+      {
+        "label": "Golden Globe Award for Best Screenplay",
+        "role": "Writing",
+        "tier": "A",
+        "won": 1,
+        "nominated": 0
+      },
+      {
+        "label": "Critics' Choice Movie Award for Best Original and Adapted Screenplay",
+        "role": "Writing",
+        "tier": "A",
+        "won": 1,
+        "nominated": 0
+      },
+      {
+        "label": "National Society of Film Critics Award for Best Director",
+        "role": "Directing & Film",
+        "tier": "B",
+        "won": 1,
+        "nominated": 0
+      },
+      {
+        "label": "Independent Spirit Award for Best Director",
+        "role": "Directing & Film",
+        "tier": "B",
+        "won": 1,
+        "nominated": 0
+      },
+      {
+        "label": "National Society of Film Critics Award for Best Screenplay",
+        "role": "Writing",
+        "tier": "B",
+        "won": 1,
+        "nominated": 0
+      },
+      {
+        "label": "BAFTA Award for Best Original Screenplay",
+        "role": "Writing",
+        "tier": "A",
+        "won": 1,
+        "nominated": 0
+      }
+    ],
+    "ignored_awards": [
+      {
+        "label": "Sitges Film Festival Best Director award",
+        "kind": "won",
+        "year": "1992",
+        "work": "Reservoir Dogs",
+        "awardQid": "Q24051550",
+        "workQid": "Q72962",
+        "work_imdb_id": "tt0105236",
+        "reason": "Award not in director tier map"
+      },
+      {
+        "label": "Dallas-Fort Worth Film Critics Association Award for Best Director",
+        "kind": "won",
+        "year": "1994",
+        "work": "Pulp Fiction",
+        "awardQid": "Q5211225",
+        "workQid": "Q104123",
+        "work_imdb_id": "tt0110912",
+        "reason": "Award not in director tier map"
+      },
+      {
+        "label": "Fellow of the American Academy of Arts and Sciences",
+        "kind": "won",
+        "year": "",
+        "work": "",
+        "awardQid": "Q52382875",
+        "workQid": "",
+        "work_imdb_id": "",
+        "reason": "Award not in director tier map"
+      },
+      {
+        "label": "Edgar Awards",
+        "kind": "won",
+        "year": "1995",
+        "work": "",
+        "awardQid": "Q833154",
+        "workQid": "",
+        "work_imdb_id": "",
+        "reason": "Not a directing, film or writing award"
+      },
+      {
+        "label": "David di Donatello for Best International Film",
+        "kind": "won",
+        "year": "1995",
+        "work": "",
+        "awardQid": "Q3703457",
+        "workQid": "",
+        "work_imdb_id": "",
+        "reason": "Award not in director tier map"
+      },
+      {
+        "label": "Time Machine Award",
+        "kind": "won",
+        "year": "1996",
+        "work": "",
+        "awardQid": "Q25405526",
+        "workQid": "",
+        "work_imdb_id": "",
+        "reason": "Not a directing, film or writing award"
+      },
+      {
+        "label": "Ordre des Arts et des Lettres",
+        "kind": "won",
+        "year": "",
+        "work": "",
+        "awardQid": "Q716909",
+        "workQid": "",
+        "work_imdb_id": "",
+        "reason": "Not a directing, film or writing award"
+      },
+      {
+        "label": "Saturn Awards",
+        "kind": "won",
+        "year": "2013",
+        "work": "",
+        "awardQid": "Q105447",
+        "workQid": "",
+        "work_imdb_id": "",
+        "reason": "Not a directing, film or writing award"
+      },
+      {
+        "label": "Lumière Award, Lyon Festival of cinema",
+        "kind": "won",
+        "year": "2013",
+        "work": "",
+        "awardQid": "Q3404975",
+        "workQid": "",
+        "work_imdb_id": "",
+        "reason": "Not a directing, film or writing award"
+      },
+      {
+        "label": "Honorary César",
+        "kind": "won",
+        "year": "2011",
+        "work": "",
+        "awardQid": "Q727282",
+        "workQid": "",
+        "work_imdb_id": "",
+        "reason": "Not a directing, film or writing award"
+      },
+      {
+        "label": "Hungarian Order of Merit",
+        "kind": "won",
+        "year": "",
+        "work": "",
+        "awardQid": "Q113068",
+        "workQid": "",
+        "work_imdb_id": "",
+        "reason": "Not a directing, film or writing award"
+      },
+      {
+        "label": "Officer of Arts and Letters",
+        "kind": "won",
+        "year": "2004",
+        "work": "",
+        "awardQid": "Q13452524",
+        "workQid": "",
+        "work_imdb_id": "",
+        "reason": "Not a directing, film or writing award"
+      },
+      {
+        "label": "American Choreography Awards",
+        "kind": "won",
+        "year": "",
+        "work": "",
+        "awardQid": "Q4743376",
+        "workQid": "",
+        "work_imdb_id": "",
+        "reason": "Not a directing, film or writing award"
+      },
+      {
+        "label": "Commandeur des Arts et des Lettres",
+        "kind": "won",
+        "year": "2013",
+        "work": "",
+        "awardQid": "Q13452531",
+        "workQid": "",
+        "work_imdb_id": "",
+        "reason": "Not a directing, film or writing award"
+      },
+      {
+        "label": "Golden Globes",
+        "kind": "won",
+        "year": "1995",
+        "work": "",
+        "awardQid": "Q1011547",
+        "workQid": "",
+        "work_imdb_id": "",
+        "reason": "Not a directing, film or writing award"
+      },
+      {
+        "label": "star on Hollywood Walk of Fame",
+        "kind": "won",
+        "year": "",
+        "work": "",
+        "awardQid": "Q17985761",
+        "workQid": "",
+        "work_imdb_id": "",
+        "reason": "Not a directing, film or writing award"
+      },
+      {
+        "label": "Prix Fitzgerald",
+        "kind": "won",
+        "year": "2023",
+        "work": "",
+        "awardQid": "Q24930544",
+        "workQid": "",
+        "work_imdb_id": "",
+        "reason": "Not a directing, film or writing award"
+      },
+      {
+        "label": "Britannia Awards",
+        "kind": "won",
+        "year": "2012",
+        "work": "",
+        "awardQid": "Q849771",
+        "workQid": "",
+        "work_imdb_id": "",
+        "reason": "Not a directing, film or writing award"
+      },
+      {
+        "label": "European Film Award for Best Non-European Film",
+        "kind": "nominated",
+        "year": "2003",
+        "work": "Kill Bill: Volume 1",
+        "awardQid": "Q1377772",
+        "workQid": "Q165325",
+        "work_imdb_id": "tt0266697",
+        "reason": "Award not in director tier map"
+      }
+    ],
+    "leads": [
+      {
+        "id": 680,
+        "title": "Pulp Fiction",
+        "media_type": "movie",
+        "rating": 8.5,
+        "tmdb_rating": 8.48,
+        "tmdb_votes": 31443,
+        "imdb_rating": 8.8,
+        "imdb_votes": 2486410,
+        "final_rating": 8.7,
+        "year": "1994"
+      },
+      {
+        "id": 16869,
+        "title": "Inglourious Basterds",
+        "media_type": "movie",
+        "rating": 8.2,
+        "tmdb_rating": 8.217,
+        "tmdb_votes": 25267,
+        "imdb_rating": 8.4,
+        "imdb_votes": 1833054,
+        "final_rating": 8.3,
+        "year": "2009"
+      },
+      {
+        "id": 68718,
+        "title": "Django Unchained",
+        "media_type": "movie",
+        "rating": 8.2,
+        "tmdb_rating": 8.2,
+        "tmdb_votes": 29072,
+        "imdb_rating": 8.5,
+        "imdb_votes": 1929168,
+        "final_rating": 8.4,
+        "year": "2012"
+      },
+      {
+        "id": 414419,
+        "title": "Kill Bill: The Whole Bloody Affair",
+        "media_type": "movie",
+        "rating": 8.1,
+        "tmdb_rating": 8.111,
+        "tmdb_votes": 1502,
+        "imdb_rating": 8.7,
+        "imdb_votes": 71744,
+        "final_rating": 8.5,
+        "year": "2011"
+      },
+      {
+        "id": 500,
+        "title": "Reservoir Dogs",
+        "media_type": "movie",
+        "rating": 8.1,
+        "tmdb_rating": 8.107,
+        "tmdb_votes": 16103,
+        "imdb_rating": 8.2,
+        "imdb_votes": 1188767,
+        "final_rating": 8.2,
+        "year": "1992"
+      },
+      {
+        "id": 24,
+        "title": "Kill Bill: Vol. 1",
+        "media_type": "movie",
+        "rating": 8,
+        "tmdb_rating": 7.969,
+        "tmdb_votes": 19801,
+        "imdb_rating": 8.2,
+        "imdb_votes": 1334275,
+        "final_rating": 8.1,
+        "year": "2003"
+      }
+    ]
+  },
+  {
     "id": 608,
     "name": "Hayao Miyazaki",
     "profile": "/ouhjt9KugzhWtdEyBPipihB3ic8.jpg",
@@ -3621,7 +4490,7 @@
     },
     "valid_work_count": 27,
     "written_movie_count": 8,
-    "award_count": 19,
+    "award_count": 11,
     "awards_available": true,
     "awards_status": "available",
     "awards": {
@@ -3629,132 +4498,6 @@
       "status": "available",
       "wikidataId": "Q41148",
       "awards": [
-        {
-          "label": "Primetime Emmy Award for Outstanding Directing for a Drama Series",
-          "kind": "won",
-          "year": "2011",
-          "work": "Boardwalk Empire",
-          "awardQid": "Q583972",
-          "workQid": "Q585758",
-          "work_imdb_id": "tt0979432"
-        },
-        {
-          "label": "Golden Globe Award for Best Director",
-          "kind": "won",
-          "year": "2006",
-          "work": "The Departed",
-          "awardQid": "Q586356",
-          "workQid": "Q172975",
-          "work_imdb_id": "tt0407887"
-        },
-        {
-          "label": "Academy Award for Best Director",
-          "kind": "won",
-          "year": "2007",
-          "work": "The Departed",
-          "awardQid": "Q103360",
-          "workQid": "Q172975",
-          "work_imdb_id": "tt0407887"
-        },
-        {
-          "label": "BAFTA Award for Best Adapted Screenplay",
-          "kind": "won",
-          "year": "1991",
-          "work": "Goodfellas",
-          "awardQid": "Q739694",
-          "workQid": "Q42047",
-          "work_imdb_id": "tt0099685"
-        },
-        {
-          "label": "Dallas-Fort Worth Film Critics Association Award for Best Director",
-          "kind": "won",
-          "year": "2006",
-          "work": "The Departed",
-          "awardQid": "Q5211225",
-          "workQid": "Q172975",
-          "work_imdb_id": "tt0407887"
-        },
-        {
-          "label": "BAFTA Award for Best Film",
-          "kind": "won",
-          "year": "1991",
-          "work": "Goodfellas",
-          "awardQid": "Q139184",
-          "workQid": "Q42047",
-          "work_imdb_id": "tt0099685"
-        },
-        {
-          "label": "Grammy Award for Best Music Film",
-          "kind": "won",
-          "year": "2005",
-          "work": "No Direction Home",
-          "awardQid": "Q4992254",
-          "workQid": "Q1760695",
-          "work_imdb_id": "tt0367555"
-        },
-        {
-          "label": "BAFTA Award for Best Direction",
-          "kind": "won",
-          "year": "1991",
-          "work": "Goodfellas",
-          "awardQid": "Q787131",
-          "workQid": "Q42047",
-          "work_imdb_id": "tt0099685"
-        },
-        {
-          "label": "Silver Lion",
-          "kind": "won",
-          "year": "1990",
-          "work": "Goodfellas",
-          "awardQid": "Q1337827",
-          "workQid": "Q42047",
-          "work_imdb_id": "tt0099685"
-        },
-        {
-          "label": "Golden Globe Award for Best Director",
-          "kind": "won",
-          "year": "2011",
-          "work": "Hugo",
-          "awardQid": "Q586356",
-          "workQid": "Q206576",
-          "work_imdb_id": "tt0970179"
-        },
-        {
-          "label": "Palme d'Or",
-          "kind": "won",
-          "year": "1976",
-          "work": "Taxi Driver",
-          "awardQid": "Q179808",
-          "workQid": "Q47221",
-          "work_imdb_id": "tt0075314"
-        },
-        {
-          "label": "Cannes Best Director Award",
-          "kind": "won",
-          "year": "1986",
-          "work": "After Hours",
-          "awardQid": "Q510175",
-          "workQid": "Q846209",
-          "work_imdb_id": "tt0088680"
-        },
-        {
-          "label": "Dallas-Fort Worth Film Critics Association Award for Best Director",
-          "kind": "won",
-          "year": "2004",
-          "work": "The Aviator",
-          "awardQid": "Q5211225",
-          "workQid": "Q201924",
-          "work_imdb_id": "tt0338751"
-        },
-        {
-          "label": "Golden Globes",
-          "kind": "won",
-          "year": "2003",
-          "work": "Gangs of New York",
-          "awardQid": "Q1011547",
-          "workQid": "Q154581",
-          "work_imdb_id": "tt0217505"
-        },
         {
           "label": "Honorary Golden Bear",
           "kind": "won",
@@ -3972,6 +4715,132 @@
           "work_imdb_id": ""
         },
         {
+          "label": "Primetime Emmy Award for Outstanding Directing for a Drama Series",
+          "kind": "won",
+          "year": "2011",
+          "work": "Boardwalk Empire",
+          "awardQid": "Q583972",
+          "workQid": "Q585758",
+          "work_imdb_id": "tt0979432"
+        },
+        {
+          "label": "Golden Globe Award for Best Director",
+          "kind": "won",
+          "year": "2006",
+          "work": "The Departed",
+          "awardQid": "Q586356",
+          "workQid": "Q172975",
+          "work_imdb_id": "tt0407887"
+        },
+        {
+          "label": "Academy Award for Best Director",
+          "kind": "won",
+          "year": "2007",
+          "work": "The Departed",
+          "awardQid": "Q103360",
+          "workQid": "Q172975",
+          "work_imdb_id": "tt0407887"
+        },
+        {
+          "label": "BAFTA Award for Best Adapted Screenplay",
+          "kind": "won",
+          "year": "1991",
+          "work": "Goodfellas",
+          "awardQid": "Q739694",
+          "workQid": "Q42047",
+          "work_imdb_id": "tt0099685"
+        },
+        {
+          "label": "Dallas-Fort Worth Film Critics Association Award for Best Director",
+          "kind": "won",
+          "year": "2006",
+          "work": "The Departed",
+          "awardQid": "Q5211225",
+          "workQid": "Q172975",
+          "work_imdb_id": "tt0407887"
+        },
+        {
+          "label": "BAFTA Award for Best Film",
+          "kind": "won",
+          "year": "1991",
+          "work": "Goodfellas",
+          "awardQid": "Q139184",
+          "workQid": "Q42047",
+          "work_imdb_id": "tt0099685"
+        },
+        {
+          "label": "Grammy Award for Best Music Film",
+          "kind": "won",
+          "year": "2005",
+          "work": "No Direction Home",
+          "awardQid": "Q4992254",
+          "workQid": "Q1760695",
+          "work_imdb_id": "tt0367555"
+        },
+        {
+          "label": "BAFTA Award for Best Direction",
+          "kind": "won",
+          "year": "1991",
+          "work": "Goodfellas",
+          "awardQid": "Q787131",
+          "workQid": "Q42047",
+          "work_imdb_id": "tt0099685"
+        },
+        {
+          "label": "Silver Lion",
+          "kind": "won",
+          "year": "1990",
+          "work": "Goodfellas",
+          "awardQid": "Q1337827",
+          "workQid": "Q42047",
+          "work_imdb_id": "tt0099685"
+        },
+        {
+          "label": "Golden Globe Award for Best Director",
+          "kind": "won",
+          "year": "2011",
+          "work": "Hugo",
+          "awardQid": "Q586356",
+          "workQid": "Q206576",
+          "work_imdb_id": "tt0970179"
+        },
+        {
+          "label": "Palme d'Or",
+          "kind": "won",
+          "year": "1976",
+          "work": "Taxi Driver",
+          "awardQid": "Q179808",
+          "workQid": "Q47221",
+          "work_imdb_id": "tt0075314"
+        },
+        {
+          "label": "Cannes Best Director Award",
+          "kind": "won",
+          "year": "1986",
+          "work": "After Hours",
+          "awardQid": "Q510175",
+          "workQid": "Q846209",
+          "work_imdb_id": "tt0088680"
+        },
+        {
+          "label": "Dallas-Fort Worth Film Critics Association Award for Best Director",
+          "kind": "won",
+          "year": "2004",
+          "work": "The Aviator",
+          "awardQid": "Q5211225",
+          "workQid": "Q201924",
+          "work_imdb_id": "tt0338751"
+        },
+        {
+          "label": "Golden Globes",
+          "kind": "won",
+          "year": "2003",
+          "work": "Gangs of New York",
+          "awardQid": "Q1011547",
+          "workQid": "Q154581",
+          "work_imdb_id": "tt0217505"
+        },
+        {
           "label": "Academy Award for Best Writing, Adapted Screenplay",
           "kind": "nominated",
           "year": "1994",
@@ -4105,136 +4974,31 @@
           "awardQid": "Q103360",
           "workQid": "Q646031",
           "work_imdb_id": "tt0095497"
-        },
-        {
-          "label": "AFI Life Achievement Award",
-          "kind": "won",
-          "year": "",
-          "work": "",
-          "awardQid": "Q292044",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
-          "label": "Los Angeles Film Critics Association Award for Best Director",
-          "kind": "won",
-          "year": "",
-          "work": "",
-          "awardQid": "Q505449",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
-          "label": "Primetime Emmy Award for Outstanding Directing for a Drama Series",
-          "kind": "won",
-          "year": "",
-          "work": "",
-          "awardQid": "Q583972",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
-          "label": "BAFTA Award for Best Adapted Screenplay",
-          "kind": "won",
-          "year": "",
-          "work": "",
-          "awardQid": "Q739694",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
-          "label": "BAFTA Award for Best Direction",
-          "kind": "won",
-          "year": "",
-          "work": "",
-          "awardQid": "Q787131",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
-          "label": "BAFTA Fellowship",
-          "kind": "won",
-          "year": "",
-          "work": "",
-          "awardQid": "Q787148",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
-          "label": "Critics' Choice Movie Award for Best Director",
-          "kind": "won",
-          "year": "",
-          "work": "",
-          "awardQid": "Q922263",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
-          "label": "National Society of Film Critics Award for Best Director",
-          "kind": "won",
-          "year": "",
-          "work": "",
-          "awardQid": "Q1315008",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
-          "label": "London Film Critics Circle Award for Film of the Year",
-          "kind": "won",
-          "year": "",
-          "work": "",
-          "awardQid": "Q1388076",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
-          "label": "London Film Critics Circle Award for Director of the Year",
-          "kind": "won",
-          "year": "",
-          "work": "",
-          "awardQid": "Q1868927",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
-          "label": "Independent Spirit Award for Best Director",
-          "kind": "won",
-          "year": "",
-          "work": "",
-          "awardQid": "Q2295041",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
-          "label": "Directors Guild of America Award for Outstanding Directing – Drama Series",
-          "kind": "won",
-          "year": "",
-          "work": "",
-          "awardQid": "Q5280674",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
-          "label": "Directors Guild of America Award for Outstanding Directing – Feature Film",
-          "kind": "won",
-          "year": "",
-          "work": "",
-          "awardQid": "Q5280675",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
-          "label": "Jefferson Lecture",
-          "kind": "won",
-          "year": "",
-          "work": "",
-          "awardQid": "Q6175526",
-          "workQid": "",
-          "work_imdb_id": ""
         }
       ]
     },
     "notable_awards": [
+      {
+        "label": "Honorary Golden Bear",
+        "role": "Directing & Film",
+        "tier": "S",
+        "won": 1,
+        "nominated": 0
+      },
+      {
+        "label": "Golden Bear",
+        "role": "Directing & Film",
+        "tier": "S",
+        "won": 1,
+        "nominated": 0
+      },
+      {
+        "label": "National Board of Review Award for Best Film",
+        "role": "Directing & Film",
+        "tier": "B",
+        "won": 1,
+        "nominated": 0
+      },
       {
         "label": "Golden Globe Award for Best Director",
         "role": "Directing & Film",
@@ -4292,27 +5056,6 @@
         "nominated": 0
       },
       {
-        "label": "Honorary Golden Bear",
-        "role": "Directing & Film",
-        "tier": "S",
-        "won": 1,
-        "nominated": 0
-      },
-      {
-        "label": "Golden Bear",
-        "role": "Directing & Film",
-        "tier": "S",
-        "won": 1,
-        "nominated": 0
-      },
-      {
-        "label": "National Board of Review Award for Best Film",
-        "role": "Directing & Film",
-        "tier": "B",
-        "won": 1,
-        "nominated": 0
-      },
-      {
         "label": "Academy Award for Best Writing, Adapted Screenplay",
         "role": "Writing",
         "tier": "S",
@@ -4409,125 +5152,9 @@
         "tier": "S",
         "won": 0,
         "nominated": 1
-      },
-      {
-        "label": "Los Angeles Film Critics Association Award for Best Director",
-        "role": "Directing & Film",
-        "tier": "B",
-        "won": 1,
-        "nominated": 0
-      },
-      {
-        "label": "BAFTA Award for Best Adapted Screenplay",
-        "role": "Writing",
-        "tier": "A",
-        "won": 1,
-        "nominated": 0
-      },
-      {
-        "label": "BAFTA Award for Best Direction",
-        "role": "Directing & Film",
-        "tier": "A",
-        "won": 1,
-        "nominated": 0
-      },
-      {
-        "label": "Critics' Choice Movie Award for Best Director",
-        "role": "Directing & Film",
-        "tier": "A",
-        "won": 1,
-        "nominated": 0
-      },
-      {
-        "label": "National Society of Film Critics Award for Best Director",
-        "role": "Directing & Film",
-        "tier": "B",
-        "won": 1,
-        "nominated": 0
-      },
-      {
-        "label": "Independent Spirit Award for Best Director",
-        "role": "Directing & Film",
-        "tier": "B",
-        "won": 1,
-        "nominated": 0
-      },
-      {
-        "label": "Directors Guild of America Award for Outstanding Directing – Drama Series",
-        "role": "Directing & Film",
-        "tier": "A",
-        "won": 1,
-        "nominated": 0
-      },
-      {
-        "label": "Directors Guild of America Award for Outstanding Directing – Feature Film",
-        "role": "Directing & Film",
-        "tier": "A",
-        "won": 1,
-        "nominated": 0
       }
     ],
     "ignored_awards": [
-      {
-        "label": "Primetime Emmy Award for Outstanding Directing for a Drama Series",
-        "kind": "won",
-        "year": "2011",
-        "work": "Boardwalk Empire",
-        "awardQid": "Q583972",
-        "workQid": "Q585758",
-        "work_imdb_id": "tt0979432",
-        "reason": "Award not in director tier map"
-      },
-      {
-        "label": "Dallas-Fort Worth Film Critics Association Award for Best Director",
-        "kind": "won",
-        "year": "2006",
-        "work": "The Departed",
-        "awardQid": "Q5211225",
-        "workQid": "Q172975",
-        "work_imdb_id": "tt0407887",
-        "reason": "Award not in director tier map"
-      },
-      {
-        "label": "Grammy Award for Best Music Film",
-        "kind": "won",
-        "year": "2005",
-        "work": "No Direction Home",
-        "awardQid": "Q4992254",
-        "workQid": "Q1760695",
-        "work_imdb_id": "tt0367555",
-        "reason": "Award not in director tier map"
-      },
-      {
-        "label": "Silver Lion",
-        "kind": "won",
-        "year": "1990",
-        "work": "Goodfellas",
-        "awardQid": "Q1337827",
-        "workQid": "Q42047",
-        "work_imdb_id": "tt0099685",
-        "reason": "Not a directing, film or writing award"
-      },
-      {
-        "label": "Dallas-Fort Worth Film Critics Association Award for Best Director",
-        "kind": "won",
-        "year": "2004",
-        "work": "The Aviator",
-        "awardQid": "Q5211225",
-        "workQid": "Q201924",
-        "work_imdb_id": "tt0338751",
-        "reason": "Award not in director tier map"
-      },
-      {
-        "label": "Golden Globes",
-        "kind": "won",
-        "year": "2003",
-        "work": "Gangs of New York",
-        "awardQid": "Q1011547",
-        "workQid": "Q154581",
-        "work_imdb_id": "tt0217505",
-        "reason": "Not a directing, film or writing award"
-      },
       {
         "label": "Library of Congress Living Legend",
         "kind": "won",
@@ -4739,63 +5366,63 @@
         "reason": "Not a directing, film or writing award"
       },
       {
-        "label": "AFI Life Achievement Award",
-        "kind": "won",
-        "year": "",
-        "work": "",
-        "awardQid": "Q292044",
-        "workQid": "",
-        "work_imdb_id": "",
-        "reason": "Not a directing, film or writing award"
-      },
-      {
         "label": "Primetime Emmy Award for Outstanding Directing for a Drama Series",
         "kind": "won",
-        "year": "",
-        "work": "",
+        "year": "2011",
+        "work": "Boardwalk Empire",
         "awardQid": "Q583972",
-        "workQid": "",
-        "work_imdb_id": "",
+        "workQid": "Q585758",
+        "work_imdb_id": "tt0979432",
         "reason": "Award not in director tier map"
       },
       {
-        "label": "BAFTA Fellowship",
+        "label": "Dallas-Fort Worth Film Critics Association Award for Best Director",
         "kind": "won",
-        "year": "",
-        "work": "",
-        "awardQid": "Q787148",
-        "workQid": "",
-        "work_imdb_id": "",
+        "year": "2006",
+        "work": "The Departed",
+        "awardQid": "Q5211225",
+        "workQid": "Q172975",
+        "work_imdb_id": "tt0407887",
+        "reason": "Award not in director tier map"
+      },
+      {
+        "label": "Grammy Award for Best Music Film",
+        "kind": "won",
+        "year": "2005",
+        "work": "No Direction Home",
+        "awardQid": "Q4992254",
+        "workQid": "Q1760695",
+        "work_imdb_id": "tt0367555",
+        "reason": "Award not in director tier map"
+      },
+      {
+        "label": "Silver Lion",
+        "kind": "won",
+        "year": "1990",
+        "work": "Goodfellas",
+        "awardQid": "Q1337827",
+        "workQid": "Q42047",
+        "work_imdb_id": "tt0099685",
         "reason": "Not a directing, film or writing award"
       },
       {
-        "label": "London Film Critics Circle Award for Film of the Year",
+        "label": "Dallas-Fort Worth Film Critics Association Award for Best Director",
         "kind": "won",
-        "year": "",
-        "work": "",
-        "awardQid": "Q1388076",
-        "workQid": "",
-        "work_imdb_id": "",
+        "year": "2004",
+        "work": "The Aviator",
+        "awardQid": "Q5211225",
+        "workQid": "Q201924",
+        "work_imdb_id": "tt0338751",
         "reason": "Award not in director tier map"
       },
       {
-        "label": "London Film Critics Circle Award for Director of the Year",
+        "label": "Golden Globes",
         "kind": "won",
-        "year": "",
-        "work": "",
-        "awardQid": "Q1868927",
-        "workQid": "",
-        "work_imdb_id": "",
-        "reason": "Award not in director tier map"
-      },
-      {
-        "label": "Jefferson Lecture",
-        "kind": "won",
-        "year": "",
-        "work": "",
-        "awardQid": "Q6175526",
-        "workQid": "",
-        "work_imdb_id": "",
+        "year": "2003",
+        "work": "Gangs of New York",
+        "awardQid": "Q1011547",
+        "workQid": "Q154581",
+        "work_imdb_id": "tt0217505",
         "reason": "Not a directing, film or writing award"
       }
     ],
@@ -4879,7 +5506,7 @@
     "name": "David Fincher",
     "profile": "/tpEczFclQZeKAiCeKZZ0adRvtfz.jpg",
     "summary": "David Andrew Leo Fincher (born August 28, 1962) is an American film director. His films, mostly thrillers, have received 40 nominations at the Academy Awards, including three for him as Best Director.\n\nBorn in Denver, Colorado, Fincher was interested in filmmaking at an early age. He directed numerous music videos, mos",
-    "score": 91.07193446277996,
+    "score": 91.07193659663903,
     "scoring_version": "Director Scoring version 6",
     "mode": "Directors",
     "pillars": {
@@ -4887,7 +5514,7 @@
       "awards": 99.12440990023086,
       "commercial": 82.59932782647824,
       "versatility": 62.50000000000001,
-      "legacy": 91.52519180260404
+      "legacy": 91.52522215692746
     },
     "valid_work_count": 16,
     "written_movie_count": 0,
@@ -5272,7 +5899,7 @@
         "media_type": "tv",
         "rating": 8,
         "tmdb_rating": 8.003,
-        "tmdb_votes": 3412,
+        "tmdb_votes": 3414,
         "imdb_rating": 8.6,
         "imdb_votes": 565792,
         "final_rating": 8.4,
@@ -6034,20 +6661,20 @@
           "work_imdb_id": ""
         },
         {
-          "label": "Golden Globes",
-          "kind": "won",
-          "year": "",
-          "work": "",
-          "awardQid": "Q1011547",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
           "label": "Academy Awards",
           "kind": "won",
           "year": "",
           "work": "",
           "awardQid": "Q19020",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "Golden Globes",
+          "kind": "won",
+          "year": "",
+          "work": "",
+          "awardQid": "Q1011547",
           "workQid": "",
           "work_imdb_id": ""
         },
@@ -7167,6 +7794,141 @@
       "wikidataId": "Q8873",
       "awards": [
         {
+          "label": "Academy Honorary Award",
+          "kind": "won",
+          "year": "1992",
+          "work": "",
+          "awardQid": "Q727328",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "Sangeet Natak Akademi Award",
+          "kind": "won",
+          "year": "1959",
+          "work": "",
+          "awardQid": "Q7417921",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "Ananda Puraskar",
+          "kind": "won",
+          "year": "1971",
+          "work": "",
+          "awardQid": "Q4751308",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "Bharat Ratna",
+          "kind": "won",
+          "year": "1992",
+          "work": "",
+          "awardQid": "Q322132",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "Commandeur des Arts et des Lettres",
+          "kind": "won",
+          "year": "1987",
+          "work": "",
+          "awardQid": "Q13452531",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "Commander of the Legion of Honour",
+          "kind": "won",
+          "year": "1987",
+          "work": "",
+          "awardQid": "Q10855212",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "Honorary doctor of the University of Oxford",
+          "kind": "won",
+          "year": "",
+          "work": "",
+          "awardQid": "Q42043175",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "honorary doctor of the University of Calcutta",
+          "kind": "won",
+          "year": "1985",
+          "work": "",
+          "awardQid": "Q96233293",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "Padma Shri in Art",
+          "kind": "won",
+          "year": "1958",
+          "work": "",
+          "awardQid": "Q30132541",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "Fellow of the Sangeet Natak Akademi",
+          "kind": "won",
+          "year": "1986",
+          "work": "",
+          "awardQid": "Q64557822",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "Padma Bhushan in Art",
+          "kind": "won",
+          "year": "1965",
+          "work": "",
+          "awardQid": "Q116450981",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "Dadasaheb Phalke Award",
+          "kind": "won",
+          "year": "1984",
+          "work": "",
+          "awardQid": "Q2167384",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "Padma Vibhushan",
+          "kind": "won",
+          "year": "1976",
+          "work": "",
+          "awardQid": "Q672392",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "Ramon Magsaysay Award",
+          "kind": "won",
+          "year": "1967",
+          "work": "",
+          "awardQid": "Q777181",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "Golden Lion",
+          "kind": "won",
+          "year": "1982",
+          "work": "",
+          "awardQid": "Q209459",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
           "label": "National Board of Review Award for Best Foreign Language Film",
           "kind": "won",
           "year": "1960",
@@ -7626,141 +8388,6 @@
           "work_imdb_id": "tt0097409"
         },
         {
-          "label": "Academy Honorary Award",
-          "kind": "won",
-          "year": "1992",
-          "work": "",
-          "awardQid": "Q727328",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
-          "label": "Sangeet Natak Akademi Award",
-          "kind": "won",
-          "year": "1959",
-          "work": "",
-          "awardQid": "Q7417921",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
-          "label": "Ananda Puraskar",
-          "kind": "won",
-          "year": "1971",
-          "work": "",
-          "awardQid": "Q4751308",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
-          "label": "Bharat Ratna",
-          "kind": "won",
-          "year": "1992",
-          "work": "",
-          "awardQid": "Q322132",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
-          "label": "Commandeur des Arts et des Lettres",
-          "kind": "won",
-          "year": "1987",
-          "work": "",
-          "awardQid": "Q13452531",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
-          "label": "Commander of the Legion of Honour",
-          "kind": "won",
-          "year": "1987",
-          "work": "",
-          "awardQid": "Q10855212",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
-          "label": "Honorary doctor of the University of Oxford",
-          "kind": "won",
-          "year": "",
-          "work": "",
-          "awardQid": "Q42043175",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
-          "label": "honorary doctor of the University of Calcutta",
-          "kind": "won",
-          "year": "1985",
-          "work": "",
-          "awardQid": "Q96233293",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
-          "label": "Padma Shri in Art",
-          "kind": "won",
-          "year": "1958",
-          "work": "",
-          "awardQid": "Q30132541",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
-          "label": "Fellow of the Sangeet Natak Akademi",
-          "kind": "won",
-          "year": "1986",
-          "work": "",
-          "awardQid": "Q64557822",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
-          "label": "Padma Bhushan in Art",
-          "kind": "won",
-          "year": "1965",
-          "work": "",
-          "awardQid": "Q116450981",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
-          "label": "Dadasaheb Phalke Award",
-          "kind": "won",
-          "year": "1984",
-          "work": "",
-          "awardQid": "Q2167384",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
-          "label": "Padma Vibhushan",
-          "kind": "won",
-          "year": "1976",
-          "work": "",
-          "awardQid": "Q672392",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
-          "label": "Ramon Magsaysay Award",
-          "kind": "won",
-          "year": "1967",
-          "work": "",
-          "awardQid": "Q777181",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
-          "label": "Golden Lion",
-          "kind": "won",
-          "year": "1982",
-          "work": "",
-          "awardQid": "Q209459",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
           "label": "Bodil Award for Best American Film",
           "kind": "nominated",
           "year": "1969",
@@ -7863,6 +8490,13 @@
     },
     "notable_awards": [
       {
+        "label": "Golden Lion",
+        "role": "Directing & Film",
+        "tier": "S",
+        "won": 1,
+        "nominated": 0
+      },
+      {
         "label": "National Board of Review Award for Best Foreign Language Film",
         "role": "Directing & Film",
         "tier": "B",
@@ -7905,13 +8539,6 @@
         "nominated": 0
       },
       {
-        "label": "Golden Lion",
-        "role": "Directing & Film",
-        "tier": "S",
-        "won": 1,
-        "nominated": 0
-      },
-      {
         "label": "BAFTA Award for Best Film",
         "role": "Directing & Film",
         "tier": "A",
@@ -7934,6 +8561,146 @@
       }
     ],
     "ignored_awards": [
+      {
+        "label": "Academy Honorary Award",
+        "kind": "won",
+        "year": "1992",
+        "work": "",
+        "awardQid": "Q727328",
+        "workQid": "",
+        "work_imdb_id": "",
+        "reason": "Award not in director tier map"
+      },
+      {
+        "label": "Sangeet Natak Akademi Award",
+        "kind": "won",
+        "year": "1959",
+        "work": "",
+        "awardQid": "Q7417921",
+        "workQid": "",
+        "work_imdb_id": "",
+        "reason": "Not a directing, film or writing award"
+      },
+      {
+        "label": "Ananda Puraskar",
+        "kind": "won",
+        "year": "1971",
+        "work": "",
+        "awardQid": "Q4751308",
+        "workQid": "",
+        "work_imdb_id": "",
+        "reason": "Not a directing, film or writing award"
+      },
+      {
+        "label": "Bharat Ratna",
+        "kind": "won",
+        "year": "1992",
+        "work": "",
+        "awardQid": "Q322132",
+        "workQid": "",
+        "work_imdb_id": "",
+        "reason": "Not a directing, film or writing award"
+      },
+      {
+        "label": "Commandeur des Arts et des Lettres",
+        "kind": "won",
+        "year": "1987",
+        "work": "",
+        "awardQid": "Q13452531",
+        "workQid": "",
+        "work_imdb_id": "",
+        "reason": "Not a directing, film or writing award"
+      },
+      {
+        "label": "Commander of the Legion of Honour",
+        "kind": "won",
+        "year": "1987",
+        "work": "",
+        "awardQid": "Q10855212",
+        "workQid": "",
+        "work_imdb_id": "",
+        "reason": "Not a directing, film or writing award"
+      },
+      {
+        "label": "Honorary doctor of the University of Oxford",
+        "kind": "won",
+        "year": "",
+        "work": "",
+        "awardQid": "Q42043175",
+        "workQid": "",
+        "work_imdb_id": "",
+        "reason": "Not a directing, film or writing award"
+      },
+      {
+        "label": "honorary doctor of the University of Calcutta",
+        "kind": "won",
+        "year": "1985",
+        "work": "",
+        "awardQid": "Q96233293",
+        "workQid": "",
+        "work_imdb_id": "",
+        "reason": "Not a directing, film or writing award"
+      },
+      {
+        "label": "Padma Shri in Art",
+        "kind": "won",
+        "year": "1958",
+        "work": "",
+        "awardQid": "Q30132541",
+        "workQid": "",
+        "work_imdb_id": "",
+        "reason": "Not a directing, film or writing award"
+      },
+      {
+        "label": "Fellow of the Sangeet Natak Akademi",
+        "kind": "won",
+        "year": "1986",
+        "work": "",
+        "awardQid": "Q64557822",
+        "workQid": "",
+        "work_imdb_id": "",
+        "reason": "Not a directing, film or writing award"
+      },
+      {
+        "label": "Padma Bhushan in Art",
+        "kind": "won",
+        "year": "1965",
+        "work": "",
+        "awardQid": "Q116450981",
+        "workQid": "",
+        "work_imdb_id": "",
+        "reason": "Not a directing, film or writing award"
+      },
+      {
+        "label": "Dadasaheb Phalke Award",
+        "kind": "won",
+        "year": "1984",
+        "work": "",
+        "awardQid": "Q2167384",
+        "workQid": "",
+        "work_imdb_id": "",
+        "reason": "Not a directing, film or writing award"
+      },
+      {
+        "label": "Padma Vibhushan",
+        "kind": "won",
+        "year": "1976",
+        "work": "",
+        "awardQid": "Q672392",
+        "workQid": "",
+        "work_imdb_id": "",
+        "reason": "Not a directing, film or writing award"
+      },
+      {
+        "label": "Ramon Magsaysay Award",
+        "kind": "won",
+        "year": "1967",
+        "work": "",
+        "awardQid": "Q777181",
+        "workQid": "",
+        "work_imdb_id": "",
+        "reason": "Not a directing, film or writing award"
+      },
       {
         "label": "National Film Award for Best Feature Film",
         "kind": "won",
@@ -8365,146 +9132,6 @@
         "reason": "Award not in director tier map"
       },
       {
-        "label": "Academy Honorary Award",
-        "kind": "won",
-        "year": "1992",
-        "work": "",
-        "awardQid": "Q727328",
-        "workQid": "",
-        "work_imdb_id": "",
-        "reason": "Award not in director tier map"
-      },
-      {
-        "label": "Sangeet Natak Akademi Award",
-        "kind": "won",
-        "year": "1959",
-        "work": "",
-        "awardQid": "Q7417921",
-        "workQid": "",
-        "work_imdb_id": "",
-        "reason": "Not a directing, film or writing award"
-      },
-      {
-        "label": "Ananda Puraskar",
-        "kind": "won",
-        "year": "1971",
-        "work": "",
-        "awardQid": "Q4751308",
-        "workQid": "",
-        "work_imdb_id": "",
-        "reason": "Not a directing, film or writing award"
-      },
-      {
-        "label": "Bharat Ratna",
-        "kind": "won",
-        "year": "1992",
-        "work": "",
-        "awardQid": "Q322132",
-        "workQid": "",
-        "work_imdb_id": "",
-        "reason": "Not a directing, film or writing award"
-      },
-      {
-        "label": "Commandeur des Arts et des Lettres",
-        "kind": "won",
-        "year": "1987",
-        "work": "",
-        "awardQid": "Q13452531",
-        "workQid": "",
-        "work_imdb_id": "",
-        "reason": "Not a directing, film or writing award"
-      },
-      {
-        "label": "Commander of the Legion of Honour",
-        "kind": "won",
-        "year": "1987",
-        "work": "",
-        "awardQid": "Q10855212",
-        "workQid": "",
-        "work_imdb_id": "",
-        "reason": "Not a directing, film or writing award"
-      },
-      {
-        "label": "Honorary doctor of the University of Oxford",
-        "kind": "won",
-        "year": "",
-        "work": "",
-        "awardQid": "Q42043175",
-        "workQid": "",
-        "work_imdb_id": "",
-        "reason": "Not a directing, film or writing award"
-      },
-      {
-        "label": "honorary doctor of the University of Calcutta",
-        "kind": "won",
-        "year": "1985",
-        "work": "",
-        "awardQid": "Q96233293",
-        "workQid": "",
-        "work_imdb_id": "",
-        "reason": "Not a directing, film or writing award"
-      },
-      {
-        "label": "Padma Shri in Art",
-        "kind": "won",
-        "year": "1958",
-        "work": "",
-        "awardQid": "Q30132541",
-        "workQid": "",
-        "work_imdb_id": "",
-        "reason": "Not a directing, film or writing award"
-      },
-      {
-        "label": "Fellow of the Sangeet Natak Akademi",
-        "kind": "won",
-        "year": "1986",
-        "work": "",
-        "awardQid": "Q64557822",
-        "workQid": "",
-        "work_imdb_id": "",
-        "reason": "Not a directing, film or writing award"
-      },
-      {
-        "label": "Padma Bhushan in Art",
-        "kind": "won",
-        "year": "1965",
-        "work": "",
-        "awardQid": "Q116450981",
-        "workQid": "",
-        "work_imdb_id": "",
-        "reason": "Not a directing, film or writing award"
-      },
-      {
-        "label": "Dadasaheb Phalke Award",
-        "kind": "won",
-        "year": "1984",
-        "work": "",
-        "awardQid": "Q2167384",
-        "workQid": "",
-        "work_imdb_id": "",
-        "reason": "Not a directing, film or writing award"
-      },
-      {
-        "label": "Padma Vibhushan",
-        "kind": "won",
-        "year": "1976",
-        "work": "",
-        "awardQid": "Q672392",
-        "workQid": "",
-        "work_imdb_id": "",
-        "reason": "Not a directing, film or writing award"
-      },
-      {
-        "label": "Ramon Magsaysay Award",
-        "kind": "won",
-        "year": "1967",
-        "work": "",
-        "awardQid": "Q777181",
-        "workQid": "",
-        "work_imdb_id": "",
-        "reason": "Not a directing, film or writing award"
-      },
-      {
         "label": "Filmfare Award for Best Director",
         "kind": "won",
         "year": "",
@@ -8611,109 +9238,6 @@
     ]
   },
   {
-    "id": 138,
-    "name": "Quentin Tarantino",
-    "profile": "/1gjcpAa99FAOWGnrUvHEXXsRs7o.jpg",
-    "summary": "Quentin Jerome Tarantino (born March 27, 1963) is an American film director, screenwriter, producer, cinematographer and actor. In the early 1990s he was an independent filmmaker whose films used nonlinear storylines and aestheticization of violence. His films have earned him a variety of Academy Award, Golden Globe, B",
-    "score": 89.32445025918071,
-    "scoring_version": "Director Scoring version 6",
-    "mode": "Directors",
-    "pillars": {
-      "quality": 98.6468085106383,
-      "awards": 0,
-      "commercial": 80.77406254469874,
-      "versatility": 98.21428571428572,
-      "legacy": 91.86714648272401
-    },
-    "valid_work_count": 14,
-    "written_movie_count": 13,
-    "award_count": 0,
-    "awards_available": false,
-    "awards_status": "unavailable",
-    "awards": {
-      "available": false,
-      "status": "unavailable",
-      "wikidataId": "Q3772",
-      "awards": []
-    },
-    "notable_awards": [],
-    "ignored_awards": [],
-    "leads": [
-      {
-        "id": 680,
-        "title": "Pulp Fiction",
-        "media_type": "movie",
-        "rating": 8.5,
-        "tmdb_rating": 8.48,
-        "tmdb_votes": 31443,
-        "imdb_rating": 8.8,
-        "imdb_votes": 2486410,
-        "final_rating": 8.7,
-        "year": "1994"
-      },
-      {
-        "id": 16869,
-        "title": "Inglourious Basterds",
-        "media_type": "movie",
-        "rating": 8.2,
-        "tmdb_rating": 8.217,
-        "tmdb_votes": 25267,
-        "imdb_rating": 8.4,
-        "imdb_votes": 1833054,
-        "final_rating": 8.3,
-        "year": "2009"
-      },
-      {
-        "id": 68718,
-        "title": "Django Unchained",
-        "media_type": "movie",
-        "rating": 8.2,
-        "tmdb_rating": 8.2,
-        "tmdb_votes": 29072,
-        "imdb_rating": 8.5,
-        "imdb_votes": 1929168,
-        "final_rating": 8.4,
-        "year": "2012"
-      },
-      {
-        "id": 414419,
-        "title": "Kill Bill: The Whole Bloody Affair",
-        "media_type": "movie",
-        "rating": 8.1,
-        "tmdb_rating": 8.111,
-        "tmdb_votes": 1502,
-        "imdb_rating": 8.7,
-        "imdb_votes": 71744,
-        "final_rating": 8.5,
-        "year": "2011"
-      },
-      {
-        "id": 500,
-        "title": "Reservoir Dogs",
-        "media_type": "movie",
-        "rating": 8.1,
-        "tmdb_rating": 8.107,
-        "tmdb_votes": 16103,
-        "imdb_rating": 8.2,
-        "imdb_votes": 1188767,
-        "final_rating": 8.2,
-        "year": "1992"
-      },
-      {
-        "id": 24,
-        "title": "Kill Bill: Vol. 1",
-        "media_type": "movie",
-        "rating": 8,
-        "tmdb_rating": 7.969,
-        "tmdb_votes": 19801,
-        "imdb_rating": 8.2,
-        "imdb_votes": 1334275,
-        "final_rating": 8.1,
-        "year": "2003"
-      }
-    ]
-  },
-  {
     "id": 3146,
     "name": "Billy Wilder",
     "profile": "/nWV9BDDCbRegP7etiPjl3vYnJEq.jpg",
@@ -8738,6 +9262,105 @@
       "status": "available",
       "wikidataId": "Q51547",
       "awards": [
+        {
+          "label": "Academy Award for Best Picture",
+          "kind": "won",
+          "year": "1961",
+          "work": "The Apartment",
+          "awardQid": "Q102427",
+          "workQid": "Q270510",
+          "work_imdb_id": "tt0053604"
+        },
+        {
+          "label": "Golden Globe Award for Best Screenplay",
+          "kind": "won",
+          "year": "1955",
+          "work": "Sabrina",
+          "awardQid": "Q849124",
+          "workQid": "Q152493",
+          "work_imdb_id": "tt0047437"
+        },
+        {
+          "label": "Academy Award for Best Writing, Adapted Screenplay",
+          "kind": "won",
+          "year": "1946",
+          "work": "The Lost Weekend",
+          "awardQid": "Q107258",
+          "workQid": "Q237134",
+          "work_imdb_id": "tt0037884"
+        },
+        {
+          "label": "BAFTA Award for Best Film",
+          "kind": "won",
+          "year": "1961",
+          "work": "The Apartment",
+          "awardQid": "Q139184",
+          "workQid": "Q270510",
+          "work_imdb_id": "tt0053604"
+        },
+        {
+          "label": "Academy Award for Best Director",
+          "kind": "won",
+          "year": "1946",
+          "work": "The Lost Weekend",
+          "awardQid": "Q103360",
+          "workQid": "Q237134",
+          "work_imdb_id": "tt0037884"
+        },
+        {
+          "label": "Golden Globe Award for Best Director",
+          "kind": "won",
+          "year": "1951",
+          "work": "Sunset Boulevard",
+          "awardQid": "Q586356",
+          "workQid": "Q193570",
+          "work_imdb_id": "tt0043014"
+        },
+        {
+          "label": "Golden Globe Award for Best Director",
+          "kind": "won",
+          "year": "1946",
+          "work": "The Lost Weekend",
+          "awardQid": "Q586356",
+          "workQid": "Q237134",
+          "work_imdb_id": "tt0037884"
+        },
+        {
+          "label": "Palme d'Or",
+          "kind": "won",
+          "year": "1946",
+          "work": "The Lost Weekend",
+          "awardQid": "Q179808",
+          "workQid": "Q237134",
+          "work_imdb_id": "tt0037884"
+        },
+        {
+          "label": "Academy Award for Best Director",
+          "kind": "won",
+          "year": "1961",
+          "work": "The Apartment",
+          "awardQid": "Q103360",
+          "workQid": "Q270510",
+          "work_imdb_id": "tt0053604"
+        },
+        {
+          "label": "Academy Award for Best Writing, Original Screenplay",
+          "kind": "won",
+          "year": "1961",
+          "work": "The Apartment",
+          "awardQid": "Q41417",
+          "workQid": "Q270510",
+          "work_imdb_id": "tt0053604"
+        },
+        {
+          "label": "Academy Award for Best Writing, Original Screenplay",
+          "kind": "won",
+          "year": "1951",
+          "work": "Sunset Boulevard",
+          "awardQid": "Q41417",
+          "workQid": "Q193570",
+          "work_imdb_id": "tt0043014"
+        },
         {
           "label": "Berliner Bär",
           "kind": "won",
@@ -8863,105 +9486,6 @@
           "awardQid": "Q675309",
           "workQid": "",
           "work_imdb_id": ""
-        },
-        {
-          "label": "Academy Award for Best Picture",
-          "kind": "won",
-          "year": "1961",
-          "work": "The Apartment",
-          "awardQid": "Q102427",
-          "workQid": "Q270510",
-          "work_imdb_id": "tt0053604"
-        },
-        {
-          "label": "Golden Globe Award for Best Screenplay",
-          "kind": "won",
-          "year": "1955",
-          "work": "Sabrina",
-          "awardQid": "Q849124",
-          "workQid": "Q152493",
-          "work_imdb_id": "tt0047437"
-        },
-        {
-          "label": "Academy Award for Best Writing, Adapted Screenplay",
-          "kind": "won",
-          "year": "1946",
-          "work": "The Lost Weekend",
-          "awardQid": "Q107258",
-          "workQid": "Q237134",
-          "work_imdb_id": "tt0037884"
-        },
-        {
-          "label": "BAFTA Award for Best Film",
-          "kind": "won",
-          "year": "1961",
-          "work": "The Apartment",
-          "awardQid": "Q139184",
-          "workQid": "Q270510",
-          "work_imdb_id": "tt0053604"
-        },
-        {
-          "label": "Academy Award for Best Director",
-          "kind": "won",
-          "year": "1946",
-          "work": "The Lost Weekend",
-          "awardQid": "Q103360",
-          "workQid": "Q237134",
-          "work_imdb_id": "tt0037884"
-        },
-        {
-          "label": "Golden Globe Award for Best Director",
-          "kind": "won",
-          "year": "1951",
-          "work": "Sunset Boulevard",
-          "awardQid": "Q586356",
-          "workQid": "Q193570",
-          "work_imdb_id": "tt0043014"
-        },
-        {
-          "label": "Golden Globe Award for Best Director",
-          "kind": "won",
-          "year": "1946",
-          "work": "The Lost Weekend",
-          "awardQid": "Q586356",
-          "workQid": "Q237134",
-          "work_imdb_id": "tt0037884"
-        },
-        {
-          "label": "Palme d'Or",
-          "kind": "won",
-          "year": "1946",
-          "work": "The Lost Weekend",
-          "awardQid": "Q179808",
-          "workQid": "Q237134",
-          "work_imdb_id": "tt0037884"
-        },
-        {
-          "label": "Academy Award for Best Director",
-          "kind": "won",
-          "year": "1961",
-          "work": "The Apartment",
-          "awardQid": "Q103360",
-          "workQid": "Q270510",
-          "work_imdb_id": "tt0053604"
-        },
-        {
-          "label": "Academy Award for Best Writing, Original Screenplay",
-          "kind": "won",
-          "year": "1961",
-          "work": "The Apartment",
-          "awardQid": "Q41417",
-          "workQid": "Q270510",
-          "work_imdb_id": "tt0053604"
-        },
-        {
-          "label": "Academy Award for Best Writing, Original Screenplay",
-          "kind": "won",
-          "year": "1951",
-          "work": "Sunset Boulevard",
-          "awardQid": "Q41417",
-          "workQid": "Q193570",
-          "work_imdb_id": "tt0043014"
         },
         {
           "label": "Academy Award for Best Writing, Adapted Screenplay",
@@ -9201,13 +9725,6 @@
     },
     "notable_awards": [
       {
-        "label": "National Board of Review Award for Best Film",
-        "role": "Directing & Film",
-        "tier": "B",
-        "won": 1,
-        "nominated": 0
-      },
-      {
         "label": "Academy Award for Best Picture",
         "role": "Directing & Film",
         "tier": "S",
@@ -9281,6 +9798,13 @@
         "label": "Academy Award for Best Writing, Original Screenplay",
         "role": "Writing",
         "tier": "S",
+        "won": 1,
+        "nominated": 0
+      },
+      {
+        "label": "National Board of Review Award for Best Film",
+        "role": "Directing & Film",
+        "tier": "B",
         "won": 1,
         "nominated": 0
       },
@@ -10400,7 +10924,7 @@
     "name": "Stanley Kubrick",
     "profile": "/yFT0VyIelI9aegZrsAwOG5iVP4v.jpg",
     "summary": "Stanley Kubrick (July 26, 1928 – March 7, 1999) was an American film director, writer, producer, and photographer who lived in England during most of the last four decades of his career. Kubrick was noted for the scrupulous care with which he chose his subjects, his slow method of working, the variety of genres he work",
-    "score": 88.01930908653331,
+    "score": 88.01931525461295,
     "scoring_version": "Director Scoring version 6",
     "mode": "Directors",
     "pillars": {
@@ -10408,7 +10932,7 @@
       "awards": 100,
       "commercial": 42.96068365367976,
       "versatility": 94.23076923076923,
-      "legacy": 90.52991655084188
+      "legacy": 90.52997697862574
     },
     "valid_work_count": 13,
     "written_movie_count": 10,
@@ -11071,7 +11595,7 @@
         "media_type": "movie",
         "rating": 8.2,
         "tmdb_rating": 8.165,
-        "tmdb_votes": 14373,
+        "tmdb_votes": 14375,
         "imdb_rating": 8.2,
         "imdb_votes": 950836,
         "final_rating": 8.2,
@@ -13129,15 +13653,6 @@
           "work_imdb_id": "tt0477348"
         },
         {
-          "label": "Golden Globe Award for Best Original Song",
-          "kind": "nominated",
-          "year": "2013",
-          "work": "",
-          "awardQid": "Q1472235",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
           "label": "BAFTA Award for Best Film",
           "kind": "nominated",
           "year": "1997",
@@ -13874,6 +14389,15 @@
           "awardQid": "Q922263",
           "workQid": "Q183081",
           "work_imdb_id": "tt0477348"
+        },
+        {
+          "label": "Golden Globe Award for Best Original Song",
+          "kind": "nominated",
+          "year": "2013",
+          "work": "",
+          "awardQid": "Q1472235",
+          "workQid": "",
+          "work_imdb_id": ""
         },
         {
           "label": "BAFTA Award for Best Direction",
@@ -14643,16 +15167,6 @@
         "reason": "Award not in director tier map"
       },
       {
-        "label": "Golden Globe Award for Best Original Song",
-        "kind": "nominated",
-        "year": "2013",
-        "work": "",
-        "awardQid": "Q1472235",
-        "workQid": "",
-        "work_imdb_id": "",
-        "reason": "Not a directing, film or writing award"
-      },
-      {
         "label": "BAFTA Award for Best Editing",
         "kind": "nominated",
         "year": "2008",
@@ -14820,6 +15334,16 @@
         "awardQid": "Q787145",
         "workQid": "Q222720",
         "work_imdb_id": "tt0116282",
+        "reason": "Not a directing, film or writing award"
+      },
+      {
+        "label": "Golden Globe Award for Best Original Song",
+        "kind": "nominated",
+        "year": "2013",
+        "work": "",
+        "awardQid": "Q1472235",
+        "workQid": "",
+        "work_imdb_id": "",
         "reason": "Not a directing, film or writing award"
       },
       {
@@ -15395,7 +15919,7 @@
     "name": "Howard Hawks",
     "profile": "/hG2oF9wZlqwGqP6EhG0qaN9Afg7.jpg",
     "summary": "Howard Winchester Hawks (May 30, 1896 – December 26, 1977) was an American film director, producer and screenwriter of the classic Hollywood era. He is popular for his films from a wide range of genres, including screwball comedies [Bringing Up Baby (1938), His Girl Friday (1940), Gentlemen Prefer Blondes (1953)], west",
-    "score": 86.42517392954268,
+    "score": 86.42522157842777,
     "scoring_version": "Director Scoring version 6",
     "mode": "Directors",
     "pillars": {
@@ -15403,7 +15927,7 @@
       "awards": 49.89219858054781,
       "commercial": 70,
       "versatility": 97.5609756097561,
-      "legacy": 85.33214443910495
+      "legacy": 85.3325206145134
     },
     "valid_work_count": 41,
     "written_movie_count": 37,
@@ -15530,7 +16054,7 @@
         "media_type": "movie",
         "rating": 7.5,
         "tmdb_rating": 7.505,
-        "tmdb_votes": 1154,
+        "tmdb_votes": 1155,
         "imdb_rating": 7.8,
         "imdb_votes": 70286,
         "final_rating": 7.7,
@@ -15857,7 +16381,7 @@
         {
           "label": "Saturn Awards",
           "kind": "won",
-          "year": "2006",
+          "year": "2004",
           "work": "",
           "awardQid": "Q105447",
           "workQid": "",
@@ -15866,7 +16390,7 @@
         {
           "label": "Saturn Awards",
           "kind": "won",
-          "year": "2004",
+          "year": "2006",
           "work": "",
           "awardQid": "Q105447",
           "workQid": "",
@@ -15884,7 +16408,7 @@
         {
           "label": "Producers Guild of America Awards",
           "kind": "won",
-          "year": "2022",
+          "year": "2014",
           "work": "",
           "awardQid": "Q3406648",
           "workQid": "",
@@ -15893,7 +16417,7 @@
         {
           "label": "Producers Guild of America Awards",
           "kind": "won",
-          "year": "2014",
+          "year": "2022",
           "work": "",
           "awardQid": "Q3406648",
           "workQid": "",
@@ -16458,7 +16982,7 @@
       {
         "label": "Saturn Awards",
         "kind": "won",
-        "year": "2006",
+        "year": "2004",
         "work": "",
         "awardQid": "Q105447",
         "workQid": "",
@@ -16468,7 +16992,7 @@
       {
         "label": "Saturn Awards",
         "kind": "won",
-        "year": "2004",
+        "year": "2006",
         "work": "",
         "awardQid": "Q105447",
         "workQid": "",
@@ -16488,7 +17012,7 @@
       {
         "label": "Producers Guild of America Awards",
         "kind": "won",
-        "year": "2022",
+        "year": "2014",
         "work": "",
         "awardQid": "Q3406648",
         "workQid": "",
@@ -16498,7 +17022,7 @@
       {
         "label": "Producers Guild of America Awards",
         "kind": "won",
-        "year": "2014",
+        "year": "2022",
         "work": "",
         "awardQid": "Q3406648",
         "workQid": "",
@@ -16676,6 +17200,114 @@
       "status": "available",
       "wikidataId": "Q7371",
       "awards": [
+        {
+          "label": "David René Clair",
+          "kind": "won",
+          "year": "1986",
+          "work": "Ginger and Fred",
+          "awardQid": "Q21235042",
+          "workQid": "Q18439",
+          "work_imdb_id": "tt0091113"
+        },
+        {
+          "label": "David di Donatello Luchino Visconti",
+          "kind": "won",
+          "year": "1984",
+          "work": "",
+          "awardQid": "Q3703245",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "Film at Lincoln Center",
+          "kind": "won",
+          "year": "",
+          "work": "",
+          "awardQid": "Q627964",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "Academy Award for Best International Feature Film",
+          "kind": "won",
+          "year": "1957",
+          "work": "",
+          "awardQid": "Q105304",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "Commander of the Legion of Honour",
+          "kind": "won",
+          "year": "",
+          "work": "",
+          "awardQid": "Q10855212",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "Directors Guild of America",
+          "kind": "won",
+          "year": "",
+          "work": "",
+          "awardQid": "Q1227533",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "Academy Honorary Award",
+          "kind": "won",
+          "year": "1991",
+          "work": "",
+          "awardQid": "Q727328",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "European Film Academy Lifetime Achievement Award",
+          "kind": "won",
+          "year": "1989",
+          "work": "",
+          "awardQid": "Q514445",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "Praemium Imperiale",
+          "kind": "won",
+          "year": "1990",
+          "work": "",
+          "awardQid": "Q268670",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "Golden Lion for Lifetime Achievement",
+          "kind": "won",
+          "year": "1985",
+          "work": "",
+          "awardQid": "Q3241784",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "Knight Grand Cross of the Order of Merit of the Italian Republic",
+          "kind": "won",
+          "year": "",
+          "work": "",
+          "awardQid": "Q14539974",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "Silver Lion",
+          "kind": "won",
+          "year": "1953",
+          "work": "",
+          "awardQid": "Q1337827",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
         {
           "label": "Kinema Junpo",
           "kind": "won",
@@ -17577,114 +18209,6 @@
           "work_imdb_id": "tt0087188"
         },
         {
-          "label": "David di Donatello Luchino Visconti",
-          "kind": "won",
-          "year": "1984",
-          "work": "",
-          "awardQid": "Q3703245",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
-          "label": "Film at Lincoln Center",
-          "kind": "won",
-          "year": "",
-          "work": "",
-          "awardQid": "Q627964",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
-          "label": "Academy Award for Best International Feature Film",
-          "kind": "won",
-          "year": "1957",
-          "work": "",
-          "awardQid": "Q105304",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
-          "label": "Commander of the Legion of Honour",
-          "kind": "won",
-          "year": "",
-          "work": "",
-          "awardQid": "Q10855212",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
-          "label": "Directors Guild of America",
-          "kind": "won",
-          "year": "",
-          "work": "",
-          "awardQid": "Q1227533",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
-          "label": "Academy Honorary Award",
-          "kind": "won",
-          "year": "1991",
-          "work": "",
-          "awardQid": "Q727328",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
-          "label": "European Film Academy Lifetime Achievement Award",
-          "kind": "won",
-          "year": "1989",
-          "work": "",
-          "awardQid": "Q514445",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
-          "label": "Praemium Imperiale",
-          "kind": "won",
-          "year": "1990",
-          "work": "",
-          "awardQid": "Q268670",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
-          "label": "Golden Lion for Lifetime Achievement",
-          "kind": "won",
-          "year": "1985",
-          "work": "",
-          "awardQid": "Q3241784",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
-          "label": "Knight Grand Cross of the Order of Merit of the Italian Republic",
-          "kind": "won",
-          "year": "",
-          "work": "",
-          "awardQid": "Q14539974",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
-          "label": "Silver Lion",
-          "kind": "won",
-          "year": "1953",
-          "work": "",
-          "awardQid": "Q1337827",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
-          "label": "David René Clair",
-          "kind": "won",
-          "year": "1986",
-          "work": "Ginger and Fred",
-          "awardQid": "Q21235042",
-          "workQid": "Q18439",
-          "work_imdb_id": "tt0091113"
-        },
-        {
           "label": "Academy Award for Best Writing, Adapted Screenplay",
           "kind": "nominated",
           "year": "1977",
@@ -17841,6 +18365,20 @@
     },
     "notable_awards": [
       {
+        "label": "Academy Award for Best International Feature Film",
+        "role": "Directing & Film",
+        "tier": "S",
+        "won": 1,
+        "nominated": 0
+      },
+      {
+        "label": "Golden Lion for Lifetime Achievement",
+        "role": "Directing & Film",
+        "tier": "S",
+        "won": 1,
+        "nominated": 0
+      },
+      {
         "label": "Palme d'Or",
         "role": "Directing & Film",
         "tier": "S",
@@ -17886,20 +18424,6 @@
         "label": "BAFTA Award for Best Production Design",
         "role": "Directing & Film",
         "tier": "A",
-        "won": 1,
-        "nominated": 0
-      },
-      {
-        "label": "Academy Award for Best International Feature Film",
-        "role": "Directing & Film",
-        "tier": "S",
-        "won": 1,
-        "nominated": 0
-      },
-      {
-        "label": "Golden Lion for Lifetime Achievement",
-        "role": "Directing & Film",
-        "tier": "S",
         "won": 1,
         "nominated": 0
       },
@@ -17996,6 +18520,106 @@
       }
     ],
     "ignored_awards": [
+      {
+        "label": "David René Clair",
+        "kind": "won",
+        "year": "1986",
+        "work": "Ginger and Fred",
+        "awardQid": "Q21235042",
+        "workQid": "Q18439",
+        "work_imdb_id": "tt0091113",
+        "reason": "Not a directing, film or writing award"
+      },
+      {
+        "label": "David di Donatello Luchino Visconti",
+        "kind": "won",
+        "year": "1984",
+        "work": "",
+        "awardQid": "Q3703245",
+        "workQid": "",
+        "work_imdb_id": "",
+        "reason": "Not a directing, film or writing award"
+      },
+      {
+        "label": "Film at Lincoln Center",
+        "kind": "won",
+        "year": "",
+        "work": "",
+        "awardQid": "Q627964",
+        "workQid": "",
+        "work_imdb_id": "",
+        "reason": "Award not in director tier map"
+      },
+      {
+        "label": "Commander of the Legion of Honour",
+        "kind": "won",
+        "year": "",
+        "work": "",
+        "awardQid": "Q10855212",
+        "workQid": "",
+        "work_imdb_id": "",
+        "reason": "Not a directing, film or writing award"
+      },
+      {
+        "label": "Directors Guild of America",
+        "kind": "won",
+        "year": "",
+        "work": "",
+        "awardQid": "Q1227533",
+        "workQid": "",
+        "work_imdb_id": "",
+        "reason": "Not a directing, film or writing award"
+      },
+      {
+        "label": "Academy Honorary Award",
+        "kind": "won",
+        "year": "1991",
+        "work": "",
+        "awardQid": "Q727328",
+        "workQid": "",
+        "work_imdb_id": "",
+        "reason": "Award not in director tier map"
+      },
+      {
+        "label": "European Film Academy Lifetime Achievement Award",
+        "kind": "won",
+        "year": "1989",
+        "work": "",
+        "awardQid": "Q514445",
+        "workQid": "",
+        "work_imdb_id": "",
+        "reason": "Award not in director tier map"
+      },
+      {
+        "label": "Praemium Imperiale",
+        "kind": "won",
+        "year": "1990",
+        "work": "",
+        "awardQid": "Q268670",
+        "workQid": "",
+        "work_imdb_id": "",
+        "reason": "Not a directing, film or writing award"
+      },
+      {
+        "label": "Knight Grand Cross of the Order of Merit of the Italian Republic",
+        "kind": "won",
+        "year": "",
+        "work": "",
+        "awardQid": "Q14539974",
+        "workQid": "",
+        "work_imdb_id": "",
+        "reason": "Not a directing, film or writing award"
+      },
+      {
+        "label": "Silver Lion",
+        "kind": "won",
+        "year": "1953",
+        "work": "",
+        "awardQid": "Q1337827",
+        "workQid": "",
+        "work_imdb_id": "",
+        "reason": "Not a directing, film or writing award"
+      },
       {
         "label": "Kinema Junpo",
         "kind": "won",
@@ -18927,106 +19551,6 @@
         "reason": "Not a directing, film or writing award"
       },
       {
-        "label": "David di Donatello Luchino Visconti",
-        "kind": "won",
-        "year": "1984",
-        "work": "",
-        "awardQid": "Q3703245",
-        "workQid": "",
-        "work_imdb_id": "",
-        "reason": "Not a directing, film or writing award"
-      },
-      {
-        "label": "Film at Lincoln Center",
-        "kind": "won",
-        "year": "",
-        "work": "",
-        "awardQid": "Q627964",
-        "workQid": "",
-        "work_imdb_id": "",
-        "reason": "Award not in director tier map"
-      },
-      {
-        "label": "Commander of the Legion of Honour",
-        "kind": "won",
-        "year": "",
-        "work": "",
-        "awardQid": "Q10855212",
-        "workQid": "",
-        "work_imdb_id": "",
-        "reason": "Not a directing, film or writing award"
-      },
-      {
-        "label": "Directors Guild of America",
-        "kind": "won",
-        "year": "",
-        "work": "",
-        "awardQid": "Q1227533",
-        "workQid": "",
-        "work_imdb_id": "",
-        "reason": "Not a directing, film or writing award"
-      },
-      {
-        "label": "Academy Honorary Award",
-        "kind": "won",
-        "year": "1991",
-        "work": "",
-        "awardQid": "Q727328",
-        "workQid": "",
-        "work_imdb_id": "",
-        "reason": "Award not in director tier map"
-      },
-      {
-        "label": "European Film Academy Lifetime Achievement Award",
-        "kind": "won",
-        "year": "1989",
-        "work": "",
-        "awardQid": "Q514445",
-        "workQid": "",
-        "work_imdb_id": "",
-        "reason": "Award not in director tier map"
-      },
-      {
-        "label": "Praemium Imperiale",
-        "kind": "won",
-        "year": "1990",
-        "work": "",
-        "awardQid": "Q268670",
-        "workQid": "",
-        "work_imdb_id": "",
-        "reason": "Not a directing, film or writing award"
-      },
-      {
-        "label": "Knight Grand Cross of the Order of Merit of the Italian Republic",
-        "kind": "won",
-        "year": "",
-        "work": "",
-        "awardQid": "Q14539974",
-        "workQid": "",
-        "work_imdb_id": "",
-        "reason": "Not a directing, film or writing award"
-      },
-      {
-        "label": "Silver Lion",
-        "kind": "won",
-        "year": "1953",
-        "work": "",
-        "awardQid": "Q1337827",
-        "workQid": "",
-        "work_imdb_id": "",
-        "reason": "Not a directing, film or writing award"
-      },
-      {
-        "label": "David René Clair",
-        "kind": "won",
-        "year": "1986",
-        "work": "Ginger and Fred",
-        "awardQid": "Q21235042",
-        "workQid": "Q18439",
-        "work_imdb_id": "tt0091113",
-        "reason": "Not a directing, film or writing award"
-      },
-      {
         "label": "David di Donatello for Best Film",
         "kind": "won",
         "year": "",
@@ -19168,15 +19692,6 @@
       "wikidataId": "Q62503",
       "awards": [
         {
-          "label": "Academy Award for Best Director",
-          "kind": "won",
-          "year": "1940",
-          "work": "Gone with the Wind",
-          "awardQid": "Q103360",
-          "workQid": "Q2875",
-          "work_imdb_id": "tt0031381"
-        },
-        {
           "label": "star on Hollywood Walk of Fame",
           "kind": "won",
           "year": "",
@@ -19184,6 +19699,15 @@
           "awardQid": "Q17985761",
           "workQid": "",
           "work_imdb_id": ""
+        },
+        {
+          "label": "Academy Award for Best Director",
+          "kind": "won",
+          "year": "1940",
+          "work": "Gone with the Wind",
+          "awardQid": "Q103360",
+          "workQid": "Q2875",
+          "work_imdb_id": "tt0031381"
         },
         {
           "label": "Academy Award for Best Director",
@@ -21222,6 +21746,15 @@
       "wikidataId": "Q369190",
       "awards": [
         {
+          "label": "star on Hollywood Walk of Fame",
+          "kind": "won",
+          "year": "",
+          "work": "",
+          "awardQid": "Q17985761",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
           "label": "Academy Award for Best Director (Dramatic Picture)",
           "kind": "won",
           "year": "1929",
@@ -21238,15 +21771,6 @@
           "awardQid": "Q103360",
           "workQid": "Q798692",
           "work_imdb_id": "tt0021635"
-        },
-        {
-          "label": "star on Hollywood Walk of Fame",
-          "kind": "won",
-          "year": "",
-          "work": "",
-          "awardQid": "Q17985761",
-          "workQid": "",
-          "work_imdb_id": ""
         },
         {
           "label": "Academy Award for Best Director (Dramatic Picture)",
@@ -23256,15 +23780,15 @@
     "name": "David Lean",
     "profile": "/dzwMuydy2x3JwaTBfBSq8c02qz4.jpg",
     "summary": "Sir David Lean CBE (25 March 1908 – 16 April 1991) was an English film director, producer, screenwriter and editor. Widely considered one of the most important figures in British cinema, he is best remembered for adapting the works of Charles Dickens and Noël Coward, and for his large scale period epics such as The Bri",
-    "score": 84.23630931466289,
+    "score": 84.2352166198074,
     "scoring_version": "Director Scoring version 6",
     "mode": "Directors",
     "pillars": {
-      "quality": 79.57673758865245,
+      "quality": 79.57319148936168,
       "awards": 100,
       "commercial": 70,
       "versatility": 85.9375,
-      "legacy": 83.11864279201913
+      "legacy": 83.12190024062723
     },
     "valid_work_count": 16,
     "written_movie_count": 7,
@@ -23760,8 +24284,8 @@
         "title": "Brief Encounter",
         "media_type": "movie",
         "rating": 7.7,
-        "tmdb_rating": 7.718,
-        "tmdb_votes": 755,
+        "tmdb_rating": 7.717,
+        "tmdb_votes": 756,
         "imdb_rating": 8,
         "imdb_votes": 49594,
         "final_rating": 7.9,
@@ -24480,7 +25004,7 @@
     "name": "Ridley Scott",
     "profile": "/zABJmN9opmqD4orWl3KSdCaSo7Q.jpg",
     "summary": "Sir Ridley Scott (born 30 November 1937) is an English filmmaker. His work includes science fiction, crime, and historical epics, with an atmospheric, highly concentrated visual style. Scott is the eighth-highest-grossing director of all time, with his films grossing a cumulative $5 billion worldwide. He has received n",
-    "score": 83.72093457152745,
+    "score": 83.72094251014272,
     "scoring_version": "Director Scoring version 6",
     "mode": "Directors",
     "pillars": {
@@ -24488,7 +25012,7 @@
       "awards": 77.03694949060205,
       "commercial": 81.19466958916249,
       "versatility": 75,
-      "legacy": 91.26320730027791
+      "legacy": 91.26326997355632
     },
     "valid_work_count": 33,
     "written_movie_count": 0,
@@ -24946,15 +25470,6 @@
       "wikidataId": "Q262130",
       "awards": [
         {
-          "label": "star on Hollywood Walk of Fame",
-          "kind": "won",
-          "year": "",
-          "work": "",
-          "awardQid": "Q17985761",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
           "label": "Hugo Award for Best Dramatic Presentation",
           "kind": "won",
           "year": "1979",
@@ -24962,6 +25477,15 @@
           "awardQid": "Q3414212",
           "workQid": "Q213053",
           "work_imdb_id": "tt0078346"
+        },
+        {
+          "label": "star on Hollywood Walk of Fame",
+          "kind": "won",
+          "year": "",
+          "work": "",
+          "awardQid": "Q17985761",
+          "workQid": "",
+          "work_imdb_id": ""
         },
         {
           "label": "Hugo Award for Best Dramatic Presentation",
@@ -24977,16 +25501,6 @@
     "notable_awards": [],
     "ignored_awards": [
       {
-        "label": "star on Hollywood Walk of Fame",
-        "kind": "won",
-        "year": "",
-        "work": "",
-        "awardQid": "Q17985761",
-        "workQid": "",
-        "work_imdb_id": "",
-        "reason": "Not a directing, film or writing award"
-      },
-      {
         "label": "Hugo Award for Best Dramatic Presentation",
         "kind": "won",
         "year": "1979",
@@ -24995,6 +25509,16 @@
         "workQid": "Q213053",
         "work_imdb_id": "tt0078346",
         "reason": "Award not in director tier map"
+      },
+      {
+        "label": "star on Hollywood Walk of Fame",
+        "kind": "won",
+        "year": "",
+        "work": "",
+        "awardQid": "Q17985761",
+        "workQid": "",
+        "work_imdb_id": "",
+        "reason": "Not a directing, film or writing award"
       },
       {
         "label": "Hugo Award for Best Dramatic Presentation",
@@ -25541,42 +26065,6 @@
       "wikidataId": "Q55424",
       "awards": [
         {
-          "label": "Sitges Grand Honorary Award",
-          "kind": "won",
-          "year": "2018",
-          "work": "",
-          "awardQid": "Q48781665",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
-          "label": "Academy Honorary Award",
-          "kind": "won",
-          "year": "2022",
-          "work": "",
-          "awardQid": "Q727328",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
-          "label": "Commander of the Cross of the Order of Merit of the Republic of Poland",
-          "kind": "won",
-          "year": "",
-          "work": "",
-          "awardQid": "Q20853466",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
-          "label": "Member of the Order of Australia",
-          "kind": "won",
-          "year": "1982",
-          "work": "",
-          "awardQid": "Q9678710",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
           "label": "BAFTA Award for Best Direction",
           "kind": "won",
           "year": "2004",
@@ -25611,6 +26099,42 @@
           "awardQid": "Q1377772",
           "workQid": "Q214801",
           "work_imdb_id": "tt0120382"
+        },
+        {
+          "label": "Sitges Grand Honorary Award",
+          "kind": "won",
+          "year": "2018",
+          "work": "",
+          "awardQid": "Q48781665",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "Academy Honorary Award",
+          "kind": "won",
+          "year": "2022",
+          "work": "",
+          "awardQid": "Q727328",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "Commander of the Cross of the Order of Merit of the Republic of Poland",
+          "kind": "won",
+          "year": "",
+          "work": "",
+          "awardQid": "Q20853466",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "Member of the Order of Australia",
+          "kind": "won",
+          "year": "1982",
+          "work": "",
+          "awardQid": "Q9678710",
+          "workQid": "",
+          "work_imdb_id": ""
         },
         {
           "label": "Academy Award for Best Director",
@@ -25814,6 +26338,26 @@
     ],
     "ignored_awards": [
       {
+        "label": "Hugo Award for Best Dramatic Presentation",
+        "kind": "won",
+        "year": "1999",
+        "work": "The Truman Show",
+        "awardQid": "Q3414212",
+        "workQid": "Q214801",
+        "work_imdb_id": "tt0120382",
+        "reason": "Award not in director tier map"
+      },
+      {
+        "label": "European Film Award for Best Non-European Film",
+        "kind": "won",
+        "year": "1998",
+        "work": "The Truman Show",
+        "awardQid": "Q1377772",
+        "workQid": "Q214801",
+        "work_imdb_id": "tt0120382",
+        "reason": "Award not in director tier map"
+      },
+      {
         "label": "Sitges Grand Honorary Award",
         "kind": "won",
         "year": "2018",
@@ -25852,26 +26396,6 @@
         "workQid": "",
         "work_imdb_id": "",
         "reason": "Not a directing, film or writing award"
-      },
-      {
-        "label": "Hugo Award for Best Dramatic Presentation",
-        "kind": "won",
-        "year": "1999",
-        "work": "The Truman Show",
-        "awardQid": "Q3414212",
-        "workQid": "Q214801",
-        "work_imdb_id": "tt0120382",
-        "reason": "Award not in director tier map"
-      },
-      {
-        "label": "European Film Award for Best Non-European Film",
-        "kind": "won",
-        "year": "1998",
-        "work": "The Truman Show",
-        "awardQid": "Q1377772",
-        "workQid": "Q214801",
-        "work_imdb_id": "tt0120382",
-        "reason": "Award not in director tier map"
       },
       {
         "label": "London Film Critics Circle Award for Film of the Year",
@@ -27224,7 +27748,7 @@
     "name": "Wes Anderson",
     "profile": "/s03CeUeC5yAXyB1acqP0zGNo2SC.jpg",
     "summary": "Wesley Wales Anderson (born May 1, 1969) is an American filmmaker. His films are known for their symmetry, eccentricity and distinctive visual and narrative styles, and he is cited by some critics as a modern-day example of the auteur. Three of his films, The Royal Tenenbaums (2001), Moonrise Kingdom (2012), and The Gr",
-    "score": 82.05816067909656,
+    "score": 82.05816842076118,
     "scoring_version": "Director Scoring version 6",
     "mode": "Directors",
     "pillars": {
@@ -27232,7 +27756,7 @@
       "awards": 97.50145535549487,
       "commercial": 55.75167791995171,
       "versatility": 100,
-      "legacy": 89.33917492655618
+      "legacy": 89.3392523432025
     },
     "valid_work_count": 12,
     "written_movie_count": 12,
@@ -27493,7 +28017,7 @@
         "media_type": "movie",
         "rating": 8,
         "tmdb_rating": 8.026,
-        "tmdb_votes": 16828,
+        "tmdb_votes": 16831,
         "imdb_rating": 8.1,
         "imdb_votes": 993638,
         "final_rating": 8.1,
@@ -27587,24 +28111,6 @@
       "wikidataId": "Q55402",
       "awards": [
         {
-          "label": "Mainichi Film Award for Best Director",
-          "kind": "won",
-          "year": "",
-          "work": "",
-          "awardQid": "Q20002163",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
-          "label": "Medal with Purple Ribbon",
-          "kind": "won",
-          "year": "1958",
-          "work": "",
-          "awardQid": "Q11605748",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
           "label": "Sutherland Trophy",
           "kind": "won",
           "year": "1958",
@@ -27632,6 +28138,24 @@
           "work_imdb_id": "tt0041154"
         },
         {
+          "label": "Mainichi Film Award for Best Director",
+          "kind": "won",
+          "year": "",
+          "work": "",
+          "awardQid": "Q20002163",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "Medal with Purple Ribbon",
+          "kind": "won",
+          "year": "1958",
+          "work": "",
+          "awardQid": "Q11605748",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
           "label": "Sutherland Trophy",
           "kind": "won",
           "year": "",
@@ -27644,26 +28168,6 @@
     },
     "notable_awards": [],
     "ignored_awards": [
-      {
-        "label": "Mainichi Film Award for Best Director",
-        "kind": "won",
-        "year": "",
-        "work": "",
-        "awardQid": "Q20002163",
-        "workQid": "",
-        "work_imdb_id": "",
-        "reason": "Award not in director tier map"
-      },
-      {
-        "label": "Medal with Purple Ribbon",
-        "kind": "won",
-        "year": "1958",
-        "work": "",
-        "awardQid": "Q11605748",
-        "workQid": "",
-        "work_imdb_id": "",
-        "reason": "Not a directing, film or writing award"
-      },
       {
         "label": "Sutherland Trophy",
         "kind": "won",
@@ -27693,6 +28197,26 @@
         "workQid": "Q743203",
         "work_imdb_id": "tt0041154",
         "reason": "Award not in director tier map"
+      },
+      {
+        "label": "Mainichi Film Award for Best Director",
+        "kind": "won",
+        "year": "",
+        "work": "",
+        "awardQid": "Q20002163",
+        "workQid": "",
+        "work_imdb_id": "",
+        "reason": "Award not in director tier map"
+      },
+      {
+        "label": "Medal with Purple Ribbon",
+        "kind": "won",
+        "year": "1958",
+        "work": "",
+        "awardQid": "Q11605748",
+        "workQid": "",
+        "work_imdb_id": "",
+        "reason": "Not a directing, film or writing award"
       },
       {
         "label": "Sutherland Trophy",
@@ -28425,7 +28949,7 @@
         "media_type": "movie",
         "rating": 7.7,
         "tmdb_rating": 7.741,
-        "tmdb_votes": 1933,
+        "tmdb_votes": 1934,
         "imdb_rating": 8,
         "imdb_votes": 110847,
         "final_rating": 7.9,
@@ -29388,6 +29912,78 @@
       "wikidataId": "Q51552",
       "awards": [
         {
+          "label": "European Film Academy Achievement in World Cinema Award",
+          "kind": "won",
+          "year": "1999",
+          "work": "",
+          "awardQid": "Q1377753",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "Golden Medal for Merit to Culture",
+          "kind": "won",
+          "year": "",
+          "work": "",
+          "awardQid": "Q21950735",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "European Film Academy Lifetime Achievement Award",
+          "kind": "won",
+          "year": "2006",
+          "work": "",
+          "awardQid": "Q514445",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "Medal for Merit to Culture",
+          "kind": "won",
+          "year": "",
+          "work": "",
+          "awardQid": "Q1702885",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "Commander of the Legion of Honour",
+          "kind": "won",
+          "year": "",
+          "work": "",
+          "awardQid": "Q10855212",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "honorary citizen of Łódź",
+          "kind": "won",
+          "year": "2000",
+          "work": "",
+          "awardQid": "Q111512907",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "National Board of Review Award for Best Film",
+          "kind": "won",
+          "year": "",
+          "work": "",
+          "awardQid": "Q1789102",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "Honorary Lumière Award",
+          "kind": "won",
+          "year": "2011",
+          "work": "",
+          "awardQid": "Q105687604",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
           "label": "European Film Award for Best Screenwriter",
           "kind": "won",
           "year": "2010",
@@ -29503,78 +30099,6 @@
           "awardQid": "Q24137",
           "workQid": "Q60833546",
           "work_imdb_id": "tt2398149"
-        },
-        {
-          "label": "European Film Academy Achievement in World Cinema Award",
-          "kind": "won",
-          "year": "1999",
-          "work": "",
-          "awardQid": "Q1377753",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
-          "label": "Golden Medal for Merit to Culture",
-          "kind": "won",
-          "year": "",
-          "work": "",
-          "awardQid": "Q21950735",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
-          "label": "European Film Academy Lifetime Achievement Award",
-          "kind": "won",
-          "year": "2006",
-          "work": "",
-          "awardQid": "Q514445",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
-          "label": "Medal for Merit to Culture",
-          "kind": "won",
-          "year": "",
-          "work": "",
-          "awardQid": "Q1702885",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
-          "label": "Commander of the Legion of Honour",
-          "kind": "won",
-          "year": "",
-          "work": "",
-          "awardQid": "Q10855212",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
-          "label": "honorary citizen of Łódź",
-          "kind": "won",
-          "year": "2000",
-          "work": "",
-          "awardQid": "Q111512907",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
-          "label": "National Board of Review Award for Best Film",
-          "kind": "won",
-          "year": "",
-          "work": "",
-          "awardQid": "Q1789102",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
-          "label": "Honorary Lumière Award",
-          "kind": "won",
-          "year": "2011",
-          "work": "",
-          "awardQid": "Q105687604",
-          "workQid": "",
-          "work_imdb_id": ""
         },
         {
           "label": "Academy Award for Best Picture",
@@ -29832,6 +30356,13 @@
     },
     "notable_awards": [
       {
+        "label": "National Board of Review Award for Best Film",
+        "role": "Directing & Film",
+        "tier": "B",
+        "won": 1,
+        "nominated": 0
+      },
+      {
         "label": "César Award for Best Director",
         "role": "Directing & Film",
         "tier": "A",
@@ -29891,13 +30422,6 @@
         "label": "César Award for Best Director",
         "role": "Directing & Film",
         "tier": "A",
-        "won": 1,
-        "nominated": 0
-      },
-      {
-        "label": "National Board of Review Award for Best Film",
-        "role": "Directing & Film",
-        "tier": "B",
         "won": 1,
         "nominated": 0
       },
@@ -29988,46 +30512,6 @@
     ],
     "ignored_awards": [
       {
-        "label": "European Film Award for Best Screenwriter",
-        "kind": "won",
-        "year": "2010",
-        "work": "The Ghost Writer",
-        "awardQid": "Q1377777",
-        "workQid": "Q157879",
-        "work_imdb_id": "tt1139328",
-        "reason": "Award not in director tier map"
-      },
-      {
-        "label": "Silver Bear for Best Director",
-        "kind": "won",
-        "year": "2010",
-        "work": "The Ghost Writer",
-        "awardQid": "Q706031",
-        "workQid": "Q157879",
-        "work_imdb_id": "tt1139328",
-        "reason": "Award not in director tier map"
-      },
-      {
-        "label": "European Film Award for Best Film",
-        "kind": "won",
-        "year": "2010",
-        "work": "The Ghost Writer",
-        "awardQid": "Q777921",
-        "workQid": "Q157879",
-        "work_imdb_id": "tt1139328",
-        "reason": "Award not in director tier map"
-      },
-      {
-        "label": "European Film Award for Best Director",
-        "kind": "won",
-        "year": "2010",
-        "work": "The Ghost Writer",
-        "awardQid": "Q1377755",
-        "workQid": "Q157879",
-        "work_imdb_id": "tt1139328",
-        "reason": "Award not in director tier map"
-      },
-      {
         "label": "European Film Academy Achievement in World Cinema Award",
         "kind": "won",
         "year": "1999",
@@ -30096,6 +30580,46 @@
         "workQid": "",
         "work_imdb_id": "",
         "reason": "Not a directing, film or writing award"
+      },
+      {
+        "label": "European Film Award for Best Screenwriter",
+        "kind": "won",
+        "year": "2010",
+        "work": "The Ghost Writer",
+        "awardQid": "Q1377777",
+        "workQid": "Q157879",
+        "work_imdb_id": "tt1139328",
+        "reason": "Award not in director tier map"
+      },
+      {
+        "label": "Silver Bear for Best Director",
+        "kind": "won",
+        "year": "2010",
+        "work": "The Ghost Writer",
+        "awardQid": "Q706031",
+        "workQid": "Q157879",
+        "work_imdb_id": "tt1139328",
+        "reason": "Award not in director tier map"
+      },
+      {
+        "label": "European Film Award for Best Film",
+        "kind": "won",
+        "year": "2010",
+        "work": "The Ghost Writer",
+        "awardQid": "Q777921",
+        "workQid": "Q157879",
+        "work_imdb_id": "tt1139328",
+        "reason": "Award not in director tier map"
+      },
+      {
+        "label": "European Film Award for Best Director",
+        "kind": "won",
+        "year": "2010",
+        "work": "The Ghost Writer",
+        "awardQid": "Q1377755",
+        "workQid": "Q157879",
+        "work_imdb_id": "tt1139328",
+        "reason": "Award not in director tier map"
       },
       {
         "label": "European Film Award for Best Director",
@@ -33244,11 +33768,11 @@
           "work_imdb_id": ""
         },
         {
-          "label": "Goya Awards",
+          "label": "Order of the Rising Sun",
           "kind": "won",
-          "year": "2008",
+          "year": "",
           "work": "",
-          "awardQid": "Q212828",
+          "awardQid": "Q818600",
           "workQid": "",
           "work_imdb_id": ""
         },
@@ -33262,11 +33786,11 @@
           "work_imdb_id": ""
         },
         {
-          "label": "Order of the Rising Sun",
+          "label": "Goya Awards",
           "kind": "won",
-          "year": "",
+          "year": "2008",
           "work": "",
-          "awardQid": "Q818600",
+          "awardQid": "Q212828",
           "workQid": "",
           "work_imdb_id": ""
         },
@@ -33280,20 +33804,20 @@
           "work_imdb_id": ""
         },
         {
-          "label": "Golden Bear",
-          "kind": "won",
-          "year": "2015",
-          "work": "",
-          "awardQid": "Q154590",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
           "label": "César Award",
           "kind": "won",
           "year": "2015",
           "work": "",
           "awardQid": "Q174389",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "Golden Bear",
+          "kind": "won",
+          "year": "2015",
+          "work": "",
+          "awardQid": "Q154590",
           "workQid": "",
           "work_imdb_id": ""
         },
@@ -33861,11 +34385,11 @@
         "reason": "Not a directing, film or writing award"
       },
       {
-        "label": "Goya Awards",
+        "label": "Order of the Rising Sun",
         "kind": "won",
-        "year": "2008",
+        "year": "",
         "work": "",
-        "awardQid": "Q212828",
+        "awardQid": "Q818600",
         "workQid": "",
         "work_imdb_id": "",
         "reason": "Not a directing, film or writing award"
@@ -33881,11 +34405,11 @@
         "reason": "Not a directing, film or writing award"
       },
       {
-        "label": "Order of the Rising Sun",
+        "label": "Goya Awards",
         "kind": "won",
-        "year": "",
+        "year": "2008",
         "work": "",
-        "awardQid": "Q818600",
+        "awardQid": "Q212828",
         "workQid": "",
         "work_imdb_id": "",
         "reason": "Not a directing, film or writing award"
@@ -35922,6 +36446,15 @@
           "work_imdb_id": ""
         },
         {
+          "label": "European Film Awards",
+          "kind": "won",
+          "year": "1988",
+          "work": "",
+          "awardQid": "Q223740",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
           "label": "Golden Osella",
           "kind": "won",
           "year": "1988",
@@ -35936,15 +36469,6 @@
           "year": "1989",
           "work": "",
           "awardQid": "Q212828",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
-          "label": "European Film Awards",
-          "kind": "won",
-          "year": "1988",
-          "work": "",
-          "awardQid": "Q223740",
           "workQid": "",
           "work_imdb_id": ""
         },
@@ -35967,20 +36491,20 @@
           "work_imdb_id": ""
         },
         {
-          "label": "Golden Lion for Lifetime Achievement",
-          "kind": "won",
-          "year": "2019",
-          "work": "",
-          "awardQid": "Q3241784",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
           "label": "Golden Lion",
           "kind": "won",
           "year": "2024",
           "work": "",
           "awardQid": "Q209459",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "Golden Lion for Lifetime Achievement",
+          "kind": "won",
+          "year": "2019",
+          "work": "",
+          "awardQid": "Q3241784",
           "workQid": "",
           "work_imdb_id": ""
         },
@@ -36478,14 +37002,14 @@
         "nominated": 0
       },
       {
-        "label": "Golden Lion for Lifetime Achievement",
+        "label": "Golden Lion",
         "role": "Directing & Film",
         "tier": "S",
         "won": 1,
         "nominated": 0
       },
       {
-        "label": "Golden Lion",
+        "label": "Golden Lion for Lifetime Achievement",
         "role": "Directing & Film",
         "tier": "S",
         "won": 1,
@@ -36789,6 +37313,16 @@
         "reason": "Not a directing, film or writing award"
       },
       {
+        "label": "European Film Awards",
+        "kind": "won",
+        "year": "1988",
+        "work": "",
+        "awardQid": "Q223740",
+        "workQid": "",
+        "work_imdb_id": "",
+        "reason": "Award not in director tier map"
+      },
+      {
         "label": "Golden Osella",
         "kind": "won",
         "year": "1988",
@@ -36807,16 +37341,6 @@
         "workQid": "",
         "work_imdb_id": "",
         "reason": "Not a directing, film or writing award"
-      },
-      {
-        "label": "European Film Awards",
-        "kind": "won",
-        "year": "1988",
-        "work": "",
-        "awardQid": "Q223740",
-        "workQid": "",
-        "work_imdb_id": "",
-        "reason": "Award not in director tier map"
       },
       {
         "label": "César Award",
@@ -37260,51 +37784,6 @@
       "wikidataId": "Q55420",
       "awards": [
         {
-          "label": "Berlinale Camera",
-          "kind": "won",
-          "year": "1986",
-          "work": "",
-          "awardQid": "Q793585",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
-          "label": "Directors Guild of America Award",
-          "kind": "won",
-          "year": "",
-          "work": "",
-          "awardQid": "Q1111310",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
-          "label": "star on Hollywood Walk of Fame",
-          "kind": "won",
-          "year": "",
-          "work": "",
-          "awardQid": "Q17985761",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
-          "label": "BAFTA Fellowship",
-          "kind": "won",
-          "year": "1978",
-          "work": "",
-          "awardQid": "Q787148",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
-          "label": "National Board of Review Award for Best Film",
-          "kind": "won",
-          "year": "",
-          "work": "",
-          "awardQid": "Q1789102",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
           "label": "Academy Award for Best Director",
           "kind": "won",
           "year": "1954",
@@ -37366,6 +37845,51 @@
           "awardQid": "Q1425151",
           "workQid": "Q4889538",
           "work_imdb_id": "tt0043334"
+        },
+        {
+          "label": "Berlinale Camera",
+          "kind": "won",
+          "year": "1986",
+          "work": "",
+          "awardQid": "Q793585",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "Directors Guild of America Award",
+          "kind": "won",
+          "year": "",
+          "work": "",
+          "awardQid": "Q1111310",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "star on Hollywood Walk of Fame",
+          "kind": "won",
+          "year": "",
+          "work": "",
+          "awardQid": "Q17985761",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "BAFTA Fellowship",
+          "kind": "won",
+          "year": "1978",
+          "work": "",
+          "awardQid": "Q787148",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "National Board of Review Award for Best Film",
+          "kind": "won",
+          "year": "",
+          "work": "",
+          "awardQid": "Q1789102",
+          "workQid": "",
+          "work_imdb_id": ""
         },
         {
           "label": "Academy Award for Best Director",
@@ -37479,13 +38003,6 @@
     },
     "notable_awards": [
       {
-        "label": "National Board of Review Award for Best Film",
-        "role": "Directing & Film",
-        "tier": "B",
-        "won": 1,
-        "nominated": 0
-      },
-      {
         "label": "Academy Award for Best Director",
         "role": "Directing & Film",
         "tier": "S",
@@ -37524,6 +38041,13 @@
         "label": "BAFTA Award for Best British Film",
         "role": "Directing & Film",
         "tier": "A",
+        "won": 1,
+        "nominated": 0
+      },
+      {
+        "label": "National Board of Review Award for Best Film",
+        "role": "Directing & Film",
+        "tier": "B",
         "won": 1,
         "nominated": 0
       },
@@ -37586,6 +38110,16 @@
     ],
     "ignored_awards": [
       {
+        "label": "Academy Award for Best Documentary (Short Subject)",
+        "kind": "won",
+        "year": "1952",
+        "work": "Benjy",
+        "awardQid": "Q1425151",
+        "workQid": "Q4889538",
+        "work_imdb_id": "tt0043334",
+        "reason": "Not a directing, film or writing award"
+      },
+      {
         "label": "Berlinale Camera",
         "kind": "won",
         "year": "1986",
@@ -37623,16 +38157,6 @@
         "awardQid": "Q787148",
         "workQid": "",
         "work_imdb_id": "",
-        "reason": "Not a directing, film or writing award"
-      },
-      {
-        "label": "Academy Award for Best Documentary (Short Subject)",
-        "kind": "won",
-        "year": "1952",
-        "work": "Benjy",
-        "awardQid": "Q1425151",
-        "workQid": "Q4889538",
-        "work_imdb_id": "tt0043334",
         "reason": "Not a directing, film or writing award"
       },
       {
@@ -39964,33 +40488,6 @@
       "wikidataId": "Q315484",
       "awards": [
         {
-          "label": "Grand Bell Awards",
-          "kind": "won",
-          "year": "",
-          "work": "",
-          "awardQid": "Q496411",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
-          "label": "Order of Cultural Merit, 3rd class",
-          "kind": "won",
-          "year": "2004",
-          "work": "",
-          "awardQid": "Q130710811",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
-          "label": "Time Machine Award",
-          "kind": "won",
-          "year": "2009",
-          "work": "",
-          "awardQid": "Q25405526",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
           "label": "Jury Prize",
           "kind": "won",
           "year": "2009",
@@ -40052,6 +40549,33 @@
           "awardQid": "Q24051554",
           "workQid": "Q485677",
           "work_imdb_id": "tt0497137"
+        },
+        {
+          "label": "Grand Bell Awards",
+          "kind": "won",
+          "year": "",
+          "work": "",
+          "awardQid": "Q496411",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "Order of Cultural Merit, 3rd class",
+          "kind": "won",
+          "year": "2004",
+          "work": "",
+          "awardQid": "Q130710811",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "Time Machine Award",
+          "kind": "won",
+          "year": "2009",
+          "work": "",
+          "awardQid": "Q25405526",
+          "workQid": "",
+          "work_imdb_id": ""
         },
         {
           "label": "European Film Award for Best Non-European Film",
@@ -40121,36 +40645,6 @@
     ],
     "ignored_awards": [
       {
-        "label": "Grand Bell Awards",
-        "kind": "won",
-        "year": "",
-        "work": "",
-        "awardQid": "Q496411",
-        "workQid": "",
-        "work_imdb_id": "",
-        "reason": "Not a directing, film or writing award"
-      },
-      {
-        "label": "Order of Cultural Merit, 3rd class",
-        "kind": "won",
-        "year": "2004",
-        "work": "",
-        "awardQid": "Q130710811",
-        "workQid": "",
-        "work_imdb_id": "",
-        "reason": "Not a directing, film or writing award"
-      },
-      {
-        "label": "Time Machine Award",
-        "kind": "won",
-        "year": "2009",
-        "work": "",
-        "awardQid": "Q25405526",
-        "workQid": "",
-        "work_imdb_id": "",
-        "reason": "Not a directing, film or writing award"
-      },
-      {
         "label": "Jury Prize",
         "kind": "won",
         "year": "2009",
@@ -40179,6 +40673,36 @@
         "workQid": "Q485677",
         "work_imdb_id": "tt0497137",
         "reason": "Award not in director tier map"
+      },
+      {
+        "label": "Grand Bell Awards",
+        "kind": "won",
+        "year": "",
+        "work": "",
+        "awardQid": "Q496411",
+        "workQid": "",
+        "work_imdb_id": "",
+        "reason": "Not a directing, film or writing award"
+      },
+      {
+        "label": "Order of Cultural Merit, 3rd class",
+        "kind": "won",
+        "year": "2004",
+        "work": "",
+        "awardQid": "Q130710811",
+        "workQid": "",
+        "work_imdb_id": "",
+        "reason": "Not a directing, film or writing award"
+      },
+      {
+        "label": "Time Machine Award",
+        "kind": "won",
+        "year": "2009",
+        "work": "",
+        "awardQid": "Q25405526",
+        "workQid": "",
+        "work_imdb_id": "",
+        "reason": "Not a directing, film or writing award"
       },
       {
         "label": "European Film Award for Best Non-European Film",
@@ -40706,20 +41230,20 @@
           "work_imdb_id": ""
         },
         {
-          "label": "Ordre des Arts et des Lettres",
-          "kind": "won",
-          "year": "",
-          "work": "",
-          "awardQid": "Q716909",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
           "label": "Legion of Honour",
           "kind": "won",
           "year": "",
           "work": "",
           "awardQid": "Q163700",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "Ordre des Arts et des Lettres",
+          "kind": "won",
+          "year": "",
+          "work": "",
+          "awardQid": "Q716909",
           "workQid": "",
           "work_imdb_id": ""
         },
@@ -40955,21 +41479,21 @@
         "reason": "Not a directing, film or writing award"
       },
       {
-        "label": "Ordre des Arts et des Lettres",
-        "kind": "won",
-        "year": "",
-        "work": "",
-        "awardQid": "Q716909",
-        "workQid": "",
-        "work_imdb_id": "",
-        "reason": "Not a directing, film or writing award"
-      },
-      {
         "label": "Legion of Honour",
         "kind": "won",
         "year": "",
         "work": "",
         "awardQid": "Q163700",
+        "workQid": "",
+        "work_imdb_id": "",
+        "reason": "Not a directing, film or writing award"
+      },
+      {
+        "label": "Ordre des Arts et des Lettres",
+        "kind": "won",
+        "year": "",
+        "work": "",
+        "awardQid": "Q716909",
         "workQid": "",
         "work_imdb_id": "",
         "reason": "Not a directing, film or writing award"
@@ -42563,6 +43087,51 @@
       "wikidataId": "Q51525",
       "awards": [
         {
+          "label": "Czech Medal of Merit",
+          "kind": "won",
+          "year": "1995",
+          "work": "",
+          "awardQid": "Q1141859",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "César Award for Best Foreign Film",
+          "kind": "won",
+          "year": "",
+          "work": "",
+          "awardQid": "Q900414",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "Directors Guild of America Award",
+          "kind": "won",
+          "year": "2012",
+          "work": "",
+          "awardQid": "Q1111310",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "honorary citizen of Prague",
+          "kind": "won",
+          "year": "2017",
+          "work": "",
+          "awardQid": "Q60130697",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "Order of the White Lion 3rd Class",
+          "kind": "won",
+          "year": "2026",
+          "work": "",
+          "awardQid": "Q20966578",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
           "label": "Academy Award for Best Director",
           "kind": "won",
           "year": "1976",
@@ -42642,51 +43211,6 @@
           "awardQid": "Q154590",
           "workQid": "Q750077",
           "work_imdb_id": "tt0117318"
-        },
-        {
-          "label": "Czech Medal of Merit",
-          "kind": "won",
-          "year": "1995",
-          "work": "",
-          "awardQid": "Q1141859",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
-          "label": "César Award for Best Foreign Film",
-          "kind": "won",
-          "year": "",
-          "work": "",
-          "awardQid": "Q900414",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
-          "label": "Directors Guild of America Award",
-          "kind": "won",
-          "year": "2012",
-          "work": "",
-          "awardQid": "Q1111310",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
-          "label": "honorary citizen of Prague",
-          "kind": "won",
-          "year": "2017",
-          "work": "",
-          "awardQid": "Q60130697",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
-          "label": "Order of the White Lion 3rd Class",
-          "kind": "won",
-          "year": "2026",
-          "work": "",
-          "awardQid": "Q20966578",
-          "workQid": "",
-          "work_imdb_id": ""
         },
         {
           "label": "Academy Award for Best Director",
@@ -42773,6 +43297,13 @@
     },
     "notable_awards": [
       {
+        "label": "César Award for Best Foreign Film",
+        "role": "Directing & Film",
+        "tier": "A",
+        "won": 1,
+        "nominated": 0
+      },
+      {
         "label": "Academy Award for Best Director",
         "role": "Directing & Film",
         "tier": "S",
@@ -42822,13 +43353,6 @@
         "nominated": 0
       },
       {
-        "label": "César Award for Best Foreign Film",
-        "role": "Directing & Film",
-        "tier": "A",
-        "won": 1,
-        "nominated": 0
-      },
-      {
         "label": "Academy Award for Best Director",
         "role": "Directing & Film",
         "tier": "S",
@@ -42858,26 +43382,6 @@
       }
     ],
     "ignored_awards": [
-      {
-        "label": "David di Donatello for Best Foreign Director",
-        "kind": "won",
-        "year": "1976",
-        "work": "One Flew Over the Cuckoo's Nest",
-        "awardQid": "Q3703465",
-        "workQid": "Q171669",
-        "work_imdb_id": "tt0073486",
-        "reason": "Award not in director tier map"
-      },
-      {
-        "label": "European Film Academy Achievement in World Cinema Award",
-        "kind": "won",
-        "year": "1997",
-        "work": "The People vs. Larry Flynt",
-        "awardQid": "Q1377753",
-        "workQid": "Q750077",
-        "work_imdb_id": "tt0117318",
-        "reason": "Award not in director tier map"
-      },
       {
         "label": "Czech Medal of Merit",
         "kind": "won",
@@ -42917,6 +43421,26 @@
         "workQid": "",
         "work_imdb_id": "",
         "reason": "Not a directing, film or writing award"
+      },
+      {
+        "label": "David di Donatello for Best Foreign Director",
+        "kind": "won",
+        "year": "1976",
+        "work": "One Flew Over the Cuckoo's Nest",
+        "awardQid": "Q3703465",
+        "workQid": "Q171669",
+        "work_imdb_id": "tt0073486",
+        "reason": "Award not in director tier map"
+      },
+      {
+        "label": "European Film Academy Achievement in World Cinema Award",
+        "kind": "won",
+        "year": "1997",
+        "work": "The People vs. Larry Flynt",
+        "awardQid": "Q1377753",
+        "workQid": "Q750077",
+        "work_imdb_id": "tt0117318",
+        "reason": "Award not in director tier map"
       },
       {
         "label": "David di Donatello for Best Foreign Director",
@@ -43040,15 +43564,6 @@
       "wikidataId": "Q50713",
       "awards": [
         {
-          "label": "Louis Delluc Prize",
-          "kind": "won",
-          "year": "1937",
-          "work": "The Lower Depths",
-          "awardQid": "Q734335",
-          "workQid": "Q1652827",
-          "work_imdb_id": "tt0027336"
-        },
-        {
           "label": "Commander of the Legion of Honour",
           "kind": "won",
           "year": "",
@@ -43092,6 +43607,15 @@
           "awardQid": "Q17985761",
           "workQid": "",
           "work_imdb_id": ""
+        },
+        {
+          "label": "Louis Delluc Prize",
+          "kind": "won",
+          "year": "1937",
+          "work": "The Lower Depths",
+          "awardQid": "Q734335",
+          "workQid": "Q1652827",
+          "work_imdb_id": "tt0027336"
         },
         {
           "label": "BAFTA Award for Best British Film",
@@ -43179,16 +43703,6 @@
     ],
     "ignored_awards": [
       {
-        "label": "Louis Delluc Prize",
-        "kind": "won",
-        "year": "1937",
-        "work": "The Lower Depths",
-        "awardQid": "Q734335",
-        "workQid": "Q1652827",
-        "work_imdb_id": "tt0027336",
-        "reason": "Not a directing, film or writing award"
-      },
-      {
         "label": "Commander of the Legion of Honour",
         "kind": "won",
         "year": "",
@@ -43226,6 +43740,16 @@
         "awardQid": "Q17985761",
         "workQid": "",
         "work_imdb_id": "",
+        "reason": "Not a directing, film or writing award"
+      },
+      {
+        "label": "Louis Delluc Prize",
+        "kind": "won",
+        "year": "1937",
+        "work": "The Lower Depths",
+        "awardQid": "Q734335",
+        "workQid": "Q1652827",
+        "work_imdb_id": "tt0027336",
         "reason": "Not a directing, film or writing award"
       },
       {
@@ -44161,6 +44685,15 @@
       "wikidataId": "Q853",
       "awards": [
         {
+          "label": "Golden Lion",
+          "kind": "won",
+          "year": "1962",
+          "work": "Ivan's Childhood",
+          "awardQid": "Q209459",
+          "workQid": "Q147878",
+          "work_imdb_id": "tt0056111"
+        },
+        {
           "label": "Lenin Prize",
           "kind": "won",
           "year": "1990",
@@ -44217,15 +44750,6 @@
         {
           "label": "Golden Lion",
           "kind": "won",
-          "year": "1962",
-          "work": "Ivan's Childhood",
-          "awardQid": "Q209459",
-          "workQid": "Q147878",
-          "work_imdb_id": "tt0056111"
-        },
-        {
-          "label": "Golden Lion",
-          "kind": "won",
           "year": "",
           "work": "",
           "awardQid": "Q209459",
@@ -44254,6 +44778,13 @@
     },
     "notable_awards": [
       {
+        "label": "Golden Lion",
+        "role": "Directing & Film",
+        "tier": "S",
+        "won": 1,
+        "nominated": 0
+      },
+      {
         "label": "Cannes Film Festival Grand Prix",
         "role": "Directing & Film",
         "tier": "A",
@@ -44264,13 +44795,6 @@
         "label": "Cannes Best Director Award",
         "role": "Directing & Film",
         "tier": "A",
-        "won": 1,
-        "nominated": 0
-      },
-      {
-        "label": "Golden Lion",
-        "role": "Directing & Film",
-        "tier": "S",
         "won": 1,
         "nominated": 0
       },
@@ -44659,15 +45183,6 @@
       "wikidataId": "Q55165",
       "awards": [
         {
-          "label": "Chevalier des Arts et des Lettres",
-          "kind": "won",
-          "year": "",
-          "work": "",
-          "awardQid": "Q13452528",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
           "label": "European Film Award for Best Film",
           "kind": "won",
           "year": "1988",
@@ -44675,6 +45190,15 @@
           "awardQid": "Q777921",
           "workQid": "Q72325",
           "work_imdb_id": "tt0095468"
+        },
+        {
+          "label": "Chevalier des Arts et des Lettres",
+          "kind": "won",
+          "year": "",
+          "work": "",
+          "awardQid": "Q13452528",
+          "workQid": "",
+          "work_imdb_id": ""
         },
         {
           "label": "Academy Award for Best Director",
@@ -44782,16 +45306,6 @@
     ],
     "ignored_awards": [
       {
-        "label": "Chevalier des Arts et des Lettres",
-        "kind": "won",
-        "year": "",
-        "work": "",
-        "awardQid": "Q13452528",
-        "workQid": "",
-        "work_imdb_id": "",
-        "reason": "Not a directing, film or writing award"
-      },
-      {
         "label": "European Film Award for Best Film",
         "kind": "won",
         "year": "1988",
@@ -44800,6 +45314,16 @@
         "workQid": "Q72325",
         "work_imdb_id": "tt0095468",
         "reason": "Award not in director tier map"
+      },
+      {
+        "label": "Chevalier des Arts et des Lettres",
+        "kind": "won",
+        "year": "",
+        "work": "",
+        "awardQid": "Q13452528",
+        "workQid": "",
+        "work_imdb_id": "",
+        "reason": "Not a directing, film or writing award"
       },
       {
         "label": "European Film Award for Best Film",
@@ -46378,6 +46902,42 @@
       "wikidataId": "Q55392",
       "awards": [
         {
+          "label": "César Award",
+          "kind": "won",
+          "year": "",
+          "work": "",
+          "awardQid": "Q174389",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "BAFTA Fellowship",
+          "kind": "won",
+          "year": "1991",
+          "work": "",
+          "awardQid": "Q787148",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "Prix du meilleur film français du Syndicat français de la critique de cinéma",
+          "kind": "won",
+          "year": "1956",
+          "work": "",
+          "awardQid": "Q1641998",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "British Academy of Film and Television Arts",
+          "kind": "won",
+          "year": "",
+          "work": "",
+          "awardQid": "Q159661",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
           "label": "BAFTA Award for Best Direction",
           "kind": "won",
           "year": "1989",
@@ -46538,51 +47098,6 @@
           "awardQid": "Q734335",
           "workQid": "Q950893",
           "work_imdb_id": "tt0051378"
-        },
-        {
-          "label": "César Award",
-          "kind": "won",
-          "year": "",
-          "work": "",
-          "awardQid": "Q174389",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
-          "label": "BAFTA Fellowship",
-          "kind": "won",
-          "year": "1991",
-          "work": "",
-          "awardQid": "Q787148",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
-          "label": "Prix du meilleur film français du Syndicat français de la critique de cinéma",
-          "kind": "won",
-          "year": "1956",
-          "work": "",
-          "awardQid": "Q1641998",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
-          "label": "British Academy of Film and Television Arts",
-          "kind": "won",
-          "year": "",
-          "work": "",
-          "awardQid": "Q159661",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
-          "label": "BAFTA Fellowship",
-          "kind": "nominated",
-          "year": "1991",
-          "work": "",
-          "awardQid": "Q787148",
-          "workQid": "",
-          "work_imdb_id": ""
         },
         {
           "label": "Academy Award for Best Director",
@@ -46808,6 +47323,15 @@
           "awardQid": "Q5280675",
           "workQid": "Q756329",
           "work_imdb_id": "tt0080388"
+        },
+        {
+          "label": "BAFTA Fellowship",
+          "kind": "nominated",
+          "year": "1991",
+          "work": "",
+          "awardQid": "Q787148",
+          "workQid": "",
+          "work_imdb_id": ""
         },
         {
           "label": "Golden Lion",
@@ -47101,6 +47625,46 @@
     ],
     "ignored_awards": [
       {
+        "label": "César Award",
+        "kind": "won",
+        "year": "",
+        "work": "",
+        "awardQid": "Q174389",
+        "workQid": "",
+        "work_imdb_id": "",
+        "reason": "Not a directing, film or writing award"
+      },
+      {
+        "label": "BAFTA Fellowship",
+        "kind": "won",
+        "year": "1991",
+        "work": "",
+        "awardQid": "Q787148",
+        "workQid": "",
+        "work_imdb_id": "",
+        "reason": "Not a directing, film or writing award"
+      },
+      {
+        "label": "Prix du meilleur film français du Syndicat français de la critique de cinéma",
+        "kind": "won",
+        "year": "1956",
+        "work": "",
+        "awardQid": "Q1641998",
+        "workQid": "",
+        "work_imdb_id": "",
+        "reason": "Award not in director tier map"
+      },
+      {
+        "label": "British Academy of Film and Television Arts",
+        "kind": "won",
+        "year": "",
+        "work": "",
+        "awardQid": "Q159661",
+        "workQid": "",
+        "work_imdb_id": "",
+        "reason": "Award not in director tier map"
+      },
+      {
         "label": "David di Donatello for Best Foreign Director",
         "kind": "won",
         "year": "1990",
@@ -47169,46 +47733,6 @@
         "workQid": "Q950893",
         "work_imdb_id": "tt0051378",
         "reason": "Not a directing, film or writing award"
-      },
-      {
-        "label": "César Award",
-        "kind": "won",
-        "year": "",
-        "work": "",
-        "awardQid": "Q174389",
-        "workQid": "",
-        "work_imdb_id": "",
-        "reason": "Not a directing, film or writing award"
-      },
-      {
-        "label": "BAFTA Fellowship",
-        "kind": "won",
-        "year": "1991",
-        "work": "",
-        "awardQid": "Q787148",
-        "workQid": "",
-        "work_imdb_id": "",
-        "reason": "Not a directing, film or writing award"
-      },
-      {
-        "label": "Prix du meilleur film français du Syndicat français de la critique de cinéma",
-        "kind": "won",
-        "year": "1956",
-        "work": "",
-        "awardQid": "Q1641998",
-        "workQid": "",
-        "work_imdb_id": "",
-        "reason": "Award not in director tier map"
-      },
-      {
-        "label": "British Academy of Film and Television Arts",
-        "kind": "won",
-        "year": "",
-        "work": "",
-        "awardQid": "Q159661",
-        "workQid": "",
-        "work_imdb_id": "",
-        "reason": "Award not in director tier map"
       },
       {
         "label": "European Film Award for Best Film",
@@ -50026,15 +50550,6 @@
           "work_imdb_id": ""
         },
         {
-          "label": "Legion of Honour",
-          "kind": "won",
-          "year": "",
-          "work": "",
-          "awardQid": "Q163700",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
           "label": "Order of St. Seraphim of Sarov",
           "kind": "won",
           "year": "",
@@ -50058,6 +50573,15 @@
           "year": "",
           "work": "",
           "awardQid": "Q716909",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "Legion of Honour",
+          "kind": "won",
+          "year": "",
+          "work": "",
+          "awardQid": "Q163700",
           "workQid": "",
           "work_imdb_id": ""
         },
@@ -50315,16 +50839,6 @@
         "reason": "Not a directing, film or writing award"
       },
       {
-        "label": "Legion of Honour",
-        "kind": "won",
-        "year": "",
-        "work": "",
-        "awardQid": "Q163700",
-        "workQid": "",
-        "work_imdb_id": "",
-        "reason": "Not a directing, film or writing award"
-      },
-      {
         "label": "Order of St. Seraphim of Sarov",
         "kind": "won",
         "year": "",
@@ -50350,6 +50864,16 @@
         "year": "",
         "work": "",
         "awardQid": "Q716909",
+        "workQid": "",
+        "work_imdb_id": "",
+        "reason": "Not a directing, film or writing award"
+      },
+      {
+        "label": "Legion of Honour",
+        "kind": "won",
+        "year": "",
+        "work": "",
+        "awardQid": "Q163700",
         "workQid": "",
         "work_imdb_id": "",
         "reason": "Not a directing, film or writing award"
@@ -54047,6 +54571,42 @@
       "wikidataId": "Q440423",
       "awards": [
         {
+          "label": "Silver Lion",
+          "kind": "won",
+          "year": "1983",
+          "work": "Sugar Cane Alley",
+          "awardQid": "Q1337827",
+          "workQid": "Q3447332",
+          "work_imdb_id": "tt0086213"
+        },
+        {
+          "label": "César Award",
+          "kind": "won",
+          "year": "1984",
+          "work": "Sugar Cane Alley",
+          "awardQid": "Q174389",
+          "workQid": "Q3447332",
+          "work_imdb_id": "tt0086213"
+        },
+        {
+          "label": "César Award for Best First Film",
+          "kind": "won",
+          "year": "1984",
+          "work": "Sugar Cane Alley",
+          "awardQid": "Q655056",
+          "workQid": "Q3447332",
+          "work_imdb_id": "tt0086213"
+        },
+        {
+          "label": "Grand Jury Prize of the Venice Film Festival",
+          "kind": "won",
+          "year": "1983",
+          "work": "Sugar Cane Alley",
+          "awardQid": "Q944480",
+          "workQid": "Q3447332",
+          "work_imdb_id": "tt0086213"
+        },
+        {
           "label": "Women in Film Honors",
           "kind": "won",
           "year": "2018",
@@ -54128,42 +54688,6 @@
           "work_imdb_id": ""
         },
         {
-          "label": "Silver Lion",
-          "kind": "won",
-          "year": "1983",
-          "work": "Sugar Cane Alley",
-          "awardQid": "Q1337827",
-          "workQid": "Q3447332",
-          "work_imdb_id": "tt0086213"
-        },
-        {
-          "label": "César Award",
-          "kind": "won",
-          "year": "1984",
-          "work": "Sugar Cane Alley",
-          "awardQid": "Q174389",
-          "workQid": "Q3447332",
-          "work_imdb_id": "tt0086213"
-        },
-        {
-          "label": "César Award for Best First Film",
-          "kind": "won",
-          "year": "1984",
-          "work": "Sugar Cane Alley",
-          "awardQid": "Q655056",
-          "workQid": "Q3447332",
-          "work_imdb_id": "tt0086213"
-        },
-        {
-          "label": "Grand Jury Prize of the Venice Film Festival",
-          "kind": "won",
-          "year": "1983",
-          "work": "Sugar Cane Alley",
-          "awardQid": "Q944480",
-          "workQid": "Q3447332",
-          "work_imdb_id": "tt0086213"
-        },
-        {
           "label": "César Award for Best First Film",
           "kind": "nominated",
           "year": "1984",
@@ -54207,6 +54731,26 @@
       }
     ],
     "ignored_awards": [
+      {
+        "label": "Silver Lion",
+        "kind": "won",
+        "year": "1983",
+        "work": "Sugar Cane Alley",
+        "awardQid": "Q1337827",
+        "workQid": "Q3447332",
+        "work_imdb_id": "tt0086213",
+        "reason": "Not a directing, film or writing award"
+      },
+      {
+        "label": "César Award",
+        "kind": "won",
+        "year": "1984",
+        "work": "Sugar Cane Alley",
+        "awardQid": "Q174389",
+        "workQid": "Q3447332",
+        "work_imdb_id": "tt0086213",
+        "reason": "Not a directing, film or writing award"
+      },
       {
         "label": "Women in Film Honors",
         "kind": "won",
@@ -54295,26 +54839,6 @@
         "awardQid": "Q10855195",
         "workQid": "",
         "work_imdb_id": "",
-        "reason": "Not a directing, film or writing award"
-      },
-      {
-        "label": "Silver Lion",
-        "kind": "won",
-        "year": "1983",
-        "work": "Sugar Cane Alley",
-        "awardQid": "Q1337827",
-        "workQid": "Q3447332",
-        "work_imdb_id": "tt0086213",
-        "reason": "Not a directing, film or writing award"
-      },
-      {
-        "label": "César Award",
-        "kind": "won",
-        "year": "1984",
-        "work": "Sugar Cane Alley",
-        "awardQid": "Q174389",
-        "workQid": "Q3447332",
-        "work_imdb_id": "tt0086213",
         "reason": "Not a directing, film or writing award"
       }
     ],
@@ -54965,24 +55489,6 @@
       "wikidataId": "Q4636",
       "awards": [
         {
-          "label": "Academy Award for Best Actress",
-          "kind": "won",
-          "year": "1969",
-          "work": "Funny Girl",
-          "awardQid": "Q103618",
-          "workQid": "Q1364076",
-          "work_imdb_id": "tt0062994"
-        },
-        {
-          "label": "Academy Award for Best Original Song",
-          "kind": "won",
-          "year": "1977",
-          "work": "Evergreen (Love Theme from A Star Is Born)",
-          "awardQid": "Q112243",
-          "workQid": "Q5417167",
-          "work_imdb_id": ""
-        },
-        {
           "label": "MusiCares Person of the Year",
           "kind": "won",
           "year": "2011",
@@ -55127,12 +55633,21 @@
           "work_imdb_id": ""
         },
         {
-          "label": "Tony Award for Best Actress in a Musical",
-          "kind": "nominated",
-          "year": "1964",
-          "work": "",
-          "awardQid": "Q1537996",
-          "workQid": "",
+          "label": "Academy Award for Best Actress",
+          "kind": "won",
+          "year": "1969",
+          "work": "Funny Girl",
+          "awardQid": "Q103618",
+          "workQid": "Q1364076",
+          "work_imdb_id": "tt0062994"
+        },
+        {
+          "label": "Academy Award for Best Original Song",
+          "kind": "won",
+          "year": "1977",
+          "work": "Evergreen (Love Theme from A Star Is Born)",
+          "awardQid": "Q112243",
+          "workQid": "Q5417167",
           "work_imdb_id": ""
         },
         {
@@ -55190,6 +55705,15 @@
           "work_imdb_id": "tt0062994"
         },
         {
+          "label": "Tony Award for Best Actress in a Musical",
+          "kind": "nominated",
+          "year": "1964",
+          "work": "",
+          "awardQid": "Q1537996",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
           "label": "Academy Award for Best Actress",
           "kind": "won",
           "year": "",
@@ -55238,14 +55762,14 @@
     },
     "notable_awards": [
       {
-        "label": "Academy Award for Best Actress",
+        "label": "Honorary Palme d'Or",
         "role": "Directing & Film",
         "tier": "S",
         "won": 1,
         "nominated": 0
       },
       {
-        "label": "Honorary Palme d'Or",
+        "label": "Academy Award for Best Actress",
         "role": "Directing & Film",
         "tier": "S",
         "won": 1,
@@ -55281,16 +55805,6 @@
       }
     ],
     "ignored_awards": [
-      {
-        "label": "Academy Award for Best Original Song",
-        "kind": "won",
-        "year": "1977",
-        "work": "Evergreen (Love Theme from A Star Is Born)",
-        "awardQid": "Q112243",
-        "workQid": "Q5417167",
-        "work_imdb_id": "",
-        "reason": "Not a directing, film or writing award"
-      },
       {
         "label": "MusiCares Person of the Year",
         "kind": "won",
@@ -55442,14 +55956,14 @@
         "reason": "Not a directing, film or writing award"
       },
       {
-        "label": "Tony Award for Best Actress in a Musical",
-        "kind": "nominated",
-        "year": "1964",
-        "work": "",
-        "awardQid": "Q1537996",
-        "workQid": "",
+        "label": "Academy Award for Best Original Song",
+        "kind": "won",
+        "year": "1977",
+        "work": "Evergreen (Love Theme from A Star Is Born)",
+        "awardQid": "Q112243",
+        "workQid": "Q5417167",
         "work_imdb_id": "",
-        "reason": "Award not in director tier map"
+        "reason": "Not a directing, film or writing award"
       },
       {
         "label": "Golden Raspberry Award for Worst Actor",
@@ -55480,6 +55994,16 @@
         "workQid": "Q4127732",
         "work_imdb_id": "tt0082001",
         "reason": "Not a directing, film or writing award"
+      },
+      {
+        "label": "Tony Award for Best Actress in a Musical",
+        "kind": "nominated",
+        "year": "1964",
+        "work": "",
+        "awardQid": "Q1537996",
+        "workQid": "",
+        "work_imdb_id": "",
+        "reason": "Award not in director tier map"
       },
       {
         "label": "AFI Life Achievement Award",
@@ -55638,15 +56162,6 @@
         {
           "label": "Goya Award for Best Original Screenplay",
           "kind": "nominated",
-          "year": "1988",
-          "work": "",
-          "awardQid": "Q2634446",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
-          "label": "Goya Award for Best Original Screenplay",
-          "kind": "nominated",
           "year": "1994",
           "work": "Todos a la cárcel",
           "awardQid": "Q2634446",
@@ -55661,6 +56176,15 @@
           "awardQid": "Q1540553",
           "workQid": "Q3311104",
           "work_imdb_id": "tt0108355"
+        },
+        {
+          "label": "Goya Award for Best Original Screenplay",
+          "kind": "nominated",
+          "year": "1988",
+          "work": "",
+          "awardQid": "Q2634446",
+          "workQid": "",
+          "work_imdb_id": ""
         }
       ]
     },
@@ -58259,6 +58783,166 @@
     ]
   },
   {
+    "id": 143285,
+    "name": "Larisa Shepitko",
+    "profile": "/xIlTGpHdmkJZGfyoJd7yd2Hzj2o.jpg",
+    "summary": "Larysa Efimovna Shepitko (6 January 1938, Artemivsk, Ukrainian SSR – 2 June 1979, Kalinin Oblast) was a Ukrainian Soviet film director. She went to the All-Union State Institute of Cinematography in Moscow as a student of Olexander Dovzhenko. She was a student of Dovzhenko's for 18 months until he died in 1956. Shepitk",
+    "score": 63.71881743377071,
+    "scoring_version": "Director Scoring version 6",
+    "mode": "Directors",
+    "pillars": {
+      "quality": 68.24468085106383,
+      "awards": 70.59613126314262,
+      "commercial": 70,
+      "versatility": 39.28571428571428,
+      "legacy": 43.43340848988089
+    },
+    "valid_work_count": 7,
+    "written_movie_count": 4,
+    "award_count": 1,
+    "awards_available": true,
+    "awards_status": "available",
+    "awards": {
+      "available": true,
+      "status": "available",
+      "wikidataId": "Q138477",
+      "awards": [
+        {
+          "label": "USSR State Prize",
+          "kind": "won",
+          "year": "",
+          "work": "",
+          "awardQid": "Q758861",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "Golden Bear",
+          "kind": "won",
+          "year": "1977",
+          "work": "",
+          "awardQid": "Q154590",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "Honored art worker of the Russian Soviet Federative Socialist Republic",
+          "kind": "won",
+          "year": "",
+          "work": "",
+          "awardQid": "Q13418138",
+          "workQid": "",
+          "work_imdb_id": ""
+        }
+      ]
+    },
+    "notable_awards": [
+      {
+        "label": "Golden Bear",
+        "role": "Directing & Film",
+        "tier": "S",
+        "won": 1,
+        "nominated": 0
+      }
+    ],
+    "ignored_awards": [
+      {
+        "label": "USSR State Prize",
+        "kind": "won",
+        "year": "",
+        "work": "",
+        "awardQid": "Q758861",
+        "workQid": "",
+        "work_imdb_id": "",
+        "reason": "Not a directing, film or writing award"
+      },
+      {
+        "label": "Honored art worker of the Russian Soviet Federative Socialist Republic",
+        "kind": "won",
+        "year": "",
+        "work": "",
+        "awardQid": "Q13418138",
+        "workQid": "",
+        "work_imdb_id": "",
+        "reason": "Not a directing, film or writing award"
+      }
+    ],
+    "leads": [
+      {
+        "id": 715296,
+        "title": "Slepoy Kukhar",
+        "media_type": "movie",
+        "rating": 9,
+        "tmdb_rating": 9,
+        "tmdb_votes": 1,
+        "imdb_rating": null,
+        "imdb_votes": 0,
+        "final_rating": 9,
+        "year": "1956"
+      },
+      {
+        "id": 50183,
+        "title": "The Ascent",
+        "media_type": "movie",
+        "rating": 7.9,
+        "tmdb_rating": 7.893,
+        "tmdb_votes": 271,
+        "imdb_rating": 8.2,
+        "imdb_votes": 12860,
+        "final_rating": 8.1,
+        "year": "1977"
+      },
+      {
+        "id": 50013,
+        "title": "Wings",
+        "media_type": "movie",
+        "rating": 6.8,
+        "tmdb_rating": 6.847,
+        "tmdb_votes": 59,
+        "imdb_rating": 7.5,
+        "imdb_votes": 2683,
+        "final_rating": 7.2,
+        "year": "1966"
+      },
+      {
+        "id": 146428,
+        "title": "You and Me",
+        "media_type": "movie",
+        "rating": 6.2,
+        "tmdb_rating": 6.235,
+        "tmdb_votes": 17,
+        "imdb_rating": 7.1,
+        "imdb_votes": 528,
+        "final_rating": 6.8,
+        "year": "1971"
+      },
+      {
+        "id": 146521,
+        "title": "Beginning of an Unknown Era",
+        "media_type": "movie",
+        "rating": 5.8,
+        "tmdb_rating": 5.8,
+        "tmdb_votes": 17,
+        "imdb_rating": 6.9,
+        "imdb_votes": 312,
+        "final_rating": 6.5,
+        "year": "1967"
+      },
+      {
+        "id": 441851,
+        "title": "In the Thirteenth Hour of the Night",
+        "media_type": "movie",
+        "rating": 5.8,
+        "tmdb_rating": 5.8,
+        "tmdb_votes": 4,
+        "imdb_rating": null,
+        "imdb_votes": 0,
+        "final_rating": 5.8,
+        "year": "1969"
+      }
+    ]
+  },
+  {
     "id": 6817,
     "name": "Agnès Varda",
     "profile": "/aXnFLmz9EaRCt93uEXns8WVPmSG.jpg",
@@ -60815,6 +61499,33 @@
       "wikidataId": "Q95048",
       "awards": [
         {
+          "label": "Officer of Arts and Letters",
+          "kind": "won",
+          "year": "2011",
+          "work": "",
+          "awardQid": "Q13452524",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "star on Hollywood Walk of Fame",
+          "kind": "won",
+          "year": "",
+          "work": "",
+          "awardQid": "Q17985761",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "Screen Actors Guild Award for Outstanding Performance by a Male Actor in a Supporting Role",
+          "kind": "won",
+          "year": "",
+          "work": "",
+          "awardQid": "Q1260789",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
           "label": "Golden Globe Award for Best Actor – Motion Picture Musical or Comedy",
           "kind": "won",
           "year": "1992",
@@ -60858,33 +61569,6 @@
           "awardQid": "Q723830",
           "workQid": "Q221586",
           "work_imdb_id": "tt0327056"
-        },
-        {
-          "label": "Officer of Arts and Letters",
-          "kind": "won",
-          "year": "2011",
-          "work": "",
-          "awardQid": "Q13452524",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
-          "label": "star on Hollywood Walk of Fame",
-          "kind": "won",
-          "year": "",
-          "work": "",
-          "awardQid": "Q17985761",
-          "workQid": "",
-          "work_imdb_id": ""
-        },
-        {
-          "label": "Screen Actors Guild Award for Outstanding Performance by a Male Actor in a Supporting Role",
-          "kind": "won",
-          "year": "",
-          "work": "",
-          "awardQid": "Q1260789",
-          "workQid": "",
-          "work_imdb_id": ""
         },
         {
           "label": "Academy Award for Best Supporting Actor",
@@ -62623,109 +63307,6 @@
     ]
   },
   {
-    "id": 143285,
-    "name": "Larisa Shepitko",
-    "profile": "/xIlTGpHdmkJZGfyoJd7yd2Hzj2o.jpg",
-    "summary": "Larysa Efimovna Shepitko (6 January 1938, Artemivsk, Ukrainian SSR – 2 June 1979, Kalinin Oblast) was a Ukrainian Soviet film director. She went to the All-Union State Institute of Cinematography in Moscow as a student of Olexander Dovzhenko. She was a student of Dovzhenko's for 18 months until he died in 1956. Shepitk",
-    "score": 58.35506051611439,
-    "scoring_version": "Director Scoring version 6",
-    "mode": "Directors",
-    "pillars": {
-      "quality": 68.24468085106383,
-      "awards": 0,
-      "commercial": 70,
-      "versatility": 39.28571428571428,
-      "legacy": 43.43340848988089
-    },
-    "valid_work_count": 7,
-    "written_movie_count": 4,
-    "award_count": 0,
-    "awards_available": false,
-    "awards_status": "unavailable",
-    "awards": {
-      "available": false,
-      "status": "unavailable",
-      "wikidataId": "Q138477",
-      "awards": []
-    },
-    "notable_awards": [],
-    "ignored_awards": [],
-    "leads": [
-      {
-        "id": 715296,
-        "title": "Slepoy Kukhar",
-        "media_type": "movie",
-        "rating": 9,
-        "tmdb_rating": 9,
-        "tmdb_votes": 1,
-        "imdb_rating": null,
-        "imdb_votes": 0,
-        "final_rating": 9,
-        "year": "1956"
-      },
-      {
-        "id": 50183,
-        "title": "The Ascent",
-        "media_type": "movie",
-        "rating": 7.9,
-        "tmdb_rating": 7.893,
-        "tmdb_votes": 271,
-        "imdb_rating": 8.2,
-        "imdb_votes": 12860,
-        "final_rating": 8.1,
-        "year": "1977"
-      },
-      {
-        "id": 50013,
-        "title": "Wings",
-        "media_type": "movie",
-        "rating": 6.8,
-        "tmdb_rating": 6.847,
-        "tmdb_votes": 59,
-        "imdb_rating": 7.5,
-        "imdb_votes": 2683,
-        "final_rating": 7.2,
-        "year": "1966"
-      },
-      {
-        "id": 146428,
-        "title": "You and Me",
-        "media_type": "movie",
-        "rating": 6.2,
-        "tmdb_rating": 6.235,
-        "tmdb_votes": 17,
-        "imdb_rating": 7.1,
-        "imdb_votes": 528,
-        "final_rating": 6.8,
-        "year": "1971"
-      },
-      {
-        "id": 146521,
-        "title": "Beginning of an Unknown Era",
-        "media_type": "movie",
-        "rating": 5.8,
-        "tmdb_rating": 5.8,
-        "tmdb_votes": 17,
-        "imdb_rating": 6.9,
-        "imdb_votes": 312,
-        "final_rating": 6.5,
-        "year": "1967"
-      },
-      {
-        "id": 441851,
-        "title": "In the Thirteenth Hour of the Night",
-        "media_type": "movie",
-        "rating": 5.8,
-        "tmdb_rating": 5.8,
-        "tmdb_votes": 4,
-        "imdb_rating": null,
-        "imdb_votes": 0,
-        "final_rating": 5.8,
-        "year": "1969"
-      }
-    ]
-  },
-  {
     "id": 96369,
     "name": "Carlos Saura",
     "profile": "/jl9f6AiXClspedvewZ2akbhGoQG.jpg",
@@ -63336,6 +63917,15 @@
       "wikidataId": "Q51549",
       "awards": [
         {
+          "label": "Honorary César",
+          "kind": "won",
+          "year": "1977",
+          "work": "",
+          "awardQid": "Q727282",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
           "label": "Louis Delluc Prize",
           "kind": "won",
           "year": "1953",
@@ -63352,15 +63942,6 @@
           "awardQid": "Q164200",
           "workQid": "Q1346590",
           "work_imdb_id": "tt0050706"
-        },
-        {
-          "label": "Honorary César",
-          "kind": "won",
-          "year": "1977",
-          "work": "",
-          "awardQid": "Q727282",
-          "workQid": "",
-          "work_imdb_id": ""
         },
         {
           "label": "Academy Award for Best Writing, Original Screenplay",
@@ -63402,6 +63983,16 @@
     ],
     "ignored_awards": [
       {
+        "label": "Honorary César",
+        "kind": "won",
+        "year": "1977",
+        "work": "",
+        "awardQid": "Q727282",
+        "workQid": "",
+        "work_imdb_id": "",
+        "reason": "Not a directing, film or writing award"
+      },
+      {
         "label": "Louis Delluc Prize",
         "kind": "won",
         "year": "1953",
@@ -63419,16 +64010,6 @@
         "awardQid": "Q164200",
         "workQid": "Q1346590",
         "work_imdb_id": "tt0050706",
-        "reason": "Not a directing, film or writing award"
-      },
-      {
-        "label": "Honorary César",
-        "kind": "won",
-        "year": "1977",
-        "work": "",
-        "awardQid": "Q727282",
-        "workQid": "",
-        "work_imdb_id": "",
         "reason": "Not a directing, film or writing award"
       },
       {
@@ -68184,16 +68765,56 @@
     "valid_work_count": 20,
     "written_movie_count": 19,
     "award_count": 0,
-    "awards_available": false,
-    "awards_status": "unavailable",
+    "awards_available": true,
+    "awards_status": "available",
     "awards": {
-      "available": false,
-      "status": "unavailable",
+      "available": true,
+      "status": "available",
       "wikidataId": "Q238315",
-      "awards": []
+      "awards": [
+        {
+          "label": "Berliner Kunstpreis",
+          "kind": "won",
+          "year": "2011",
+          "work": "",
+          "awardQid": "Q821609",
+          "workQid": "",
+          "work_imdb_id": ""
+        },
+        {
+          "label": "Commandeur des Arts et des Lettres",
+          "kind": "won",
+          "year": "2022",
+          "work": "",
+          "awardQid": "Q13452531",
+          "workQid": "",
+          "work_imdb_id": ""
+        }
+      ]
     },
     "notable_awards": [],
-    "ignored_awards": [],
+    "ignored_awards": [
+      {
+        "label": "Berliner Kunstpreis",
+        "kind": "won",
+        "year": "2011",
+        "work": "",
+        "awardQid": "Q821609",
+        "workQid": "",
+        "work_imdb_id": "",
+        "reason": "Not a directing, film or writing award"
+      },
+      {
+        "label": "Commandeur des Arts et des Lettres",
+        "kind": "won",
+        "year": "2022",
+        "work": "",
+        "awardQid": "Q13452531",
+        "workQid": "",
+        "work_imdb_id": "",
+        "reason": "Not a directing, film or writing award"
+      }
+    ],
     "leads": [
       {
         "id": 580345,
@@ -68693,6 +69314,42 @@
       "wikidataId": "Q445198",
       "awards": [
         {
+          "label": "Jury Prize",
+          "kind": "won",
+          "year": "2004",
+          "work": "Tropical Malady",
+          "awardQid": "Q164200",
+          "workQid": "Q594131",
+          "work_imdb_id": "tt0381668"
+        },
+        {
+          "label": "Jury Prize",
+          "kind": "won",
+          "year": "2004",
+          "work": "Memoria",
+          "awardQid": "Q164200",
+          "workQid": "Q67087116",
+          "work_imdb_id": "tt8399288"
+        },
+        {
+          "label": "Jury Prize",
+          "kind": "won",
+          "year": "2021",
+          "work": "Tropical Malady",
+          "awardQid": "Q164200",
+          "workQid": "Q594131",
+          "work_imdb_id": "tt0381668"
+        },
+        {
+          "label": "Jury Prize",
+          "kind": "won",
+          "year": "2021",
+          "work": "Memoria",
+          "awardQid": "Q164200",
+          "workQid": "Q67087116",
+          "work_imdb_id": "tt8399288"
+        },
+        {
           "label": "Officer of Arts and Letters",
           "kind": "won",
           "year": "2011",
@@ -68718,47 +69375,51 @@
           "awardQid": "Q25098803",
           "workQid": "",
           "work_imdb_id": ""
-        },
-        {
-          "label": "Jury Prize",
-          "kind": "won",
-          "year": "2004",
-          "work": "Tropical Malady",
-          "awardQid": "Q164200",
-          "workQid": "Q594131",
-          "work_imdb_id": "tt0381668"
-        },
-        {
-          "label": "Jury Prize",
-          "kind": "won",
-          "year": "2004",
-          "work": "Memoria",
-          "awardQid": "Q164200",
-          "workQid": "Q67087116",
-          "work_imdb_id": "tt8399288"
-        },
-        {
-          "label": "Jury Prize",
-          "kind": "won",
-          "year": "2021",
-          "work": "Tropical Malady",
-          "awardQid": "Q164200",
-          "workQid": "Q594131",
-          "work_imdb_id": "tt0381668"
-        },
-        {
-          "label": "Jury Prize",
-          "kind": "won",
-          "year": "2021",
-          "work": "Memoria",
-          "awardQid": "Q164200",
-          "workQid": "Q67087116",
-          "work_imdb_id": "tt8399288"
         }
       ]
     },
     "notable_awards": [],
     "ignored_awards": [
+      {
+        "label": "Jury Prize",
+        "kind": "won",
+        "year": "2004",
+        "work": "Tropical Malady",
+        "awardQid": "Q164200",
+        "workQid": "Q594131",
+        "work_imdb_id": "tt0381668",
+        "reason": "Not a directing, film or writing award"
+      },
+      {
+        "label": "Jury Prize",
+        "kind": "won",
+        "year": "2004",
+        "work": "Memoria",
+        "awardQid": "Q164200",
+        "workQid": "Q67087116",
+        "work_imdb_id": "tt8399288",
+        "reason": "Not a directing, film or writing award"
+      },
+      {
+        "label": "Jury Prize",
+        "kind": "won",
+        "year": "2021",
+        "work": "Tropical Malady",
+        "awardQid": "Q164200",
+        "workQid": "Q594131",
+        "work_imdb_id": "tt0381668",
+        "reason": "Not a directing, film or writing award"
+      },
+      {
+        "label": "Jury Prize",
+        "kind": "won",
+        "year": "2021",
+        "work": "Memoria",
+        "awardQid": "Q164200",
+        "workQid": "Q67087116",
+        "work_imdb_id": "tt8399288",
+        "reason": "Not a directing, film or writing award"
+      },
       {
         "label": "Officer of Arts and Letters",
         "kind": "won",
@@ -68787,46 +69448,6 @@
         "awardQid": "Q25098803",
         "workQid": "",
         "work_imdb_id": "",
-        "reason": "Not a directing, film or writing award"
-      },
-      {
-        "label": "Jury Prize",
-        "kind": "won",
-        "year": "2004",
-        "work": "Tropical Malady",
-        "awardQid": "Q164200",
-        "workQid": "Q594131",
-        "work_imdb_id": "tt0381668",
-        "reason": "Not a directing, film or writing award"
-      },
-      {
-        "label": "Jury Prize",
-        "kind": "won",
-        "year": "2004",
-        "work": "Memoria",
-        "awardQid": "Q164200",
-        "workQid": "Q67087116",
-        "work_imdb_id": "tt8399288",
-        "reason": "Not a directing, film or writing award"
-      },
-      {
-        "label": "Jury Prize",
-        "kind": "won",
-        "year": "2021",
-        "work": "Tropical Malady",
-        "awardQid": "Q164200",
-        "workQid": "Q594131",
-        "work_imdb_id": "tt0381668",
-        "reason": "Not a directing, film or writing award"
-      },
-      {
-        "label": "Jury Prize",
-        "kind": "won",
-        "year": "2021",
-        "work": "Memoria",
-        "awardQid": "Q164200",
-        "workQid": "Q67087116",
-        "work_imdb_id": "tt8399288",
         "reason": "Not a directing, film or writing award"
       }
     ],

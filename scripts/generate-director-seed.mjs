@@ -3,7 +3,11 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import dotenv from "dotenv";
 
-import { curatedDirectorIds, buildDirector } from "../netlify/functions/lib/director.mjs";
+import {
+  curatedDirectorIds,
+  buildDirector,
+  DIRECTOR_SCORING_VERSION
+} from "../netlify/functions/lib/director.mjs";
 
 dotenv.config({ path: path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../.env") });
 
@@ -93,14 +97,14 @@ const built = await mapWithConcurrency(directors, CONCURRENCY, async (director) 
     else failed++;
     drawProgress(completed, directors.length, successful, failed, startTime);
     const previous = existingById.get(director.id);
-    return valid || (previous?.scoring_version === "Director Scoring version 5.2" ? previous : null);
+    return valid || (previous?.scoring_version === DIRECTOR_SCORING_VERSION ? previous : null);
   } catch (error) {
     completed++;
     failed++;
     console.error(`\n[ERROR] ${director.name}: ${error.message}`);
     drawProgress(completed, directors.length, successful, failed, startTime);
     const previous = existingById.get(director.id);
-    return previous?.scoring_version === "Director Scoring version 5.2" ? previous : null;
+    return previous?.scoring_version === DIRECTOR_SCORING_VERSION ? previous : null;
   }
 });
 
@@ -108,6 +112,11 @@ const seed = built
   .filter(Boolean)
   .filter((director) => director.score > 0)
   .sort((a, b) => b.score - a.score);
+
+if (seed.length === 0) {
+  throw new Error("No valid director profiles were generated; the existing seed was left unchanged.");
+}
+
 const scriptDirectory = path.dirname(fileURLToPath(import.meta.url));
 const output = path.resolve(scriptDirectory, "../public/seed-directors.json");
 await fs.mkdir(path.dirname(output), { recursive: true });

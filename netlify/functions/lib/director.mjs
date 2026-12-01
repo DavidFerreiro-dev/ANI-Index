@@ -5,6 +5,8 @@ import { person, personCrewCredits, personTvCrewCredits, externalIds, movieDetai
 import { fetchAwards } from "./wikidata.mjs";
 import { getBackendImdbRatings, computeDualRating } from "./imdb.mjs";
 
+export const DIRECTOR_SCORING_VERSION = "Director Scoring version 6";
+
 const EXCLUDED_TV_GENRES = [99, 10763, 10764, 10767, 10770];
 const clamp = (value) => Math.max(0, Math.min(100, value));
 const blendedRating = (work) => computeDualRating(
@@ -321,7 +323,7 @@ export async function buildDirector(id, attempt = 0) {
     profile: personData.profile_path || null,
     summary: (personData.biography || "").replace(/\u00a0/g, " ").normalize("NFKC").trim().slice(0, 320),
     score,
-    scoring_version: "Director Scoring version 6",
+    scoring_version: DIRECTOR_SCORING_VERSION,
     mode: "Directors",
     pillars: Object.fromEntries(Object.entries(pillars).map(([key, value]) => [key, value])),
     valid_work_count: valid.length,
