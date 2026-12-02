@@ -1,12 +1,40 @@
 const CACHE_PREFIX = "actor-merit-ranker:actor:";
 const DIRECTOR_CACHE_PREFIX = "actor-merit-ranker:director:";
 const DYNAMIC_ACTORS_KEY = "ani_dynamic_seeds";
+const ACTOR_SEED_VERSION_KEY = "ani_actor_seed_version";
+const DIRECTOR_SEED_VERSION_KEY = "ani_director_seed_version";
 const hasValidWorks = (profile) =>
   Number.isFinite(Number(profile?.valid_work_count)) && Number(profile.valid_work_count) > 0;
 export const SCORING_VERSION = "29";
 export const DIRECTOR_SCORING_VERSION = "Director Scoring version 6";
 export const ANI_ALGO_VERSION = "actors-v29_directors-v6";
 const ANI_ALGO_VERSION_KEY = "ani_algo_version";
+
+export function getSeedProfiles(document) {
+  if (Array.isArray(document)) return document;
+  return Array.isArray(document?.profiles) ? document.profiles : [];
+}
+
+export function getSeedVersion(document) {
+  return document?.seedVersion || document?.generatedAt || null;
+}
+
+export function purgeStaleSeedCache(role, version) {
+  if (!version) return;
+  try {
+    const isActorSeed = role === "actor";
+    const versionKey = isActorSeed ? ACTOR_SEED_VERSION_KEY : DIRECTOR_SEED_VERSION_KEY;
+    if (localStorage.getItem(versionKey) === version) return;
+    const cachePrefix = isActorSeed ? CACHE_PREFIX : DIRECTOR_CACHE_PREFIX;
+    for (let index = localStorage.length - 1; index >= 0; index--) {
+      const key = localStorage.key(index);
+      if (key?.startsWith(cachePrefix) || (isActorSeed && key === DYNAMIC_ACTORS_KEY)) {
+        localStorage.removeItem(key);
+      }
+    }
+    localStorage.setItem(versionKey, version);
+  } catch {}
+}
 
 export function purgeStaleAniCache() {
   try {

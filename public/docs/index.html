@@ -512,7 +512,19 @@
           <div class="title">Seeds + LocalStorage + Cola</div>
           <div class="desc">Consulta primero seeds precalculados y caché por rol; solo encola cálculo serverless para intérpretes o directores no registrados.</div>
         </div>
+        <div class="flow-node">
+          <div class="step">05 · ACTUALIZACIÓN SEMANAL (DOMINGO 04:00 UTC)</div>
+          <div class="title">GitHub Actions + Seeds versionados</div>
+          <div class="desc">Regenera los perfiles con los constructores compartidos, valida los resultados y publica solo cambios reales mediante commit, activando el redespliegue de Netlify.</div>
+        </div>
       </div>
+    </section>
+
+    <section id="core-seeds">
+      <h3>Actualización automática de Seeds (<code>scripts/rebuild-seeds.mjs</code>)</h3>
+      <p>
+        El workflow <code>.github/workflows/update-seeds.yml</code> se ejecuta cada domingo a las <code>04:00 UTC</code> o manualmente desde GitHub Actions. Requiere el secreto del repositorio <code>TMDB_API_KEY</code>; los fallos temporales conservan perfiles válidos existentes y los seeds vacíos o incompletos no se guardan. Los JSON incluyen <code>generatedAt</code> y <code>seedVersion</code> para invalidar cachés de perfiles obsoletas. La opción manual <code>force_full</code> detiene la actualización si falla cualquier perfil.
+      </p>
     </section>
 
     <section id="core-imdb">

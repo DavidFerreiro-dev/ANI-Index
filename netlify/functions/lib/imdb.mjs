@@ -3,12 +3,14 @@
 import { fetchImdbReviews } from "../imdb-reviews.mjs";
 
 const JSDELIVR_IMDB_URL = "https://cdn.jsdelivr.net/gh/DavidFerreiro-dev/ANI-Index@data/imdb-ratings.json";
+const CACHE_DURATION_MS = 24 * 60 * 60 * 1000;
 
 let cachedRatings = null;
+let cachedRatingsAt = 0;
 let loadPromise = null;
 
 export async function getBackendImdbRatings(timeoutMs = 5000) {
-  if (cachedRatings) return cachedRatings;
+  if (cachedRatings && Date.now() - cachedRatingsAt < CACHE_DURATION_MS) return cachedRatings;
   if (loadPromise) return loadPromise;
 
   const request = (async () => {
@@ -34,6 +36,7 @@ export async function getBackendImdbRatings(timeoutMs = 5000) {
           throw new Error("IMDb ratings dataset is empty or invalid");
         }
         cachedRatings = ratings;
+        cachedRatingsAt = Date.now();
         return cachedRatings;
       } catch (error) {
         if (attempt === 2 || error.retryable === false) throw error;

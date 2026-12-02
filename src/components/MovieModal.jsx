@@ -2,7 +2,7 @@ import React, { useEffect, useState, useRef } from "react";
 import { X, Star, Calendar, Clock, Film, Loader2, Sparkles, ExternalLink } from "lucide-react";
 import ScoreBadge from "./ScoreBadge.jsx";
 import { loadImdbRatings } from "../utils/imdbRatings.js";
-import { getCachedActor, cacheActor, getCachedDirector, cacheDirector } from "../utils/actorCache.js";
+import { getCachedActor, cacheActor, getCachedDirector, cacheDirector, getSeedProfiles, getSeedVersion, purgeStaleSeedCache } from "../utils/actorCache.js";
 
 // Official SVG logos from public/
 const IMDB_LOGO = "/IMDB_Logo_2016.svg";
@@ -13,12 +13,24 @@ let _seedActors = null;
 let _seedDirectors = null;
 async function getSeedActors() {
   if (_seedActors) return _seedActors;
-  try { _seedActors = await fetch("/seed-actors.json").then(r => r.json()); } catch { _seedActors = []; }
+  try {
+    const response = await fetch("/seed-actors.json");
+    if (!response.ok) throw new Error("Actor seed unavailable");
+    const document = await response.json();
+    purgeStaleSeedCache("actor", getSeedVersion(document));
+    _seedActors = getSeedProfiles(document);
+  } catch { _seedActors = []; }
   return _seedActors;
 }
 async function getSeedDirectors() {
   if (_seedDirectors) return _seedDirectors;
-  try { _seedDirectors = await fetch("/seed-directors.json").then(r => r.json()); } catch { _seedDirectors = []; }
+  try {
+    const response = await fetch("/seed-directors.json");
+    if (!response.ok) throw new Error("Director seed unavailable");
+    const document = await response.json();
+    purgeStaleSeedCache("director", getSeedVersion(document));
+    _seedDirectors = getSeedProfiles(document);
+  } catch { _seedDirectors = []; }
   return _seedDirectors;
 }
 

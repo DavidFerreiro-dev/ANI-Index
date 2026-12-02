@@ -1,5 +1,5 @@
 // Client-side IMDb ratings loader & cache
-// URL: https://cdn.jsdelivr.net/gh/DavidFerreiro-dev/Actor_Merit_Ranker@data/imdb-ratings.json
+// URL: https://cdn.jsdelivr.net/gh/DavidFerreiro-dev/ANI-Index@data/imdb-ratings.json
 // Caches in IndexedDB / Cache API / localStorage with 24-hour expiration and in-memory map.
 
 const JSDELIVR_URL = "https://cdn.jsdelivr.net/gh/DavidFerreiro-dev/ANI-Index@data/imdb-ratings.json";
@@ -77,7 +77,7 @@ export async function loadImdbRatings() {
     try {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 12000);
-      const res = await fetch(JSDELIVR_URL, { signal: controller.signal });
+      const res = await fetch(JSDELIVR_URL, { signal: controller.signal, cache: "no-cache" });
       clearTimeout(timer);
 
       if (res.ok) {

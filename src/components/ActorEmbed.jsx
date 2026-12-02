@@ -7,7 +7,10 @@ import {
   cacheDynamicActor,
   getCachedActor,
   getCachedDirector,
-  getDynamicCachedActor
+  getDynamicCachedActor,
+  getSeedProfiles,
+  getSeedVersion,
+  purgeStaleSeedCache
 } from "../utils/actorCache.js";
 
 const ACTOR_PILLARS = [
@@ -86,6 +89,19 @@ export default function ActorEmbed({ id, view, entity = "actor", compact }) {
       setActor(null);
       setError("");
 
+      let seedActor = null;
+      try {
+        const seedResponse = await fetch(isDirector ? "/seed-directors.json" : "/seed-actors.json");
+        if (seedResponse.ok) {
+          const document = await seedResponse.json();
+          purgeStaleSeedCache(isDirector ? "director" : "actor", getSeedVersion(document));
+          seedActor = getSeedProfiles(document)
+            .find((candidate) => Number(candidate.id) === id);
+        }
+      } catch {
+        // A missing seed file does not prevent the on-demand API calculation.
+      }
+
       const cached = isDirector
         ? getCachedDirector(id)
         : getDynamicCachedActor(id) || getCachedActor(id);
@@ -94,18 +110,9 @@ export default function ActorEmbed({ id, view, entity = "actor", compact }) {
         return;
       }
 
-      try {
-        const seedResponse = await fetch(isDirector ? "/seed-directors.json" : "/seed-actors.json");
-        if (seedResponse.ok) {
-          const seeds = await seedResponse.json();
-          const seedActor = seeds.find((candidate) => Number(candidate.id) === id);
-          if (isScoredActor(seedActor)) {
-            if (active) setActor(seedActor);
-            return;
-          }
-        }
-      } catch {
-        // A missing seed file does not prevent the on-demand API calculation.
+      if (isScoredActor(seedActor)) {
+        if (active) setActor(seedActor);
+        return;
       }
 
       try {

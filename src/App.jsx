@@ -9,7 +9,7 @@ import DirectorModal from "./components/DirectorModal.jsx";
 import MovieModal from "./components/MovieModal.jsx";
 import ActorEmbed from "./components/ActorEmbed.jsx";
 import ActorDetailPage from "./components/ActorDetailPage.jsx";
-import { cacheActor, getCachedActor, getCachedActors, cacheDirector, getCachedDirector, getCachedDirectors, purgeStaleAniCache } from "./utils/actorCache.js";
+import { cacheActor, getCachedActor, getCachedActors, cacheDirector, getCachedDirector, getCachedDirectors, getSeedProfiles, getSeedVersion, purgeStaleAniCache, purgeStaleSeedCache } from "./utils/actorCache.js";
 
 const API = "";
 
@@ -124,17 +124,25 @@ function MainApp() {
 
   useEffect(() => {
     let active = true;
-    fetch("/seed-actors.json")
-      .then((response) => response.ok ? response.json() : [])
-      .then((seed) => {
+    async function loadSeed() {
+      try {
+        const response = await fetch("/seed-actors.json");
+        if (!response.ok) throw new Error("Actor seed unavailable");
+        const document = await response.json();
+        const seed = getSeedProfiles(document);
+        purgeStaleSeedCache("actor", getSeedVersion(document));
         if (active) setActors((current) => {
           const merged = new Map(seed.map((actor) => [actor.id, actor]));
           for (const actor of current) merged.set(actor.id, actor);
           return [...merged.values()];
         });
-      })
-      .catch(() => {});
-    loadActors();
+      } catch {
+        // The API and existing local cache remain available if the seed cannot be loaded.
+      } finally {
+        if (active) loadActors();
+      }
+    }
+    loadSeed();
     return () => { active = false; };
   }, [loadActors]);
 
@@ -162,17 +170,25 @@ function MainApp() {
 
   useEffect(() => {
     let active = true;
-    fetch("/seed-directors.json")
-      .then((response) => response.ok ? response.json() : [])
-      .then((seed) => {
+    async function loadSeed() {
+      try {
+        const response = await fetch("/seed-directors.json");
+        if (!response.ok) throw new Error("Director seed unavailable");
+        const document = await response.json();
+        const seed = getSeedProfiles(document);
+        purgeStaleSeedCache("director", getSeedVersion(document));
         if (active) setDirectors((current) => {
           const merged = new Map(seed.map((director) => [director.id, director]));
           for (const director of current) merged.set(director.id, director);
           return [...merged.values()];
         });
-      })
-      .catch(() => {});
-    loadDirectors();
+      } catch {
+        // The API and existing local cache remain available if the seed cannot be loaded.
+      } finally {
+        if (active) loadDirectors();
+      }
+    }
+    loadSeed();
     return () => { active = false; };
   }, [loadDirectors]);
 

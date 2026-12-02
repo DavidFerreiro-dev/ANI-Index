@@ -69,6 +69,7 @@ The director model evaluates five directing-specific pillars across feature film
 
 Seed generation updates these tracked JSON files; `npm run build` only copies the snapshots into the deploy output and does not regenerate them. Commit the updated files for the next deployment to include the new rankings.
 - `.github/workflows/update-imdb-ratings.yml` & `scripts/build-imdb-json.mjs` — Daily `05:00 UTC` GitHub Actions pipeline filtering `title.ratings.tsv.gz` + `title.basics.tsv.gz` (`movie`, `tvSeries`, `tvMiniSeries`, `numVotes >= 100`, excluding non-fiction) to the `data` branch for jsDelivr CDN distribution
+- `.github/workflows/update-seeds.yml` & `scripts/rebuild-seeds.mjs` — Weekly Sunday `04:00 UTC` refresh of actor/director profiles using the shared scoring builders, with retries, previous-profile fallback, validation, and versioned JSON output. Changed seeds are committed and pushed to trigger deployment.
 - `netlify/functions/` — Serverless functions:
   - `actors.mjs` — TMDb (`movie_credits` + `tv_credits`), IMDb & Wikidata scoring pipeline for actors (`v29`)
   - `directors.mjs` — Directing career builder & scoring pipeline (`v5`)
@@ -101,6 +102,12 @@ TMDB_API_KEY=your_tmdb_api_key_or_bearer_token
 
 On Netlify, set `TMDB_API_KEY` under **Site configuration > Environment variables**.
 
+### Automatic seed updates
+
+Add a repository Actions secret named `TMDB_API_KEY` (a TMDb API key or Bearer token). GitHub Actions runs the seed refresh every Sunday at `04:00 UTC`, using the application's existing scoring, eligibility, franchise, award-promotion, and Wikidata logic. Temporary per-profile failures retain the previous valid profile; the workflow rejects empty or substantially incomplete seeds and commits only when seed data changes. Seed metadata versions also invalidate stale browser profile caches.
+
+To run it manually, open **Actions → Update ANI Index Seeds → Run workflow**. Leave **force_full** unchecked to keep valid previous profiles when an individual refresh fails; check it to require every profile to refresh successfully. For local generation, run `npm run rebuild-seeds` (or add `-- --force-full` to require a complete refresh).
+
 ---
 
 ## Local Development
@@ -125,7 +132,7 @@ npx netlify dev
 npm run build
 
 # Regenerate actor/director seed files
-node scripts/rebuild-seeds.mjs
+npm run rebuild-seeds
 ```
 
 ---
